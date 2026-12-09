@@ -216,7 +216,7 @@ bool padTest() {
     return on;
 }
 
-// GAME (start / reset, the disc, updates, Discord, quit) has its own tab since 2026-11-25 (issue #53;
+// GAME (start / reset, the disc, updates, Discord, Buy Me a Coffee in the launcher, quit) has its own tab since 2026-11-25 (issue #53;
 // it was the top of DISPLAY): R2_MENU_SECTION numbers moved up by one from DISPLAY on.
 enum Section { Game, Display, Gameplay, Audio, Controls, Cheats, Achievements, Mods, SectionCount };
 const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "GAMEPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "MODS"};
@@ -1042,6 +1042,9 @@ void openUrl(const std::string& url) {
     else logf("menu", "opened %s", url.c_str());
 }
 
+// the launcher's GAME > Buy Me a Coffee: the project's support page (the README's badge)
+constexpr const char* kSupportUrl = "https://buymeacoffee.com/rengar";
+
 bool s_confirmUpdateRestart = false;
 
 void restartIntoUpdate() {
@@ -1294,6 +1297,12 @@ void pageGame(settings::Settings& s) {
                   "Chat and news on Red Two's Discord server: opens the invite in your browser. Bug reports go on "
                   "GitHub Issues (see the README's \"Reporting a problem\")."))
         openUrl(discord::invite());
+    if (s_launcher && buttonRow("Buy Me a Coffee", "SUPPORT",
+                                "Red Two is free. To support its development, this opens its Buy Me a Coffee page in "
+                                "your browser.")) {
+        logf("menu", "launcher: opening Buy Me a Coffee");
+        openUrl(kSupportUrl);
+    }
     if (confirmRow("Quit to desktop", "QUIT", "PRESS AGAIN: QUIT", s_confirmQuit,
                    "Close Red Two. What the game saved to its memory card and your save states are kept; a mission in "
                    "progress is not.")) {

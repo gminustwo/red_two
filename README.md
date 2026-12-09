@@ -135,7 +135,8 @@ version is out and opens its page; install the new APK over the old one.
   game starts. Start game (the first row) or the controller's START launches it. Turn off
   "Show launcher at start" there to go straight into the game from then on; the in-game menu
   (F1 or Back) has the same switch and "Back to launcher". `--launcher` / `--no-launcher` override
-  the setting for one start. A reset from the menu goes straight back into the game.
+  the setting for one start. A reset from the menu goes straight back into the game. Buy Me a
+  Coffee (above Quit to desktop) opens the port's support page in your browser.
 - **European and Japanese discs**: the European disc asks at start whether to play at 60 Hz,
   as on a PAL console set to 60 Hz; Yes (the default, taken after 10 seconds, or at once with
   "Skip intro logos") is the mode Red Two is made for. Both discs carry the game's text in
