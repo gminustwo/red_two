@@ -271,7 +271,7 @@ std::string modTimeText(uint32_t secs) {
 bool isOurs(const uint8_t* entry) { return memcmp(entry, currentGameId().c_str(), 6) == 0; }
 const char* dolphinRegion() {
     const std::string id = currentGameId();
-    return id == "GSWP64" ? "EUR" : id == "GSWJ13" ? "JAP" : "USA";
+    return id == "GSWP64" || id == "GSWS64" ? "EUR" : id == "GSWJ13" ? "JAP" : "USA";
 }
 
 void addSave(DolphinScan& s, std::vector<uint8_t> gci, const std::string& where, const fs::path& from) {
