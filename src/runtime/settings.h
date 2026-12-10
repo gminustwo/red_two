@@ -7,7 +7,7 @@
 
 namespace rt::settings {
 
-enum class Resolution : int { Window = 0, X1, X2, X3, X4K, Count };  // internal (EFB) resolution
+enum class Resolution : int { Window = 0, X1, X2, X3, X4K, X5K, X8K, Count };  // internal (EFB) resolution
 // settings.ini keeps the numbers of the old list: 0 4:3, 1 16:9, 2 16:10, 3 21:9, 4 32:9, 5 match
 // the window, 6 48:9 (three 16:9 screens side by side)
 enum class Aspect : int { R4_3 = 0, R16_9, R16_10, R21_9, R32_9, R48_9, Window, Count };
@@ -151,6 +151,9 @@ struct Settings {
     // A GameCube controller in Red Two's menus: B (its left face button) goes back and X (the right
     // one) clears, as GameCube menus do; off, they work by position like other controllers' B / X
     bool gcMenuBBack = false;
+    // The game's own menus (front end, hangar, pause screen, cutscenes) read a controller's face
+    // buttons by their labels, whatever the controls are bound to for flight (input.cpp; issue #85)
+    bool menuButtons = true;
     int stickSensitivity = 100;  // 25..200
     StickCurve stickCurve = StickCurve::GameCube;  // the game's own response (the user's call, 2026-11-25)
     // Gyro aiming (gyro.cpp): turning and tilting the controller (the Steam Deck itself, a

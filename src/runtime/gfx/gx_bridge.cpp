@@ -44,6 +44,7 @@
 #include <unordered_set>
 
 #include "../../../extern/aurora/lib/gx/fifo.hpp"
+#include "../../../extern/aurora/lib/webgpu/gpu.hpp"
 
 #ifdef _WIN32
 // user32 SetWindowPos without pulling <windows.h> into this file (its macros clash with GX names).
@@ -907,6 +908,20 @@ u32 asBits(float f) {
 
 bool s_boxBiasSent = false;
 
+// The SDK's screen bias. GXSetViewport, GXSetScissor and GXSetScissorBoxOffset add 340 in the
+// USA release's 2001 SDK (viewport origin 660 for a full screen, scissor offset field 170) and
+// 342 in the later SDK the European and Japanese releases were built with (662, 171); Aurora
+// takes 340. Read as 340, the European disc's scissor offset looked like a 2-pixel box offset in
+// every pass, and the projection shift that offset puts into every draw (sendProjection) made
+// the engine glows fail Aurora's screen-position sprite test (an exact identity projection):
+// they were laid out as HUD pieces, squeezed toward the middle or pinned to a screen edge
+// (issues #84, #89). This is how much more than 340 the running release adds.
+s32 sdkBiasExtra() {
+    static s32 extra = -1;  // (known once the disc picked the release, before the game draws)
+    if (extra < 0 && rt::regionId()[0]) extra = rt::regionUsa() ? 0 : 2;
+    return extra < 0 ? 0 : extra;
+}
+
 // A BP write that is complete on its own (no pending mask from the game's stream).
 void bpFull(u32 v) {
     fifo::write_u8(0x61);
@@ -917,7 +932,8 @@ void bpFull(u32 v) {
 
 void sendScissor() {
     const u32 s0 = s_bp[0x20], s1 = s_bp[0x21];
-    auto adj = [](u32 r, s32 off) { return u32(std::clamp(s32(r) - off, 0, 2047)); };
+    const s32 extra = sdkBiasExtra();  // (the box in Aurora's 340 convention)
+    auto adj = [extra](u32 r, s32 off) { return u32(std::clamp(s32(r) - off - extra, 0, 2047)); };
     const u32 tp = adj(s0 & 0x7FF, s_boxOffY), lf = adj((s0 >> 12) & 0x7FF, s_boxOffX);
     const u32 bm = adj(s1 & 0x7FF, s_boxOffY), rt = adj((s1 >> 12) & 0x7FF, s_boxOffX);
     bpFull(0x20000000u | (lf << 12) | tp);
@@ -1539,6 +1555,19 @@ double displayRefresh() {
 
 int displayRefreshHz() { return int(displayRefresh() + 0.5); }
 
+// The GPU's largest 2D texture side (Aurora asks Dawn for the adapter's best limits): the frame
+// buffer must fit in it (menu.cpp caps the internal resolution's scale). WebGPU's guaranteed 8192
+// until the device exists.
+unsigned maxTextureSize() {
+    static unsigned cached = 0;
+    if (!cached && aurora::webgpu::g_device) {
+        wgpu::Limits limits{};
+        aurora::webgpu::g_device.GetLimits(&limits);
+        cached = limits.maxTextureDimension2D;
+    }
+    return cached ? cached : 8192;
+}
+
 // The emulated retrace rate. With V-Sync on, a frame waits for the display's refresh: at 144 on
 // a 120 Hz display the game thread waited for Aurora's presents, so the game ran 111-120 frames a
 // second and its sound clock fell up to 28% short. So with V-Sync the retrace follows the
@@ -1708,8 +1737,10 @@ void onCommand(const u8* p, u32 len) {
             // by 2 * a 9-bit signed field (its GXSetScissorBoxOffset writes (offset - 342) / 2),
             // which cannot hold this game's offsets (the bottom-half pass uses 238). So Aurora
             // always gets the fixed bias (-340) and the bridge applies the offset itself: to the
-            // scissor box and, through the projection, to the geometry.
-            const s32 offX = s32(2 * (v & 0x3FF)) - 340, offY = s32(2 * ((v >> 10) & 0x3FF)) - 340;
+            // scissor box and, through the projection, to the geometry. (The later SDK of the
+            // European and Japanese releases biases by 342: sdkBiasExtra.)
+            const s32 bias = 340 + sdkBiasExtra();
+            const s32 offX = s32(2 * (v & 0x3FF)) - bias, offY = s32(2 * ((v >> 10) & 0x3FF)) - bias;
             if (offX != s_boxOffX || offY != s_boxOffY || !s_boxBiasSent) {
                 s_boxOffX = offX;
                 s_boxOffY = offY;
@@ -1815,7 +1846,27 @@ void onCommand(const u8* p, u32 len) {
                 touched = true;
             }
         }
-        fifo::write_data(p, len);
+        // The viewport origin (0x101D / 0x101E) in Aurora's 340 convention (sdkBiasExtra; the
+        // shadows above keep the game's values, which a save state's replay sends through here)
+        const s32 extra = sdkBiasExtra();
+        if (extra && addr <= 0x101E && addr + cnt > 0x101D) {
+            u8 buf[5 + 4 * 64];
+            std::vector<u8> big;
+            u8* q = buf;
+            if (len > sizeof buf) {
+                big.resize(len);
+                q = big.data();
+            }
+            memcpy(q, p, len);
+            for (u32 a = std::max<u32>(addr, 0x101D); a <= 0x101E && a < addr + cnt; a++) {
+                u8* w = q + 5 + 4 * (a - addr);
+                const u32 b = asBits(asFloat(be32(w)) - float(extra));
+                w[0] = u8(b >> 24), w[1] = u8(b >> 16), w[2] = u8(b >> 8), w[3] = u8(b);
+            }
+            fifo::write_data(q, len);
+        } else {
+            fifo::write_data(p, len);
+        }
         if (touched && (s_boxOffX || s_boxOffY)) sendProjection();
         return;
     }

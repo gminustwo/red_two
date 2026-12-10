@@ -1193,6 +1193,40 @@ void saveSyncSection() {
     }
 }
 
+// The save state slot and SAVE / LOAD, with both devices' hotkeys: on the GAME tab in game (the
+// first page the menu opens on; issue #88) and on CONTROLS, next to the hotkeys.
+void saveStateSection() {
+    heading("SAVE STATES");
+    {
+        settings::Settings& st = settings::get();
+        const bool sel = rowBegin("State slot", "The slot SAVE and LOAD and the save state hotkeys use (the next / previous "
+                                                "slot hotkeys change it too). States are kept in your Red Two folder, states.");
+        const std::string info = state::slotInfo(st.stateSlot);
+        char buf[64];
+        snprintf(buf, sizeof buf, "SLOT %d   %s", st.stateSlot, info.empty() ? "EMPTY" : info.c_str());
+        const int cur = st.stateSlot - 1;
+        const int next = choiceStep(cur, state::kSlots, selector("slot", buf, cur > 0, cur < state::kSlots - 1, sel), sel);
+        if (next != cur) {
+            st.stateSlot = next + 1;
+            s_changed = true;
+        }
+    }
+    if (buttonRow("Save state now", "SAVE", "Saves the game as it is right now into the slot."))
+        state::request(state::Op::Save, settings::get().stateSlot);
+    if (buttonRow("Load state now", "LOAD", "Puts the game back the way it was saved in the slot."))
+        state::request(state::Op::Load, settings::get().stateSlot);
+    {  // both devices' hotkeys at a glance (Controls' HOTKEYS rows show and change one device's)
+        const std::string padSave = hotkeys::label(settings::HkSaveState, true),
+                          padLoad = hotkeys::label(settings::HkLoadState, true),
+                          keySave = hotkeys::label(settings::HkSaveState, false),
+                          keyLoad = hotkeys::label(settings::HkLoadState, false);
+        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
+        ImGui::Text("   Controller: %s saves, %s loads        Keyboard: %s saves, %s loads", padSave.c_str(), padLoad.c_str(),
+                    keySave.c_str(), keyLoad.c_str());
+        ImGui::PopStyleColor();
+    }
+}
+
 void pageGame(settings::Settings& s) {
     if (discBrowserShown()) {
         pageBrowse(s);
@@ -1204,6 +1238,7 @@ void pageGame(settings::Settings& s) {
     }
     updateSection();
     saveSyncSection();
+    if (!s_launcher) saveStateSection();  // (nothing to save before the game runs)
     heading("GAME");
     if (s_launcher) {
         if (buttonRow("Start game", discReady() ? "LAUNCH" : "CHOOSE THE DISC FIRST",
@@ -1322,7 +1357,9 @@ void pageDisplay(settings::Settings& s) {
         }
     }
     if (enumRow("Internal resolution", s.resolution, settings::resolutionName,
-                "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window size."))
+                "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window "
+                "size. 5K and 8K render more lines than most screens show and shrink the picture to fit (supersampling): "
+                "for strong graphics cards only."))
         s_changed = s_display = true;
     {
         // MSAA: Aurora sets it up when it starts (WebGPU has 1 or 4 samples only)
@@ -2536,6 +2573,15 @@ void pageControls() {
                       "X (the right button) goes back and B (the left one) clears. A always selects."))
             s_changed = true;
     }
+    heading("GAME MENUS");
+    if (toggleRow("A accepts, B goes back", settings::get().menuButtons,
+                  "In the game's own menus, the hangar, the pause screen and cutscenes, a controller's face buttons go by "
+                  "their labels whatever they do in flight: A / Cross accepts, B / Circle goes back, X / Square and "
+                  "Y / Triangle are X and Y. Your bindings apply while you fly. Off: the menus use the flight bindings "
+                  "too (with the default ones, an Xbox controller's X goes back, as on the GameCube).")) {
+        s_changed = true;
+        buttonIconsUpdate();
+    }
     heading("ON-SCREEN BUTTONS");
     {
         settings::Settings& st = settings::get();
@@ -2634,35 +2680,7 @@ void pageControls() {
             }
         }
     }
-    heading("SAVE STATES");
-    {
-        settings::Settings& st = settings::get();
-        const bool sel = rowBegin("State slot", "The slot the save state hotkeys use (the next / previous slot hotkeys "
-                                                "change it too). States are kept in your Red Two folder, states.");
-        const std::string info = state::slotInfo(st.stateSlot);
-        char buf[64];
-        snprintf(buf, sizeof buf, "SLOT %d   %s", st.stateSlot, info.empty() ? "EMPTY" : info.c_str());
-        const int cur = st.stateSlot - 1;
-        const int next = choiceStep(cur, state::kSlots, selector("slot", buf, cur > 0, cur < state::kSlots - 1, sel), sel);
-        if (next != cur) {
-            st.stateSlot = next + 1;
-            s_changed = true;
-        }
-    }
-    if (buttonRow("Save state now", "SAVE", "Saves the game as it is right now into the slot."))
-        state::request(state::Op::Save, settings::get().stateSlot);
-    if (buttonRow("Load state now", "LOAD", "Puts the game back the way it was saved in the slot."))
-        state::request(state::Op::Load, settings::get().stateSlot);
-    {  // both devices' hotkeys at a glance (the HOTKEYS rows below show and change one device's)
-        const std::string padSave = hotkeys::label(settings::HkSaveState, true),
-                          padLoad = hotkeys::label(settings::HkLoadState, true),
-                          keySave = hotkeys::label(settings::HkSaveState, false),
-                          keyLoad = hotkeys::label(settings::HkLoadState, false);
-        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
-        ImGui::Text("   Controller: %s saves, %s loads        Keyboard: %s saves, %s loads", padSave.c_str(), padLoad.c_str(),
-                    keySave.c_str(), keyLoad.c_str());
-        ImGui::PopStyleColor();
-    }
+    saveStateSection();
     heading("INPUT DEVICE");
     {
         const bool sel = rowBegin("Remap", "Which device's bindings this page shows and changes.");
@@ -3642,11 +3660,53 @@ static float displayAspect() {
     return own > 0.f ? own : settingAspect();
 }
 
+// The internal resolution's frame buffer scale, held where the frame buffer still fits the GPU's
+// largest texture: 5K and 8K at the widest aspects would pass it (8K at 32:9 is 15,360 wide, at
+// 52:9 24,960; the usual limit is 16,384).
+// A frame buffer larger than the window is shrunk to it with Aurora's area resampler (each
+// screen pixel the average of the frame buffer pixels it covers: supersampling); bilinear, which
+// at 3x and more reads one pixel of each block, otherwise.
+static void applyFrameBufferScale() {
+    static float sent = -1.f;
+    static int sentSampler = -1;
+    float scale = settings::resolutionScale(settings::get().resolution);
+    int w = 0, h = 0;
+    if (SDL_Window* win = aurora_get_window()) SDL_GetWindowSizeInPixels(win, &w, &h);
+    float aspect = 0.f;
+    int sampler = SAMPLER_BILINEAR;
+    if (scale > 0.f) {
+        aspect = s_appliedAspect;
+        if (aspect <= 0.f)  // the window's shape
+            aspect = w > 0 && h > 0 ? std::min(float(w) / float(h), settings::kMaxAspect) : 4.f / 3.f;
+        aspect = std::max(aspect, 4.f / 3.f);
+        const float limit = float(gfx::maxTextureSize());
+        const float most = std::floor(limit / (480.f * aspect) * 4.f) / 4.f;  // (quarter steps)
+        if (scale > most) scale = std::max(most, 1.f);
+        if (w > 0 && h > 0 && (480.f * scale > float(h) + 0.5f || 480.f * scale * aspect > float(w) + 0.5f))
+            sampler = SAMPLER_AREA;
+    }
+    if (sampler != sentSampler) {
+        sentSampler = sampler;
+        aurora_set_resampler(AuroraSampler(sampler));
+    }
+    if (scale == sent) return;
+    if (scale > 0.f) {
+        const bool held = scale != settings::resolutionScale(settings::get().resolution);
+        logf("gfx", "internal resolution %.0f lines (frame buffer about %.0fx%.0f)%s%s", 480.f * scale, 480.f * scale * aspect,
+             480.f * scale, sampler == SAMPLER_AREA ? ", averaged down to the window" : "",
+             held ? ": held there, the frame buffer must fit the GPU's largest textures" : "");
+    }
+    sent = scale;
+    VISetFrameBufferScale(scale);
+}
+
 static void applyDisplayAspect() {
     const float a = displayAspect();
-    if (a == s_appliedAspect) return;  // (AuroraSetDisplayAspect drains the GX worker)
-    s_appliedAspect = a;
-    AuroraSetDisplayAspect(a);
+    if (a != s_appliedAspect) {  // (AuroraSetDisplayAspect drains the GX worker)
+        s_appliedAspect = a;
+        AuroraSetDisplayAspect(a);
+    }
+    applyFrameBufferScale();  // (the window's shape may have changed)
 }
 
 // ubershaders (Aurora patch 0021): R2_UBER=0/1/2 (off, hybrid, every draw: testing) overrides
@@ -3657,8 +3717,7 @@ int uberShaderMode() {
 
 void applyDisplaySettings() {
     const settings::Settings& s = settings::get();
-    VISetFrameBufferScale(settings::resolutionScale(s.resolution));
-    applyDisplayAspect();
+    applyDisplayAspect();  // (and the internal resolution: applyFrameBufferScale)
     AuroraSetUberShaders(uberShaderMode());
     AuroraSetForcedAnisotropy(u16(s.anisotropy));  // (Aurora patch 0030)
     aurora_enable_vsync(s.vsync);  // (the surface is set up again on the render worker when it changes)
