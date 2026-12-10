@@ -66,7 +66,7 @@ Requirements
   with Direct3D 12 or Vulkan.
 
 Your own disc image
-  Red Two needs your Rogue Leader disc (USA GSWE64, Europe GSWP64 or Japan GSWJ13, revision 0) as
+  Red Two needs your Rogue Leader disc (USA GSWE64, Europe GSWP64, Japan GSWJ13 or Spain GSWS64, revision 0) as
   .iso, .gcm, .ciso, .rvz or .wia (Dolphin's formats), wherever it is: start red_two.exe and choose
   it on the launcher's disc page (type or paste its path, the file dialog, or the built-in
   browser). Red Two remembers it. One next to red_two.exe is found by itself; --disc "<path>"
@@ -84,8 +84,8 @@ Playing
   and quit (first page). Save states: Back + RB / Back + LB (F5 / F8).
 
 Where things are (portable: everything stays in this folder)
-  user\ next to red_two.exe: settings, the memory card (user\saves\GSWE64_A.raw, GSWP64_A.raw or
-  GSWJ13_A.raw for the European and Japanese discs; Dolphin and
+  user\ next to red_two.exe: settings, the memory card (user\saves\GSWE64_A.raw, GSWP64_A.raw,
+  GSWJ13_A.raw or GSWS64_A.raw for the European, Japanese and Spanish discs; Dolphin and
   Nintendont .raw cards of any size work there), save states, session logs, the shader cache,
   texture packs (user\textures\GSWE64\) and codes. Coming from 1.0, the first start copies your
   settings and controls into it, and the memory card if you unzipped over the old folder (else

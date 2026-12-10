@@ -58,7 +58,7 @@ void vmAramReport();  // R2_VM_SLOTS: the game's ARAM swap slots
 
 // --- releases of the game (cpu.cpp) -----------------------------------------------------
 // One program holds the recompiled code of every release it was built with (USA GSWE64, Europe
-// GSWP64, Japan GSWJ13; table.h). The disc decides which one runs: selectRegion before the game
+// GSWP64, Japan GSWJ13, Spain GSWS64; table.h). The disc decides which one runs: selectRegion before the game
 // boots (also sets up the function tables). The port's own code names the game's functions and
 // data by their USA addresses; GA() gives the same thing's address in the release being run.
 struct RegionCode;
@@ -66,6 +66,8 @@ const RegionCode* findRegion(const std::string& gameId);  // nullptr: not built 
 void selectRegion(const RegionCode* r);
 const char* regionId();          // "GSWE64" ... ("" before selectRegion)
 bool regionUsa();                // the USA release (GSWE64)
+bool regionPal();                // a PAL release: the European (GSWP64) or the Spanish (GSWS64) disc
+u32 regionGameObject();          // the game object in this release (the USA's 0x7FDE8000; the later build's own)
 std::string regionList();        // the releases built in, for messages ("USA (GSWE64), Europe (GSWP64)")
 const char* regionName(const std::string& gameId);  // "USA", "Europe", "Japan", or ""
 // The game ID of the disc being run, or before it boots of the disc chosen so far (the launcher

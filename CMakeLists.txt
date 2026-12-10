@@ -50,11 +50,11 @@ foreach(_c orig/GSWE64/sys/main.dol orig/GSWE64.iso orig/GSWE64.rvz)
     endif()
 endforeach()
 set(R2_DOL "${_r2_dol_default}" CACHE FILEPATH "main.dol or disc image of Star Wars: Rogue Leader (GSWE64)")
-# The other releases (Europe GSWP64, Japan GSWJ13): each one whose main.dol or disc image is found
+# The other releases (Europe GSWP64, Japan GSWJ13, Spain GSWS64): each one whose main.dol or disc image is found
 # is recompiled into the program too, and the disc the player starts decides which one runs
 # (config/<ID>/addrmap.txt translates the USA addresses the port uses; tools/region_match.py).
 # Empty: not built in (that disc is then refused with a message).
-set(R2_REGIONS_OTHER GSWP64 GSWJ13)
+set(R2_REGIONS_OTHER GSWP64 GSWJ13 GSWS64)
 foreach(_id ${R2_REGIONS_OTHER})
     set(_r2_def "")
     foreach(_c orig/${_id}/sys/main.dol orig/${_id}.iso orig/${_id}.rvz)

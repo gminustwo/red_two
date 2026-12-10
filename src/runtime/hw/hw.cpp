@@ -232,7 +232,7 @@ void viNoteFb(u32 hiOff) {
         s_viTop[1] = s_viTop[0];
         s_viTop[0] = addr;
     }
-    // The newer SDK of the European and Japanese discs puts the top field on the frame buffer's
+    // The newer SDK of the European, Japanese and Spanish discs puts the top field on the frame buffer's
     // second line (TFBL = frame + one line) and the bottom field on its first (BFBL = frame); the
     // USA disc's has them the other way round. BFBL comes second: a frame starts at the lower one.
     if (hiOff == 0x24 && addr < s_viTop[0] && s_viTop[0] - addr <= 0x1000) s_viTop[0] = addr;
@@ -540,11 +540,11 @@ void sramInit() {
     sramSetFlashId(1, zero);
     s_sram[0x13] = 0x2C;  // flags: stereo
     s_sram[0x12] = 0;     // English (the game does not ask: its text is a constant per disc, hle_TextLoad)
-    // The European disc: EuRGB60 on (ntd bit 6), as a PAL console set to 60 Hz. Its boot screen
+    // The European and Spanish discs: EuRGB60 on (ntd bit 6), as a PAL console set to 60 Hz. Its boot screen
     // then offers 50 / 60 Hz (0x7FC03DE8: OSGetEuRgb60Mode, or B held at power-on), which
     // hle_GameFrameDelta answers Yes at once; without it, it runs the PAL 50 Hz picture (a
     // 498-line frame buffer) the port is not made for.
-    if (!strcmp(regionId(), "GSWP64")) s_sram[0x11] |= 0x40;
+    if (regionPal()) s_sram[0x11] |= 0x40;
     u16 sum = 0, inv = 0;
     for (int i = 0; i < 4; i++) {
         const u16 w = u16(s_sram[0x0C + 2 * i] << 8 | s_sram[0x0D + 2 * i]);
@@ -684,7 +684,7 @@ void cardInit(int slot, const std::string& path) {
 
 // --- card images for the save importer (runtime.h) ----------------------------------------
 // One card per release of the game (<game ID>_A.raw: GSWE64_A.raw for the USA disc, GSWP64_A.raw,
-// GSWJ13_A.raw), as Dolphin keeps one per region: each release saves under its own game code.
+// GSWJ13_A.raw, GSWS64_A.raw), as Dolphin keeps one per region: each release saves under its own game code.
 std::string cardImagePath(int slot) {
     if (slot != 0) return {};
     const char* env = getenv("R2_CARD_A");

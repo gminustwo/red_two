@@ -47,11 +47,25 @@ void selectRegion(const RegionCode* r) {
 
 const char* regionId() { return g_region ? g_region->id : ""; }
 bool regionUsa() { return g_region && !strcmp(g_region->id, "GSWE64"); }
+bool regionPal() { return g_region && (!strcmp(g_region->id, "GSWP64") || !strcmp(g_region->id, "GSWS64")); }
+
+// The game object (the top-level loop's r31): the USA's 0x7FDE8000. The later build (Europe, Japan,
+// Spain) puts it at the start of its bss, which its larger data moves: the European disc's 0x7FDE9000,
+// the Japanese 0x7FDEB000, the Spanish 0x7FDF1000 (config/<ID>/addrmap.txt: 0x7FDE8254 -> +0x258 of
+// each). From +0x22C on its fields sit 4 bytes later than the USA's (the text language was added there).
+u32 regionGameObject() {
+    const char* id = regionId();
+    if (!strcmp(id, "GSWP64")) return NATIVE(0x7FDE9000u);
+    if (!strcmp(id, "GSWJ13")) return NATIVE(0x7FDEB000u);
+    if (!strcmp(id, "GSWS64")) return NATIVE(0x7FDF1000u);
+    return 0x7FDE8000u;
+}
 
 const char* regionName(const std::string& gameId) {
     if (gameId == "GSWE64") return "USA";
     if (gameId == "GSWP64") return "Europe";
     if (gameId == "GSWJ13") return "Japan";
+    if (gameId == "GSWS64") return "Spain";
     return "";
 }
 
