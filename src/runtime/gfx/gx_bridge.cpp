@@ -44,6 +44,7 @@
 #include <unordered_set>
 
 #include "../../../extern/aurora/lib/gx/fifo.hpp"
+#include "../../../extern/aurora/lib/webgpu/gpu.hpp"
 
 #ifdef _WIN32
 // user32 SetWindowPos without pulling <windows.h> into this file (its macros clash with GX names).
@@ -1553,6 +1554,19 @@ double displayRefresh() {
 }
 
 int displayRefreshHz() { return int(displayRefresh() + 0.5); }
+
+// The GPU's largest 2D texture side (Aurora asks Dawn for the adapter's best limits): the frame
+// buffer must fit in it (menu.cpp caps the internal resolution's scale). WebGPU's guaranteed 8192
+// until the device exists.
+unsigned maxTextureSize() {
+    static unsigned cached = 0;
+    if (!cached && aurora::webgpu::g_device) {
+        wgpu::Limits limits{};
+        aurora::webgpu::g_device.GetLimits(&limits);
+        cached = limits.maxTextureDimension2D;
+    }
+    return cached ? cached : 8192;
+}
 
 // The emulated retrace rate. With V-Sync on, a frame waits for the display's refresh: at 144 on
 // a 120 Hz display the game thread waited for Aurora's presents, so the game ran 111-120 frames a

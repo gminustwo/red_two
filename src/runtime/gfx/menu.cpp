@@ -1357,7 +1357,9 @@ void pageDisplay(settings::Settings& s) {
         }
     }
     if (enumRow("Internal resolution", s.resolution, settings::resolutionName,
-                "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window size."))
+                "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window "
+                "size. 5K and 8K render more lines than most screens show and shrink the picture to fit (supersampling): "
+                "for strong graphics cards only."))
         s_changed = s_display = true;
     {
         // MSAA: Aurora sets it up when it starts (WebGPU has 1 or 4 samples only)
@@ -3649,11 +3651,53 @@ static float displayAspect() {
     return own > 0.f ? own : settingAspect();
 }
 
+// The internal resolution's frame buffer scale, held where the frame buffer still fits the GPU's
+// largest texture: 5K and 8K at the widest aspects would pass it (8K at 32:9 is 15,360 wide, at
+// 52:9 24,960; the usual limit is 16,384).
+// A frame buffer larger than the window is shrunk to it with Aurora's area resampler (each
+// screen pixel the average of the frame buffer pixels it covers: supersampling); bilinear, which
+// at 3x and more reads one pixel of each block, otherwise.
+static void applyFrameBufferScale() {
+    static float sent = -1.f;
+    static int sentSampler = -1;
+    float scale = settings::resolutionScale(settings::get().resolution);
+    int w = 0, h = 0;
+    if (SDL_Window* win = aurora_get_window()) SDL_GetWindowSizeInPixels(win, &w, &h);
+    float aspect = 0.f;
+    int sampler = SAMPLER_BILINEAR;
+    if (scale > 0.f) {
+        aspect = s_appliedAspect;
+        if (aspect <= 0.f)  // the window's shape
+            aspect = w > 0 && h > 0 ? std::min(float(w) / float(h), settings::kMaxAspect) : 4.f / 3.f;
+        aspect = std::max(aspect, 4.f / 3.f);
+        const float limit = float(gfx::maxTextureSize());
+        const float most = std::floor(limit / (480.f * aspect) * 4.f) / 4.f;  // (quarter steps)
+        if (scale > most) scale = std::max(most, 1.f);
+        if (w > 0 && h > 0 && (480.f * scale > float(h) + 0.5f || 480.f * scale * aspect > float(w) + 0.5f))
+            sampler = SAMPLER_AREA;
+    }
+    if (sampler != sentSampler) {
+        sentSampler = sampler;
+        aurora_set_resampler(AuroraSampler(sampler));
+    }
+    if (scale == sent) return;
+    if (scale > 0.f) {
+        const bool held = scale != settings::resolutionScale(settings::get().resolution);
+        logf("gfx", "internal resolution %.0f lines (frame buffer about %.0fx%.0f)%s%s", 480.f * scale, 480.f * scale * aspect,
+             480.f * scale, sampler == SAMPLER_AREA ? ", averaged down to the window" : "",
+             held ? ": held there, the frame buffer must fit the GPU's largest textures" : "");
+    }
+    sent = scale;
+    VISetFrameBufferScale(scale);
+}
+
 static void applyDisplayAspect() {
     const float a = displayAspect();
-    if (a == s_appliedAspect) return;  // (AuroraSetDisplayAspect drains the GX worker)
-    s_appliedAspect = a;
-    AuroraSetDisplayAspect(a);
+    if (a != s_appliedAspect) {  // (AuroraSetDisplayAspect drains the GX worker)
+        s_appliedAspect = a;
+        AuroraSetDisplayAspect(a);
+    }
+    applyFrameBufferScale();  // (the window's shape may have changed)
 }
 
 // ubershaders (Aurora patch 0021): R2_UBER=0/1/2 (off, hybrid, every draw: testing) overrides
@@ -3664,8 +3708,7 @@ int uberShaderMode() {
 
 void applyDisplaySettings() {
     const settings::Settings& s = settings::get();
-    VISetFrameBufferScale(settings::resolutionScale(s.resolution));
-    applyDisplayAspect();
+    applyDisplayAspect();  // (and the internal resolution: applyFrameBufferScale)
     AuroraSetUberShaders(uberShaderMode());
     AuroraSetForcedAnisotropy(u16(s.anisotropy));  // (Aurora patch 0030)
     aurora_enable_vsync(s.vsync);  // (the surface is set up again on the render worker when it changes)

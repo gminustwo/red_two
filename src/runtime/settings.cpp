@@ -372,6 +372,8 @@ const char* resolutionName(Resolution r) {
     case Resolution::X2: return "960p (2x)";
     case Resolution::X3: return "1440p (3x)";
     case Resolution::X4K: return "2160p (4K)";
+    case Resolution::X5K: return "2880p (5K)";
+    case Resolution::X8K: return "4320p (8K)";
     default: return "?";
     }
 }
@@ -446,6 +448,8 @@ float resolutionScale(Resolution r) {
     case Resolution::X2: return 2.f;
     case Resolution::X3: return 3.f;
     case Resolution::X4K: return 4.5f;  // 480 * 4.5 = 2160 lines
+    case Resolution::X5K: return 6.f;   // 2880 lines (supersampling: issue #87)
+    case Resolution::X8K: return 9.f;   // 4320 lines
     default: return 0.f;
     }
 }

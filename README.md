@@ -200,8 +200,9 @@ version is out and opens its page; install the new APK over the old one.
   triggers, the buttons are A, B, X, Y, the bumpers, Back, Start and the stick clicks in that order,
   the hat is the D-pad. Rebind any of it in F1 > Controls (bind R and L to a throttle lever).
 - F11 or Alt+Enter toggles fullscreen; `--fullscreen` starts that way.
-- **Graphics** (F1, DISPLAY): internal resolution up to 4K, 4x MSAA anti-aliasing (from the next
-  start; WebGPU offers no other sample count) and anisotropic filtering up to 16x. **Widescreen**
+- **Graphics** (F1, DISPLAY): internal resolution up to 4K (5K and 8K for supersampling), 4x MSAA
+  anti-aliasing (from the next start; WebGPU offers no other sample count) and anisotropic filtering
+  up to 16x. **Widescreen**
   (16:9, 16:10, 21:9, 32:9, 48:9 or the window's shape, up to 52:9 for three screens side by side)
   widens the 3D view, puts the flight HUD at the screen edges and fills the screen in cutscenes
   (**Cinematic bars** keeps them in their 2.1:1 cinema frame with black bars instead); wider

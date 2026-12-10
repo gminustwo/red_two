@@ -265,7 +265,7 @@
       "id": "resolution",
       "label": "Internal resolution",
       "group": "Display",
-      "help": "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window size.",
+      "help": "What the game renders at. Window size follows the window; 4K renders 2160 lines whatever the window size. 5K and 8K render more lines than most screens show and shrink the picture to fit (supersampling): for strong graphics cards only.",
       "choices": [
         {
           "label": "Window size",
@@ -295,6 +295,18 @@
           "label": "2160p (4K)",
           "set": {
             "resolution": "4"
+          }
+        },
+        {
+          "label": "2880p (5K)",
+          "set": {
+            "resolution": "5"
+          }
+        },
+        {
+          "label": "4320p (8K)",
+          "set": {
+            "resolution": "6"
           }
         }
       ],
