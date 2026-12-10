@@ -1193,6 +1193,40 @@ void saveSyncSection() {
     }
 }
 
+// The save state slot and SAVE / LOAD, with both devices' hotkeys: on the GAME tab in game (the
+// first page the menu opens on; issue #88) and on CONTROLS, next to the hotkeys.
+void saveStateSection() {
+    heading("SAVE STATES");
+    {
+        settings::Settings& st = settings::get();
+        const bool sel = rowBegin("State slot", "The slot SAVE and LOAD and the save state hotkeys use (the next / previous "
+                                                "slot hotkeys change it too). States are kept in your Red Two folder, states.");
+        const std::string info = state::slotInfo(st.stateSlot);
+        char buf[64];
+        snprintf(buf, sizeof buf, "SLOT %d   %s", st.stateSlot, info.empty() ? "EMPTY" : info.c_str());
+        const int cur = st.stateSlot - 1;
+        const int next = choiceStep(cur, state::kSlots, selector("slot", buf, cur > 0, cur < state::kSlots - 1, sel), sel);
+        if (next != cur) {
+            st.stateSlot = next + 1;
+            s_changed = true;
+        }
+    }
+    if (buttonRow("Save state now", "SAVE", "Saves the game as it is right now into the slot."))
+        state::request(state::Op::Save, settings::get().stateSlot);
+    if (buttonRow("Load state now", "LOAD", "Puts the game back the way it was saved in the slot."))
+        state::request(state::Op::Load, settings::get().stateSlot);
+    {  // both devices' hotkeys at a glance (Controls' HOTKEYS rows show and change one device's)
+        const std::string padSave = hotkeys::label(settings::HkSaveState, true),
+                          padLoad = hotkeys::label(settings::HkLoadState, true),
+                          keySave = hotkeys::label(settings::HkSaveState, false),
+                          keyLoad = hotkeys::label(settings::HkLoadState, false);
+        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
+        ImGui::Text("   Controller: %s saves, %s loads        Keyboard: %s saves, %s loads", padSave.c_str(), padLoad.c_str(),
+                    keySave.c_str(), keyLoad.c_str());
+        ImGui::PopStyleColor();
+    }
+}
+
 void pageGame(settings::Settings& s) {
     if (discBrowserShown()) {
         pageBrowse(s);
@@ -1204,6 +1238,7 @@ void pageGame(settings::Settings& s) {
     }
     updateSection();
     saveSyncSection();
+    if (!s_launcher) saveStateSection();  // (nothing to save before the game runs)
     heading("GAME");
     if (s_launcher) {
         if (buttonRow("Start game", discReady() ? "LAUNCH" : "CHOOSE THE DISC FIRST",
@@ -2634,35 +2669,7 @@ void pageControls() {
             }
         }
     }
-    heading("SAVE STATES");
-    {
-        settings::Settings& st = settings::get();
-        const bool sel = rowBegin("State slot", "The slot the save state hotkeys use (the next / previous slot hotkeys "
-                                                "change it too). States are kept in your Red Two folder, states.");
-        const std::string info = state::slotInfo(st.stateSlot);
-        char buf[64];
-        snprintf(buf, sizeof buf, "SLOT %d   %s", st.stateSlot, info.empty() ? "EMPTY" : info.c_str());
-        const int cur = st.stateSlot - 1;
-        const int next = choiceStep(cur, state::kSlots, selector("slot", buf, cur > 0, cur < state::kSlots - 1, sel), sel);
-        if (next != cur) {
-            st.stateSlot = next + 1;
-            s_changed = true;
-        }
-    }
-    if (buttonRow("Save state now", "SAVE", "Saves the game as it is right now into the slot."))
-        state::request(state::Op::Save, settings::get().stateSlot);
-    if (buttonRow("Load state now", "LOAD", "Puts the game back the way it was saved in the slot."))
-        state::request(state::Op::Load, settings::get().stateSlot);
-    {  // both devices' hotkeys at a glance (the HOTKEYS rows below show and change one device's)
-        const std::string padSave = hotkeys::label(settings::HkSaveState, true),
-                          padLoad = hotkeys::label(settings::HkLoadState, true),
-                          keySave = hotkeys::label(settings::HkSaveState, false),
-                          keyLoad = hotkeys::label(settings::HkLoadState, false);
-        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
-        ImGui::Text("   Controller: %s saves, %s loads        Keyboard: %s saves, %s loads", padSave.c_str(), padLoad.c_str(),
-                    keySave.c_str(), keyLoad.c_str());
-        ImGui::PopStyleColor();
-    }
+    saveStateSection();
     heading("INPUT DEVICE");
     {
         const bool sel = rowBegin("Remap", "Which device's bindings this page shows and changes.");
