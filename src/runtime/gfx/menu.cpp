@@ -1609,6 +1609,62 @@ std::string s_raNote;                // the menu's own message (Dolphin's login)
 bool s_confirmLogout = false;
 int s_raDolphin = -1;                // Dolphin has a login: -1 not looked yet
 
+#ifndef __ANDROID__
+// "Log in with your phone"'s QR code under its row (ra_phone.cpp): black on white with the 4 modules
+// of white around it that readers need, each module whole pixels (sharp edges), and how it's going
+// beside it. Scrolled into view once when it appears.
+bool s_phoneCodeShown = false;
+void phoneCode(const ra::PhoneLogin& ph) {
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float fs = ImGui::GetFontSize();
+    const float x0 = std::floor(p0.x + s_valueX), y0 = std::floor(p0.y + 6.f * s_ui);
+    float side = 0.f;
+    if (ph.size && ph.state == ra::PhoneLogin::Waiting) {
+        const int total = ph.size + 8;
+        const int m = std::max(3, int(std::floor(std::min(320.f * s_ui, fs * 15.f) / float(total))));
+        side = float(m * total);
+        dl->AddRectFilled(ImVec2(x0, y0), ImVec2(x0 + side, y0 + side), IM_COL32_WHITE);
+        for (int y = 0; y < ph.size; y++)
+            for (int x = 0; x < ph.size;) {  // (a row's runs of dark modules, a rectangle each)
+                if (!ra::phoneLoginDark(ph, x, y)) {
+                    x++;
+                    continue;
+                }
+                int x1 = x;
+                while (x1 < ph.size && ra::phoneLoginDark(ph, x1, y)) x1++;
+                dl->AddRectFilled(ImVec2(x0 + float((4 + x) * m), y0 + float((4 + y) * m)),
+                                  ImVec2(x0 + float((4 + x1) * m), y0 + float((5 + y) * m)), IM_COL32_BLACK);
+                x = x1;
+            }
+    }
+    std::string text;
+    if (ph.state == ra::PhoneLogin::LoggingIn) {
+        text = "Logging in...";
+    } else if (!ph.size) {
+        text = "Making the code...";
+    } else {
+        if (!ph.msg.empty()) text = ph.msg + "\n\n";
+        char b[240];
+        snprintf(b, sizeof b,
+                 "Scan this code with your phone's camera and log in on the page it opens.\n\nYour phone needs to be on "
+                 "the same network as this computer:\n%s\n\nWaiting for your phone: %d:%02d left.",
+                 ph.where.c_str(), ph.secsLeft / 60, ph.secsLeft % 60);
+        text += b;
+    }
+    const float tx = x0 + (side > 0.f ? side + 24.f * s_ui : 0.f);
+    const float wrap = std::max(160.f * s_ui, p0.x + ImGui::GetContentRegionAvail().x - tx - 12.f * s_ui);
+    dl->AddText(ImGui::GetFont(), fs, ImVec2(tx, y0), kText, text.c_str(), nullptr, wrap);
+    const float textH = ImGui::CalcTextSize(text.c_str(), nullptr, false, wrap).y;
+    ImGui::Dummy(ImVec2(0.f, std::max(side, textH) + 14.f * s_ui));
+    if (!s_phoneCodeShown && side > 0.f) {
+        s_phoneCodeShown = true;
+        ImGui::ScrollToRect(ImGui::GetCurrentWindow(), ImRect(ImVec2(x0, p0.y), ImGui::GetItemRectMax()),
+                            ImGuiScrollFlags_KeepVisibleEdgeY);
+    }
+}
+#endif
+
 void pageAchievements(settings::Settings& s) {
     const ra::Status st = ra::status();
     heading("RETROACHIEVEMENTS");
@@ -1662,6 +1718,45 @@ void pageAchievements(settings::Settings& s) {
             }
         }
 #endif
+#ifndef __ANDROID__
+        {
+            // ra_phone.cpp: the same login, typed on the player's phone (its keyboard, its saved
+            // passwords): a QR code opens a page Red Two serves on this network while it's shown
+            const ra::PhoneLogin ph = ra::phoneLoginStatus();
+            const bool active = ph.state == ra::PhoneLogin::Waiting || ph.state == ra::PhoneLogin::LoggingIn;
+            const char* caption = ph.state == ra::PhoneLogin::LoggingIn ? "LOGGING IN..."
+                                  : active && ph.whereCount > 1          ? "SHOW THE NEXT ADDRESS"
+                                  : active                               ? "CODE SHOWN BELOW"
+                                                                         : "SHOW CODE";
+            std::string help =
+                active ? "Scan the code below with your phone's camera and log in on the page it opens. Your phone needs to "
+                         "be on the same network as this computer (the same Wi-Fi or router)."
+                       : "Type your name and password on your phone instead, with its own keyboard and saved passwords: "
+                         "this shows a code, you scan it with your phone's camera, and a login page opens there. Your phone "
+                         "needs to be on the same network as this computer. The page comes from Red Two on this computer, "
+                         "for 5 minutes; your password is scrambled on the way, and Red Two keeps only the login token.";
+            if (active && ph.whereCount > 1)
+                help += " Not opening on your phone? Press again for this computer's next address (" +
+                        std::to_string(ph.whereN) + " of " + std::to_string(ph.whereCount) + ").";
+#ifdef _WIN32
+            help += " Windows may ask once whether Red Two may use the network: allow it on private networks.";
+#endif
+            if (buttonRow("Log in with your phone", caption, help.c_str()) && ph.state != ra::PhoneLogin::LoggingIn) {
+                if (!s.achievements) {
+                    s.achievements = true;
+                    s_changed = true;
+                }
+                ra::phoneLoginStart();
+            }
+            if (active) {
+                phoneCode(ph);
+            } else {
+                s_phoneCodeShown = false;
+                if (ph.state == ra::PhoneLogin::Failed && !ph.msg.empty())
+                    infoRow("Phone login", ph.msg, ph.msg.c_str(), kAmber);
+            }
+        }
+#endif
         if (s_raDolphin < 0) s_raDolphin = ra::dolphinLoginAvailable() ? 1 : 0;
         if (s_raDolphin == 1 && buttonRow("Dolphin's login", "IMPORT",
                                           "Dolphin is logged in to RetroAchievements on this computer: use the same "
@@ -1671,6 +1766,10 @@ void pageAchievements(settings::Settings& s) {
         }
     } else {
         s_raNote.clear();  // (logged in: the Account row says it)
+#ifndef __ANDROID__
+        if (const ra::PhoneLogin ph = ra::phoneLoginStatus(); ph.state == ra::PhoneLogin::Waiting)
+            ra::phoneLoginStop();  // (logged in another way meanwhile: the page goes)
+#endif
         char b[160];
         snprintf(b, sizeof b, "%s  (%u points)", st.user.c_str(), st.score);
         infoRow("Account", b, "The retroachievements.org account unlocks go to (softcore points).");
