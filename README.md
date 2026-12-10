@@ -149,6 +149,11 @@ version is out and opens its page; install the new APK over the old one.
   controller: cross = A, circle = B, square = X, triangle = Y). Keyboard: WASD or arrows steer, Space = A (fire),
   Left Shift = B, E = X, Q = Y, R = Z, 1/2 = L/R, 3/4 = L/R half pressed, Enter = Start, IJKL = C-stick,
   TFGH = D-pad.
+- **The game's menus** (the title and menus, the hangar, the pause screen, cutscenes) read a
+  controller's face buttons by their labels: A / Cross accepts, B / Circle goes back, X / Square and
+  Y / Triangle are X and Y, whatever the buttons do in flight, so controls rebound for flying leave
+  the menus alone. F1 > Controls > **A accepts, B goes back** off gives the menus the flight
+  bindings again (with the defaults an Xbox controller's X goes back, as on the GameCube).
 - The game's button prompts show your controller's buttons (the one each GameCube button is
   bound to, e.g. "PRESS (Y)" and SELECT CRAFT's "(B) > pilot"): the PlayStation symbols on a
   PS3 / PS4 / PS5 controller, the Switch letters on a Switch Pro Controller or Joy-Cons, the Xbox

@@ -2573,6 +2573,15 @@ void pageControls() {
                       "X (the right button) goes back and B (the left one) clears. A always selects."))
             s_changed = true;
     }
+    heading("GAME MENUS");
+    if (toggleRow("A accepts, B goes back", settings::get().menuButtons,
+                  "In the game's own menus, the hangar, the pause screen and cutscenes, a controller's face buttons go by "
+                  "their labels whatever they do in flight: A / Cross accepts, B / Circle goes back, X / Square and "
+                  "Y / Triangle are X and Y. Your bindings apply while you fly. Off: the menus use the flight bindings "
+                  "too (with the default ones, an Xbox controller's X goes back, as on the GameCube).")) {
+        s_changed = true;
+        buttonIconsUpdate();
+    }
     heading("ON-SCREEN BUTTONS");
     {
         settings::Settings& st = settings::get();

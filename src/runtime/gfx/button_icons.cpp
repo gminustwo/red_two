@@ -253,8 +253,11 @@ const Face* faceFor(Style style, SDL_GamepadButton b) {
     return nullptr;
 }
 
-// the face a GameCube button is bound to on port 1's controller (else the default)
+// the face a GameCube button is bound to on port 1's controller (else the default). With the menu
+// layout (settings menu_buttons) the one labeled for it: the prompts are the menus'.
 SDL_GamepadButton boundFace(const GameIcon& icon) {
+    const int gc = icon.name[0] == 'A' ? 0 : icon.name[0] == 'B' ? 1 : icon.name[0] == 'X' ? 2 : 3;
+    if (const int face = input::menuFace(gc); face >= 0) return SDL_GamepadButton(face);
     const auto source = aurora::pad::port_controller(0);
     if (!source) return icon.defaultFace;
     const auto& c = aurora::pad::controls();

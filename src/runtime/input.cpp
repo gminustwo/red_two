@@ -321,6 +321,8 @@ bool s_port1PlayStation = false;  // port 1's controller is a PlayStation one (b
 bool s_port1Switch = false;       // ... a Nintendo Switch one
 bool s_port1GameCube = false;     // ... a GameCube one (the adapter's, Nintendo's USB one)
 
+void port1MenuFaces(SDL_Gamepad* g);  // (below: the menu layout)
+
 // the session log says which controller port 1 has whenever that changes (automatic or taken over)
 void logPort1() {  // JoystickAccess held
     static aurora::input::SourceId s_logged = 0;
@@ -332,6 +334,7 @@ void logPort1() {  // JoystickAccess held
     s_port1PlayStation = isPlayStation(type);
     s_port1Switch = isNintendoSwitch(type);
     s_port1GameCube = isGameCube(type);
+    port1MenuFaces(g);
     const char* typeName = SDL_GetGamepadStringForType(type);
     if (g)
         logf("input", "port 1 controller: '%s' (vid %04x, pid %04x, type %s)", SDL_GetGamepadName(g), SDL_GetGamepadVendor(g),
@@ -602,6 +605,66 @@ void bumperTest(const PADStatus& p1) {  // JoystickAccess held
     SDL_SetJoystickVirtualAxis(joy, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, Sint16(std::lround(-32768.0 + s.rt * 65535.0)));
 }
 
+// R2_MENU_LAYOUT_TEST=<seconds> (automated runs, with R2_BG_PADS=1 and the real controllers hidden):
+// a virtual Xbox controller presses each face button for a second, then holds B (its right one)
+// while pressing START (in flight: the pause screen opens) and after, and logs what the game got
+// from each step and whether the player was flying (settings menu_buttons).
+void menuLayoutTest(const PADStatus& p1) {  // JoystickAccess held
+    static const double start = getenv("R2_MENU_LAYOUT_TEST") ? atof(getenv("R2_MENU_LAYOUT_TEST")) : -1.0;
+    if (start < 0) return;
+    static const auto t0 = std::chrono::steady_clock::now();
+    const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() - start;
+    static SDL_Joystick* joy = nullptr;
+    static int step = -1;
+    struct Step {
+        const char* what;
+        int face;  // SDL_GamepadButton held, -1 none
+        bool start;
+    };
+    static const Step kSteps[] = {
+        {"nothing", -1, false},
+        {"A (south)", SDL_GAMEPAD_BUTTON_SOUTH, false},
+        {"B (east)", SDL_GAMEPAD_BUTTON_EAST, false},
+        {"X (west)", SDL_GAMEPAD_BUTTON_WEST, false},
+        {"Y (north)", SDL_GAMEPAD_BUTTON_NORTH, false},
+        {"B held", SDL_GAMEPAD_BUTTON_EAST, false},
+        {"B held + START", SDL_GAMEPAD_BUTTON_EAST, true},
+        {"B still held", SDL_GAMEPAD_BUTTON_EAST, false},
+        {"nothing", -1, false},
+        {"B again", SDL_GAMEPAD_BUTTON_EAST, false},
+        {"nothing", -1, false},
+    };
+    constexpr int kN = int(std::size(kSteps));
+    if (t < 0 || step >= kN) return;
+    if (!joy) {
+        SDL_VirtualJoystickDesc desc;
+        SDL_INIT_INTERFACE(&desc);
+        desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
+        desc.vendor_id = 0x045E;   // an Xbox One S controller's ids: Aurora's Xbox bindings,
+        desc.product_id = 0x02EA;  // SDL's Xbox labels
+        desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
+        desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
+        desc.name = "Red Two menu layout test pad";
+        const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
+        joy = id ? SDL_OpenJoystick(id) : nullptr;
+        logf("input", "menu layout test: virtual gamepad %s", joy ? "attached" : SDL_GetError());
+        if (!joy) step = 99;
+        return;
+    }
+    const int now = int(t - 1.0);
+    if (now <= step || now < 0) return;
+    if (step >= 0)
+        logf("input", "menu layout test (%s): %-15s -> A %d B %d X %d Y %d START %d", playerFlying() ? "flying" : "not flying",
+             kSteps[step].what, int((p1.button & PAD_BUTTON_A) != 0), int((p1.button & PAD_BUTTON_B) != 0),
+             int((p1.button & PAD_BUTTON_X) != 0), int((p1.button & PAD_BUTTON_Y) != 0), int((p1.button & PAD_BUTTON_START) != 0));
+    step = now;
+    if (step >= kN) return;
+    const Step& s = kSteps[step];
+    for (int b : {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST, SDL_GAMEPAD_BUTTON_NORTH})
+        SDL_SetJoystickVirtualButton(joy, b, b == s.face);
+    SDL_SetJoystickVirtualButton(joy, SDL_GAMEPAD_BUTTON_START, s.start);
+}
+
 // R2_JOYSTICK_TEST=<seconds> (automated runs, with R2_BG_PADS=1 and the real controllers hidden):
 // a virtual flight stick (4 axes, 8 buttons, a hat; no gamepad layout) appears, gets the generic
 // one (mapPlainJoysticks) and should take port 1; then each 1 s one step - the stick right, the
@@ -841,7 +904,134 @@ void curvePort(PADStatus& e, int i) {
     curveTrigger(e.triggerLeft, e.button & PAD_TRIGGER_L, s_bumperClicks[i]);
     curveTrigger(e.triggerRight, e.button & PAD_TRIGGER_R, s_bumperClicks[i]);
 }
+
+// --- the game's menus by the buttons' labels (settings menu_buttons, issue #85) ----------------
+// Controls rebound for flight moved the game's own menus with them: with A on a trigger, nothing
+// on the face confirmed, and an Xbox pad went back with X (Aurora's GameCube-shaped default puts
+// GameCube B on X). With the setting on, whenever the player is not flying (the front end, the
+// hangar, the pause screen, cutscenes, results) a controller's four face buttons are read by
+// their labels: A / Cross is the game's A (accept), B / Circle its B (back), X / Square X,
+// Y / Triangle Y - on a Switch controller its A (the right one) accepts, a GameCube controller
+// stays as it is. Other buttons, the sticks and the keyboard keep their bindings. Flying, the
+// bindings apply as they are. A face button held across a switch stays muted until it is let go:
+// fire held while pausing must not turn into B, which closes the pause screen again.
+constexpr SDL_GamepadButton kFace[4] = {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST,
+                                        SDL_GAMEPAD_BUTTON_NORTH};
+constexpr u16 kFaceBits = PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y;
+bool s_menuLayout[PAD_CHANMAX] = {};
+u8 s_facesMuted[PAD_CHANMAX] = {};
+SDL_GamepadButton s_port1MenuFace[4] = {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST,
+                                        SDL_GAMEPAD_BUTTON_NORTH};  // GameCube A, B, X, Y (button prompts)
+
+// the game's button (A / B / X / Y) a face button stands for in the menus: by its label, else
+// by its place on an Xbox pad
+u16 menuBit(SDL_Gamepad* g, int face) {
+    switch (SDL_GetGamepadButtonLabel(g, kFace[face])) {
+    case SDL_GAMEPAD_BUTTON_LABEL_A:
+    case SDL_GAMEPAD_BUTTON_LABEL_CROSS: return PAD_BUTTON_A;
+    case SDL_GAMEPAD_BUTTON_LABEL_B:
+    case SDL_GAMEPAD_BUTTON_LABEL_CIRCLE: return PAD_BUTTON_B;
+    case SDL_GAMEPAD_BUTTON_LABEL_X:
+    case SDL_GAMEPAD_BUTTON_LABEL_SQUARE: return PAD_BUTTON_X;
+    case SDL_GAMEPAD_BUTTON_LABEL_Y:
+    case SDL_GAMEPAD_BUTTON_LABEL_TRIANGLE: return PAD_BUTTON_Y;
+    default: break;
+    }
+    constexpr u16 kXbox[4] = {PAD_BUTTON_A, PAD_BUTTON_B, PAD_BUTTON_X, PAD_BUTTON_Y};
+    return kXbox[face];
+}
+
+void port1MenuFaces(SDL_Gamepad* g) {  // JoystickAccess held
+    constexpr u16 kGc[4] = {PAD_BUTTON_A, PAD_BUTTON_B, PAD_BUTTON_X, PAD_BUTTON_Y};
+    for (int b = 0; b < 4; b++) {
+        s_port1MenuFace[b] = kFace[b];
+        if (g)
+            for (int f = 0; f < 4; f++)
+                if (menuBit(g, f) == kGc[b]) s_port1MenuFace[b] = kFace[f];
+    }
+}
+
+// The game's buttons the keyboard's bindings for A / B / X / Y hold down now (Aurora reads the
+// keyboard into port 1 too: the menu layout keeps those).
+u16 keyboardFaceBits() {
+    const auto& c = aurora::pad::controls();
+    const std::pair<aurora::binding::ControlId, u16> faces[] = {
+        {c.a, PAD_BUTTON_A}, {c.b, PAD_BUTTON_B}, {c.x, PAD_BUTTON_X}, {c.y, PAD_BUTTON_Y}};
+    int n = 0;
+    const bool* keys = SDL_GetKeyboardState(&n);
+    if (!keys) return 0;
+    u16 bits = 0;
+    for (const auto& [id, bit] : faces)
+        for (const Binding& b : aurora::pad::bindings_for_control(aurora::pad::ProfileTarget::keyboard(0), id))
+            if (const auto* k = b.input.control.get_if<PhysIn::Key>(); k && int(k->scancode) < n && keys[k->scancode]) bits |= bit;
+    return bits;
+}
+
+void menuLayout(PADStatus* st) {  // JoystickAccess held
+    const bool want = settings::get().menuButtons && !playerFlying();
+    const auto& c = aurora::pad::controls();
+    const std::pair<aurora::binding::ControlId, u16> controls[] = {
+        {c.a, PAD_BUTTON_A},         {c.b, PAD_BUTTON_B},         {c.x, PAD_BUTTON_X},          {c.y, PAD_BUTTON_Y},
+        {c.z, PAD_TRIGGER_Z},        {c.start, PAD_BUTTON_START}, {c.l, PAD_TRIGGER_L},         {c.r, PAD_TRIGGER_R},
+        {c.up, PAD_BUTTON_UP},       {c.down, PAD_BUTTON_DOWN},   {c.left, PAD_BUTTON_LEFT},    {c.right, PAD_BUTTON_RIGHT}};
+    for (int i = 0; i < PAD_CHANMAX; i++) {
+        PADStatus& e = st[i];
+        const auto src = aurora::pad::port_controller(u32(i));
+        SDL_Gamepad* g = src && e.err == PAD_ERR_NONE ? SDL_GetGamepadFromID(aurora::input::gamepad_for_source(src)) : nullptr;
+        if (!g) {
+            s_menuLayout[i] = want;
+            s_facesMuted[i] = 0;
+            continue;
+        }
+        u8 down = 0;
+        for (int f = 0; f < 4; f++)
+            if (SDL_GetGamepadButton(g, kFace[f])) down |= u8(1 << f);
+        if (want != s_menuLayout[i]) {
+            s_menuLayout[i] = want;
+            s_facesMuted[i] = down;
+        }
+        s_facesMuted[i] &= down;
+        if (!want && !s_facesMuted[i]) continue;  // flying: the bindings as they are
+        // what each face button gives the game through the bindings, and the game's buttons bound
+        // to face buttons only
+        u16 viaFace[4] = {}, faceOnly = 0;
+        for (const auto& [id, bit] : controls) {
+            bool face = false, other = false;
+            for (const Binding& b : aurora::pad::bindings_for_control(aurora::pad::ProfileTarget::controller(src), id)) {
+                int f = -1;
+                if (const auto* gb = b.input.control.get_if<PhysIn::GamepadButton>())
+                    for (int k = 0; k < 4; k++)
+                        if (gb->button == kFace[k]) f = k;
+                if (f >= 0) {
+                    viaFace[f] |= bit;
+                    face = true;
+                } else {
+                    other = true;
+                }
+            }
+            if (face && !other) faceOnly |= bit;
+        }
+        u16 drop = 0;  // what the muted faces press through the bindings
+        for (int f = 0; f < 4; f++)
+            if (s_facesMuted[i] & (1 << f)) drop |= viaFace[f];
+        if (!want) {  // flying, with a face button still held from the menus
+            e.button = u16(e.button & ~(drop & faceOnly));
+            continue;
+        }
+        u16 bits = 0;
+        for (int f = 0; f < 4; f++)
+            if ((down & ~s_facesMuted[i]) & (1 << f)) bits |= menuBit(g, f);
+        if (i == 0) bits |= keyboardFaceBits();
+        e.button = u16((e.button & ~(kFaceBits | faceOnly)) | bits);
+        if (faceOnly & PAD_TRIGGER_L) e.triggerLeft = 0;  // (a face bound to the trigger: its analog value too)
+        if (faceOnly & PAD_TRIGGER_R) e.triggerRight = 0;
+    }
+}
 }  // namespace
+
+int menuFace(int gcButton) {
+    return settings::get().menuButtons && gcButton >= 0 && gcButton < 4 ? int(s_port1MenuFace[gcButton]) : -1;
+}
 
 void rescaleHalfPresses() {
     if (!s_ready || !s_pads) return;
@@ -903,6 +1093,7 @@ void poll() {
         logPort1();
         setUpControllers();
         PADRead(st);
+        menuLayout(st);  // the game's menus by the face buttons' labels
         if (s_curveTriggers[0] && st[0].err == PAD_ERR_NONE) {  // (the test's log: after the curve)
             PADStatus p1 = st[0];
             curveTrigger(p1.triggerRight, p1.button & PAD_TRIGGER_R);
@@ -914,6 +1105,7 @@ void poll() {
         applyRumble();
         shape();
         bumperTest(st[0]);
+        menuLayoutTest(st[0]);
         stickTest(st[0]);
         joystickTest(st[0]);
         gyro::apply(st[0], true);

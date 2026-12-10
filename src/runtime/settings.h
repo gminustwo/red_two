@@ -151,6 +151,9 @@ struct Settings {
     // A GameCube controller in Red Two's menus: B (its left face button) goes back and X (the right
     // one) clears, as GameCube menus do; off, they work by position like other controllers' B / X
     bool gcMenuBBack = false;
+    // The game's own menus (front end, hangar, pause screen, cutscenes) read a controller's face
+    // buttons by their labels, whatever the controls are bound to for flight (input.cpp; issue #85)
+    bool menuButtons = true;
     int stickSensitivity = 100;  // 25..200
     StickCurve stickCurve = StickCurve::GameCube;  // the game's own response (the user's call, 2026-11-25)
     // Gyro aiming (gyro.cpp): turning and tilting the controller (the Steam Deck itself, a
