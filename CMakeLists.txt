@@ -223,6 +223,11 @@ add_library(rcheevos STATIC ${R2_RCHEEVOS_SOURCES}
 target_include_directories(rcheevos PUBLIC extern/rcheevos/include)
 target_compile_definitions(rcheevos PUBLIC RC_CLIENT_SUPPORTS_HASH PRIVATE _CRT_SECURE_NO_WARNINGS)
 
+# --- QR Code generator (Project Nayuki): extern/qrcodegen, MIT ---------------------------------
+# the code ACHIEVEMENTS shows to log in from a phone (src/runtime/ra_phone.cpp)
+add_library(qrcodegen STATIC extern/qrcodegen/qrcodegen.c)
+target_include_directories(qrcodegen PUBLIC extern/qrcodegen)
+
 # --- runtime ----------------------------------------------------------------------------
 set(R2_RUNTIME_SOURCES
     src/runtime/main.cpp
@@ -258,6 +263,7 @@ set(R2_RUNTIME_SOURCES
     src/runtime/savestate.cpp
     src/runtime/hotkeys.cpp
     src/runtime/achievements.cpp
+    src/runtime/ra_phone.cpp
     src/runtime/ra_web_login.cpp
     src/runtime/http.cpp
     src/runtime/update.cpp
@@ -313,9 +319,9 @@ endif()
 target_compile_definitions(red_two PRIVATE ${R2_DEFS})
 target_compile_options(red_two PRIVATE ${_r2_arch} ${_r2_fp})
 target_link_libraries(red_two PRIVATE r2game aurora::core aurora::gx aurora::vi aurora::pad xxHash::xxhash zstd::libzstd
-    rcheevos PNG::PNG nlohmann_json::nlohmann_json)
+    rcheevos qrcodegen PNG::PNG nlohmann_json::nlohmann_json)
 if(WIN32)
-    target_link_libraries(red_two PRIVATE winmm dbghelp winhttp ws2_32 ZLIB::ZLIB)
+    target_link_libraries(red_two PRIVATE winmm dbghelp winhttp ws2_32 iphlpapi ZLIB::ZLIB)
 elseif(ANDROID)
     # Android: position-independent (save states then load only within a session: the system
     # puts the library anywhere), no stack protector (as the generated code), segments aligned

@@ -246,9 +246,13 @@ version is out and opens its page; install the new APK over the old one.
   bought with points go back on sale, with their cost returned and the medals won there erased
   (with the points those medals earned), so you can buy them in another order.
 - **RetroAchievements** (F1 > Achievements): log in with your retroachievements.org account
-  (only the login token is stored), on a sign-in page Red Two opens in your browser, or take
-  Dolphin's login; softcore only, so save states and
-  cheats stay usable. Unlocks pop up in the top right corner.
+  (only the login token is stored), on a sign-in page Red Two opens in your browser, from your
+  phone, or take Dolphin's login; softcore only, so save states and cheats stay usable. Unlocks pop
+  up in the top right corner. **Log in with your phone** shows a QR code: scan it with the phone's
+  camera and log in on the page it opens, with the phone's keyboard and saved passwords (handy on a
+  Steam Deck in Game Mode). The phone needs to be on the same network as the computer; Red Two serves
+  that page itself while the code is shown (5 minutes at most), the password is scrambled on the
+  way, and Windows may ask once whether Red Two may use the network.
 - **Reset game**, **Back to launcher** and **Quit to desktop** are on the menu's first tab, GAME.
 - **Retry mission** (GAME tab, during a mission): starts the mission over, as the game's own REPLAY
   MISSION does after a failure: 3 lives, nothing recorded for the attempt. From the game's pause

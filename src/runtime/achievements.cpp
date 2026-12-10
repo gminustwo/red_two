@@ -313,6 +313,7 @@ void RC_CCONV onLogin(int result, const char* error, rc_client_t* client, void*)
     if (result != RC_OK || !u) {
         s_message = std::string("Login failed: ") + (error ? error : "?");  // (rc_client logs it)
         webLoginResult(false, s_message);
+        phoneLoginResult(false, s_message);
         if (result == RC_INVALID_CREDENTIALS || result == RC_EXPIRED_TOKEN) {
             settings::get().raToken.clear();  // a token that no longer works: log in again
             settings::save();
@@ -333,6 +334,7 @@ void RC_CCONV onLogin(int result, const char* error, rc_client_t* client, void*)
     popup("RETROACHIEVEMENTS", b);
     webLoginResult(true, std::string("Signed in as ") + u->display_name +
                              ". You can close this tab and go back to Red Two.");
+    phoneLoginResult(true, "");
     startGame();
 }
 
@@ -436,6 +438,7 @@ void frame() {
     }
     for (auto& r : replies) r();
     webLoginPoll();
+    phoneLoginPoll();
     if (!settings::get().achievements) return;
     startGame();  // once both the login and the hash are there
     if (rc_client_is_game_loaded(s_client)) rc_client_do_frame(s_client);
@@ -453,6 +456,7 @@ void idle() {
     }
     for (auto& r : replies) r();
     webLoginPoll();
+    phoneLoginPoll();
     if (!settings::get().achievements) return;
     startGame();
     rc_client_idle(s_client);
