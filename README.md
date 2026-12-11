@@ -319,8 +319,8 @@ version is out and opens its page; install the new APK over the old one.
 ## Reporting a problem
 
 Open an issue on the [Issues](https://github.com/gminustwo/red_two/issues/new/choose) page and pick
-**Bug report** (or **Feature request** for an idea): the form asks for what helps. Please check
-the open issues first, and report one problem per issue. What to have at hand:
+**Bug report**: the form asks for what helps. Please check the open issues first, and report one
+problem per issue. What to have at hand:
 
 - **Red Two's version**: under the menu's title (F1, or the controller's Back / Select), e.g.
   "VERSION 1.3". Newer versions may already fix it: the menu offers updates at the top of its
@@ -347,6 +347,10 @@ the open issues first, and report one problem per issue. What to have at hand:
 
 A save state from just before the problem can help too, but states only load into the build that
 made them: mention that you have one, and we'll ask for it if needed.
+
+Ideas and feature requests go on
+[Discussions > Feature Requests](https://github.com/gminustwo/red_two/discussions/categories/feature-requests)
+instead, where others can upvote them; if someone asked already, upvote theirs.
 
 ## How it works
 
