@@ -1,6 +1,6 @@
 """Runs the functions tools/decomp.py made against the game's own code, on the made-up worlds of the decompilation's checker.
 
-    decomp_test.py <decompilation> <gen dir of the release> <scratch dir> [units ...] [--runs N] [--seconds S] [--jobs N]
+    decomp_test.py <decompilation> <scratch dir> [units ...] [--runs N] [--seconds S] [--jobs N]
 
 (decomp.py --test writes the files this needs into <scratch dir>.)
 """
