@@ -15,11 +15,13 @@ image of the game, for the downloads as for your own build, revision 0 of any re
 memory card and save states.
 
 **Downloads**: Windows (zip), Linux / Steam Deck (AppImage), macOS (Apple Silicon, zip) and
-Android (APK, experimental) builds are on the [Releases](../../releases) page. They contain the game's code in recompiled form, none of its data:
+Android (APK, experimental) builds are on the [Releases](../../releases) page. They contain the game's code in compiled form, none of its data:
 start it and choose your disc image (`.iso`, `.gcm`, `.ciso`, `.rvz` or `.wia`, wherever it is) on the
 launcher's disc page: type or paste its path, pick it in the file dialog, or find it in the
 built-in browser (controller-friendly). Red Two remembers it; one next to the program is also
 found by itself.
+Since 1.6.1 the downloads run the USA disc's game code almost entirely from a decompilation (C++ written from
+the game's code, not part of this repository), the other discs' from the recompiler.
 Or build Red Two yourself (below): the build recompiles the game from your disc. The Windows zip
 is portable (everything of yours stays in its `user` folder) and brings the Visual C++ runtime
 with it; it needs a CPU with AVX2 (Intel Haswell / AMD Ryzen or newer) and says so otherwise.
@@ -409,7 +411,7 @@ cinematic bars and faster audio catch-up. Rendering is [Aurora](https://github.c
 ## Legal
 
 Red Two is released under the [MIT License](LICENSE). It covers this repository's own code
-only, not the game's code that a build (and the prebuilt downloads) contain in recompiled form.
+only, not the game's code that a build (and the prebuilt downloads) contain in compiled form.
 
 This repository contains no code or assets from the game. Star Wars and Rogue Leader are
 trademarks of Lucasfilm Ltd.; GameCube is a trademark of Nintendo. This project is not

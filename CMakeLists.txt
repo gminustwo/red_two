@@ -104,7 +104,7 @@ target_link_libraries(disc_compare PRIVATE zstd::libzstd)
 # --- generated code ---------------------------------------------------------------------
 # gen/<ID>/: one release's code (namespace rt::<ID>); gen/regions.cpp lists the releases built in.
 set(GEN_DIR "${CMAKE_BINARY_DIR}/gen")
-set(R2_DECOMP "" CACHE PATH "a decompilation of the USA release to build its functions from (empty: recompiled ones)")
+set(R2_DECOMP "" CACHE PATH "a decompilation of the USA release to build its functions from, or a folder with what tools/decomp.py made of it on another machine (empty: recompiled ones)")
 if(R2_HOST_RECOMP)
     set(_r2_recomp "${R2_HOST_RECOMP}")
     set(_r2_recomp_dep "${R2_HOST_RECOMP}")
@@ -157,9 +157,6 @@ foreach(_id ${R2_REGIONS})
     # The USA release's functions from a decompilation (a folder outside this repository) instead of
     # recompiled ones: tools/decomp.py
     if(R2_DECOMP AND _id STREQUAL "GSWE64")
-        find_package(Python3 REQUIRED COMPONENTS Interpreter)
-        set(R2_DECOMP_PYTHON "${Python3_EXECUTABLE}" CACHE FILEPATH "the Python that runs tools/decomp.py (with capstone)")
-        set(R2_DECOMP_CLANG "" CACHE FILEPATH "a clang++ that knows PowerPC, for tools/decomp.py")
         set(_dsrc "${_dir}/decomp_data.cpp")
         foreach(i RANGE 47)
             if(i LESS 10)
@@ -168,18 +165,34 @@ foreach(_id ${R2_REGIONS})
                 list(APPEND _dsrc "${_dir}/decomp_${i}.cpp")
             endif()
         endforeach()
-        set(_dargs "")
-        if(R2_DECOMP_CLANG)
-            set(_dargs --clang "${R2_DECOMP_CLANG}")
+        if(EXISTS "${R2_DECOMP}/decomp.h")
+            # made already (its decomp*.cpp, decomp.h and interface.txt): only for the same interface
+            string(REPLACE "${_dir}/" "${R2_DECOMP}/" _dgot "${_dsrc}")
+            list(APPEND _dgot "${R2_DECOMP}/decomp.h")
+            add_custom_command(
+                OUTPUT ${_dsrc} "${_dir}/decomp.h"
+                COMMAND "${CMAKE_COMMAND}" -E compare_files --ignore-eol "${R2_DECOMP}/interface.txt" "${_dir}/interface.txt"
+                COMMAND "${CMAKE_COMMAND}" -E copy ${_dgot} "${_dir}"
+                DEPENDS "${_dir}/funcs.h" ${_dgot} "${R2_DECOMP}/interface.txt"
+                COMMENT "Taking the functions made from the decompilation"
+                VERBATIM)
+        else()
+            find_package(Python3 REQUIRED COMPONENTS Interpreter)
+            set(R2_DECOMP_PYTHON "${Python3_EXECUTABLE}" CACHE FILEPATH "the Python that runs tools/decomp.py (with capstone)")
+            set(R2_DECOMP_CLANG "" CACHE FILEPATH "a clang++ that knows PowerPC, for tools/decomp.py")
+            set(_dargs "")
+            if(R2_DECOMP_CLANG)
+                set(_dargs --clang "${R2_DECOMP_CLANG}")
+            endif()
+            file(GLOB_RECURSE _ddeps CONFIGURE_DEPENDS "${R2_DECOMP}/src/*" "${R2_DECOMP}/include/*" "${R2_DECOMP}/config/*")
+            add_custom_command(
+                OUTPUT ${_dsrc} "${_dir}/decomp.h"
+                COMMAND "${R2_DECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/decomp.py" "${R2_DECOMP}" "${_dir}"
+                    --keep "${CMAKE_SOURCE_DIR}/config/GSWE64/decomp_keep.txt" ${_dargs} ${R2_DECOMP_ARGS}
+                DEPENDS "${_dir}/funcs.h" tools/decomp.py ${_ddeps}
+                COMMENT "Building the game's functions from the decompilation"
+                VERBATIM)
         endif()
-        file(GLOB_RECURSE _ddeps CONFIGURE_DEPENDS "${R2_DECOMP}/src/*" "${R2_DECOMP}/include/*" "${R2_DECOMP}/config/*")
-        add_custom_command(
-            OUTPUT ${_dsrc} "${_dir}/decomp.h"
-            COMMAND "${R2_DECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/decomp.py" "${R2_DECOMP}" "${_dir}"
-                --keep "${CMAKE_SOURCE_DIR}/config/GSWE64/decomp_keep.txt" ${_dargs} ${R2_DECOMP_ARGS}
-            DEPENDS "${_dir}/funcs.h" tools/decomp.py ${_ddeps}
-            COMMENT "Building the game's functions from the decompilation"
-            VERBATIM)
         list(APPEND GEN_SOURCES ${_dsrc})
         # (funcs.h includes decomp.h when it is there: the recompiled files wait for it)
         set_source_files_properties(${_src} PROPERTIES OBJECT_DEPENDS "${_dir}/decomp.h")
