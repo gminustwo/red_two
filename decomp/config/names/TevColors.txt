@@ -1,0 +1,5 @@
+# The constant colors of the graphics chip; see src/Engine/TevColors.cpp
+7FD2C9CC TevColorsInit           # all of them black
+7FD2CAA0 TevColorSetRgb          # keeps the alpha
+7FD2CB18 TevColorSetParts
+7FE05E50 gTevColors              # what the chip has

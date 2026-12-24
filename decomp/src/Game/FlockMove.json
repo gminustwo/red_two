@@ -1,0 +1,5 @@
+{"flags": ["-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-opt-disable=function-attrs"],
+ "args": {"FlockLeaderOf": {"2": [0, 255], "3": [0, 7]}, "FlockPlaceMember": {"2": [0, 7]},
+          "FlockMoveMember": {"4": [0, 7]}, "FlockMoveMemberLevel": {"4": [0, 7]},
+          "FlockFindPlace": {"5": [0, 7], "7": [0, 7]}},
+ "types": {"ObjFlock": {"mFormation": [0, 7]}}}

@@ -1,0 +1,6 @@
+# The processor's clock, read once a frame.
+80095E20 gFrameTicks             # when the frame began, and how long the one before took
+7FC265B4 FrameTicksInit          # GameModeOpen calls it
+7FC265E4 FrameTicksClose         # GameModeClose
+7FC265EC FrameTicksReset         # FrameClockReset
+7FC26618 FrameTicksNext          # FrameBegin, LoadingFrameBegin

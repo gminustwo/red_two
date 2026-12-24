@@ -1,0 +1,13 @@
+# The flash at the muzzle with each shot
+7FC753C0 ShotFlashSetup          # (sprite): the graphics chip's state for the next ones
+7FC7554C ShotFlashDrawOne        # (sprite, place from the camera, size, alpha)
+7FC75638 ShotFlashesClear
+7FC757FC ShotFlashAdd            # (kind, position, alpha, size, range)
+7FC75978 ShotFlashesOpen
+7FC75A14 ShotFlashesClose
+7FC75A6C ShotFlashesDraw         # and forgets them
+80093AE8 gShotFlashColor
+80095E90 gShotFlashesFree
+7FDF17F8 gShotFlashSprites
+7FDF18A8 gShotFlashes
+7FDF24A8 gShotFlashLists

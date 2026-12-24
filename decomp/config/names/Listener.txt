@@ -1,0 +1,12 @@
+# Where the sounds are heard from (Game/Listener.cpp).
+7FD509B0 ListenerInit
+7FD50A14 ListenerCut            # the camera jumps
+7FD50A20 ListenerUpdate
+7FDDBF00 kListenerPos
+7FDDBF0C kListenerHeading
+7FDDBF18 kListenerUp
+7FDDBF24 kNoSpeed
+7FE1BF80 gListener
+7FE1C010 gEar                   # the camera at the last SoundsUpdate
+80096280 gListenerCut
+80096281 gListenerStands

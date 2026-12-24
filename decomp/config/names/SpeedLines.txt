@@ -1,0 +1,13 @@
+7FDF3FD8 gSpeedLines
+7FDC98B8 kSpeedLineColors
+7FC841D8 SpeedLinesSetUpDraw     # (camera)
+7FC843A4 SpeedLineMake           # the emitter's maker
+7FC844BC SpeedLinesInit
+7FC84548 SpeedLinesClose
+7FC8459C SpeedLinesDraw          # (camera)
+7FC84784 SpeedLinesUpdate        # (dt)
+7FC84894 SpeedLinesClear
+7FC84918 SpeedLinesFollow        # (dt)
+7FC84AA4 SpeedLinesStart         # (their way): for the missions Razor, Endor and Escape
+7FC84C18 SpeedLinesSetDir
+7FC84C64 SpeedLinesSetStrength   # 0 to 1; mission scripts set it

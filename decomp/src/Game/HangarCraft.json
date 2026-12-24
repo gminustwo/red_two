@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks", "-fcheck-new", "-mllvm", "-max-store-memcpy=32"], "expanded": ["operator new"],
+ "types": {"ObjHangarCraft": {"mCraft": [0, 13], "mOffered": [0, 1], "mUsable": [0, 1], "mCalamari": [0, 1], "mPlayerNear": [0, 1]}}}

@@ -1,0 +1,1 @@
+{"flags": ["-ffp-contract=off", "-fwrapv", "-fno-inline-functions", "-finline-hint-functions"]}

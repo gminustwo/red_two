@@ -1,0 +1,64 @@
+# The X-wing, like the B-wing in BWing.txt: PLAYERconfigEntryXWing, PLAYERcockpitXWing, PLAYERcraftXWing... in the game's type
+# information. "table" is the craft's table of virtual functions at 7FDC75B8. XWingData's names are in CraftData.txt.
+7FC64228 XWingLoadData               # speeds, turning, "xwing"
+7FC6440C XWingCockpitInit            # cockpit's table +0x54
+7FC64430 XWingCockpitReset           # +0x5C
+7FC6449C XWingCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftXWing
+7FC644E0 XWingCockpitPoseModel       # +0x70
+7FC64520 XWingCockpitDraw            # follows the craft's wings
+7FC645D8 XWingWingPosition           # table +0x2C8
+7FC64674 XWingCreate                 # new, then the table's +0xD8; called by CraftCreate for class 0
+7FC647B8 XWingSetEngines
+7FC647F0 XWingEngineSound
+7FC64850 XWingReset                  # +0x10C: wings open
+7FC648BC XWingMakeCockpit            # +0xE8
+7FC64950 XWingSetGlow
+7FC649BC XWingWingsMoving            # +0x2D4
+7FC64A2C XWingWingsClosed            # +0x2D0
+7FC64A58 XWingWingsOpen              # +0x2CC
+7FC64A84 XWingCheckWings             # the button, or a shot with closed wings
+7FC64BAC XWingPoseModel              # +0x2E0
+7FC64BEC XWingMoveWings              # opens or closes them, 1 s
+7FC64D38 XWingUpdate
+7FC64EF4 XWingCloseWings
+7FC64F7C XWingSend                   # sends the craft to a place, wings closed at first
+7FC6512C XWingView1                  # one camera view each
+7FC6519C XWingView2
+7FC65214 XWingView3
+7FC65294 XWingWingsOpening
+7FC652F4 XWingWingsClosing
+# Effects
+7FC653FC XWingGlowBones
+7FC65408 XWingGlowInnerBones
+7FC65414 XWingPlasmaBones
+7FC65420 XWingEffectsInit
+7FC65490 XWingEffectsClose
+7FC654C8 XWingEffectsReset
+7FC6550C XWingEffectsUpdate
+7FC65538 XWingEffectsDraw
+7FC6559C XWingPlasmaParams
+7FC655A8 XWingGlowInnerParams
+7FC655B4 XWingGlowParams
+# Weapons
+7FDC7CD0 kXWingGuns                  # bones of the craft, then of the cockpit
+7FDC7CF0 kXWingTubes
+7FC655C0 XWingFire                   # (lasers, shot): 1 two, 2 one, 3 a charged one from all four
+7FC65C30 XWingMissileMuzzle          # (missiles, out, craft, stay) -> bone; the tubes take turns
+7FC65D10 XWingWeaponsInit            # (craft, slot, link); weapons' table +0x08
+7FC65D84 XWingWeaponsReset           # +0x2C
+7FC65DF4 XWingWeaponsClose           # +0x0C
+7FC65E40 XWingWeaponsUnlock          # +0x24
+7FC65E84 XWingWeaponsLock            # +0x28
+7FC65EC8 XWingWeaponsDisable         # +0x34
+7FC65F34 XWingWeaponsEnable          # +0x38
+7FC65FA0 XWingLaserCharge            # +0x58
+7FC65FA8 XWingFillAmmo               # +0x10
+7FC65FB4 XWingSetAmmo                # +0x14
+7FC65FBC XWingGetAmmo                # +0x18
+7FC65FC4 XWingSetSlot                # +0x1C
+7FC65FE8 XWingGetSlot                # +0x20
+7FC6600C XWingTargets                # +0x5C
+7FC66030 XWingForgetTargets          # +0x60
+7FC66054 XWingDrawMarks              # +0x50
+7FC660B4 XWingWeaponsUpdate          # +0x30
+7FC66178 XWingMissileSound           # 6 from the cockpit, 5 from outside

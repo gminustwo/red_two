@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-ffp-contract=off"],
+ "types": {"Game": {"mMission": [0, 25], "mMissionPart": [0, 3], "mNextMission": [0, 25]}}}

@@ -1,0 +1,41 @@
+# The pause menu, src/Game/PauseMenu.cpp
+7FCD85B4 PauseState              # (row) which text of a setting shows: on or off
+7FCD8754 PauseChange             # (row, way) the options of ProgressSetOption
+7FCD8964 PauseMove               # (way)
+7FCD90B4 PauseShowPage           # (page, item)
+7FCD9820 PauseStart              # after START
+7FCDA5DC PauseDrawBar            # a volume
+7FCDAB84 PauseDrawPicture        # the mission's last picture, behind the menu
+7FCDADEC PauseOpen               # loads the package "pauseMenu"
+7FCDAFE0 PauseClose
+7FDCC7E0 gPauseTexts
+7FDCCB44 gPauseMainPage          # these four: what the code sets as the page
+7FDCCBA4 gPauseGamePage
+7FDCCC34 gPauseSoundPage
+7FDCCCA4 gPauseAbortPage
+7FDF7E98 gPauseMenu
+80093EC0 kPauseTitleColor
+80093EC4 kPauseTextColor
+80093EC8 kPauseBlinkTo
+80093ECC kPauseBlinkFrom
+80093ED0 kPauseReachedColor
+80093ED4 kPauseMarkShadow
+80093ED8 kPauseBarColor
+80093EDC kPauseBarBack
+80093EE0 kPauseBarShadow
+80093EE4 kPauseLightColor
+80093EE8 kPauseAmbient
+80093EEC kPauseBarWidth
+80093EF0 kPauseBarHeight
+80093EF4 kPauseBarAbove
+80093EF8 kPauseDarkness
+7FDCCD04 kPauseTexts
+7FDF8018 gPausePools             # four PausePools, right behind gPauseMenu
+80093EFC kObjectiveScale
+80093F00 kObjectiveLines
+80093F04 kObjectiveGap
+80093F08 gObjectivesTextX
+80093F0C kObjectiveWidth
+80093F10 kObjectiveLeast
+80093F14 kObjectiveMarkGap
+80093F18 kObjectiveMarkScale

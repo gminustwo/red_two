@@ -1,0 +1,68 @@
+# The missiles in flight: WPNRocket and the classes made from it. The names of the classes come from the game's type
+# information, those of the functions from their places in the tables of virtual functions.
+7FC6F8C8 NewObject::NewObject          # WObject's constructor
+7FC6F8C8 NewObject::__ct
+7FC705A8 RocketInit                     # (this, muzzle, damage, owner, speed)
+7FC706F4 RocketStart                    # nothing
+7FC706F8 RocketUpdate
+7FC70918 RocketHit                      # nothing
+7FC7091C RocketUpdateTrail              # nothing
+7FC70920 RocketSteer                    # nothing
+7FC70924 RocketSplit
+7FC7092C RocketSetHeld
+7FC70934 RocketDelete                   # the destructor
+7FC70998 TorpedoDestroy
+7FC709F8 TorpedoDelete
+7FC70A6C TorpedoFire                    # makes one
+7FC70B60 TorpedoModelLoad                   # the model "prTorp"
+7FC70BFC TorpedoModelUnload
+7FC70C20 TorpedoUpdate
+7FC70C98 TorpedoDraw
+7FC70CF0 TorpedoUpdateTrail
+7FC70CF4 HomingTorpedoDestroy
+7FC70D54 HomingTorpedoDelete
+7FC70DD8 HomingTorpedoStart
+7FC70E08 HomingTorpedoSteer
+7FC70EB4 HomingTorpedoFire              # makes one
+7FC71020 MissileDestroy
+7FC71070 MissileDelete
+7FC710E4 MissileFire                    # makes one
+7FC711B8 MissileModelLoad                   # the model "missile"
+7FC71254 MissileModelUnload
+7FC71278 MissileDraw
+7FC712D0 MissileUpdateTrail
+7FC712FC HomingMissileDestroy
+7FC7134C HomingMissileDelete
+7FC713D0 HomingMissileInit
+7FC714A8 HomingMissileStart
+7FC714D8 HomingMissileSteer
+7FC71584 HomingMissileFire              # makes one
+7FC716B8 ClusterDestroy
+7FC71708 ClusterDelete
+7FC7178C ClusterSplit                   # lets its missiles go
+7FC719AC ClusterFindTargets
+7FC719B4 ClusterRelease
+7FC71A78 ClusterFire                    # makes one
+7FC71B70 HomingClusterDestroy
+7FC71BC0 HomingClusterDelete
+7FC71C54 HomingClusterFindTargets
+7FC71DE0 HomingClusterRelease
+7FC71FA4 NewRocket::NewRocket           # WPNRocket's constructor
+7FC71FA4 NewRocket::__ct
+7FC71FEC HomingClusterFire              # makes one
+7FDF1598 gTorpedoFiles
+7FDF15A4 gMissileFiles
+80095E80 gTorpedoModel
+80095E84 gMissileModel
+7FC0D4A4 NewObject::__nw
+7FDBC4B0 NewObject::__vt
+7FDC90B4 NewRocket::__vt
+7FDC904C NewTorpedo::__vt
+7FDC8FE4 NewHomingTorpedo::__vt
+7FDC8F20 NewMissile::__vt
+7FDC8EB8 NewHomingMissile::__vt
+7FDC8E10 NewCluster::__vt
+7FDC8DA0 NewHomingCluster::__vt
+80098408 kCraftKind
+7FC6F8C8 _ZN9NewObjectC2Ev      # the same constructors, as clang calls them for a base class
+7FC71FA4 _ZN9NewRocketC2Ev

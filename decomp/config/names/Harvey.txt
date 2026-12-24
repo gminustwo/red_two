@@ -1,0 +1,23 @@
+# The battle in the distance, 7FC7D8C0 to 7FC7F56F. The game calls the classes FXHarveyBase, FXHarveyBespin and so on.
+80095EB8 gHarvey
+7FDC9614 gHarveyBespinTable
+7FDC9644 gHarveyRazorTable
+7FDC9674 gHarveyEndorTable
+7FDC96A0 gHarveyDs1Table
+7FDC96B4 gHarveyTable
+7FC7D8C0 HarveyIsOff
+7FC7DA9C HarveyLaserStart
+7FC7DE60 HarveyLaserUpdate
+7FC7DFDC HarveyLaserInit
+7FC7DFE8 HarveyDelete
+7FC7E034 HarveyDs1Delete
+7FC7E090 HarveyDs1Update
+7FC7E2F8 HarveyEndorDelete
+7FC7E354 HarveyEndorNote
+7FC7E388 HarveyEndorUpdate
+7FC7E91C HarveyRazorDelete
+7FC7E978 HarveyRazorNote
+7FC7EA08 HarveyRazorUpdate
+7FC7EF14 HarveyBespinDelete
+7FC7EF70 HarveyBespinUpdate
+7FC7F56C HarveyNote

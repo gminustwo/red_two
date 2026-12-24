@@ -1,0 +1,7 @@
+# Craft's own functions for its camera, 7FC3F938 to 7FC40344
+7FC3F938 CraftStartView              # (craft, view, fly in, seconds) table +0x2F8
+7FC3FA74 CraftCameraControl          # table +0x304: the buttons and the stick that change the view, then CameraAdjust
+7FC40080 CameraStickY                # (input) -1 to 1, turned round if the player asked for it
+7FC400D0 CameraStickX                # the same for the other axis
+7FC40120 CraftShowKiller             # (craft, object id, voice or -1) table +0x33C
+7FC4017C CraftViewCockpit            # (craft, ViewOffset) table +0x310

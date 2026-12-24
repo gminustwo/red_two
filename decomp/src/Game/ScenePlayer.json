@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-ffp-contract=off"],
+ "types": {"Scene": {"mNumber": [0, 19], "mNext": [-1, 19], "mPlayerShip": [-1, 13]}, "SceneActorData": {"mShip": [-1, 13], "mCopy": [-1, 13]}}}

@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-inline", "auto", "-bool", "off", "-d", "bool=int", "-d", "true=1", "-d", "false=0"],
+  "flags": ["-fno-inline-functions"]
+}

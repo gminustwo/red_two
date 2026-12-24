@@ -1,0 +1,35 @@
+# The way of a picture to the screen (src/Engine/Video.cpp)
+7FD436D4 VideoInit                # (buffers, width)
+7FD443B8 VideoReset               # (oneByOne)
+7FD4458C VideoSetSize             # (width, height, own, -)
+7FD449E4 VideoSetSizeInFrame      # (own, height, stretch)
+7FD44CE8 VideoSetPart             # the part of the picture that is drawn to
+7FD44D78 VideoSetView             # (nearer)
+7FD44E14 VideoSetMargins
+7FD44EA4 VideoNoSmoothEdges
+7FD44ED4 VideoBeginFrame          # textures and shadows come first
+7FD44F28 VideoSmoothEdges
+7FD44FB8 VideoBeginPicture        # (world)
+7FD4536C VideoWaitForRoom         # at the start of a frame
+7FD4543C VideoDrawBlack
+7FD45618 VideoDrawLast            # the overlay, or black
+7FD45B50 VideoCopyOut
+7FD45FF8 VideoEndFrame
+7FD462A0 VideoSkipTimes           # GameFrameDelta gives the normal time for ten frames
+7FD462B4 VideoWait                # (black) until everything is drawn
+7FD466A4 VideoNextFrame           # lets the chip go on
+7FD46834 VideoDrawDone            # the GXSetDrawDoneCallback function
+7FD46A10 VideoBeforeRetrace       # the VISetPreRetraceCallback function
+7FD46CA0 VideoAfterRetrace        # the VISetPostRetraceCallback function
+7FD46D84 VideoChangeMode
+7FD46FF4 VideoSetWide             # (on) black bars
+7FD47018 VideoIsWide
+7FD47034 VideoSetHalves           # smooth edges in the whole picture, drawn in two halves
+7FD47048 VideoDropKept
+7FD4711C VideoKeep                # the next picture, as a texture
+7FD471B4 VideoGetKept             # (width, height, y, x)
+7FD47204 VideoBetweenHalves
+7FD474B0 VideoSetProgressive     # (progressive)
+7FD47E28 VideoCopyPicture        # (pixels, half)
+7FD47F3C VideoCopyPart           # (pixels, x, y, width, height, format)
+7FE0C418 gVideo

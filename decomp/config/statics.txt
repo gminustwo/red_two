@@ -1,0 +1,638 @@
+7FDBDE38 Engine/Cloth.cpp - Cloth::__vt
+7FDBDE88 Engine/CylinderCollider.cpp - CylinderCollider::__vt
+7FDBDF1C Engine/GameCollider.cpp - GameCollider::__vt
+7FDBDF88 Engine/Collider.cpp - PhysicsCollider::__vt
+7FDBE01C Engine/SphereCollider.cpp - SphereCollider::__vt
+7FDBE080 Engine/PhysicsForce.cpp - PhysicsForce::__vt
+7FDBE0D0 Engine/DragForce.cpp - DragForce::__vt
+7FDBE120 Engine/GravityForce.cpp - GravityForce::__vt
+7FDBE170 Engine/SphereForce.cpp - SphereForce::__vt
+7FDBE1F4 Engine/SpringForce.cpp - SpringForce::__vt
+7FDBE224 Engine/LargeVector.cpp - LargeVector::__vt
+7FDBE248 Engine/ParticleSystem.cpp - ParticleSystem::__vt
+7FDBE270 Engine/SymmetricMatrix.cpp - SymmetricMatrix::__vt
+7FDBE28C Game/Cockpit.cpp fn_7FC2E0F4 limit
+7FDBE36C Game/CraftData.cpp - CraftData::__vt
+7FDBEAF8 Game/CraftManager.cpp - kCraftNames ?
+7FDBEE04 Game/Vox.cpp - VoxR2::__vt
+7FDBEE30 Game/Vox.cpp - VoxVader::__vt
+7FDBEE5C Game/Vox.cpp - VoxWedge::__vt
+7FDBEE88 Game/Vox.cpp - VoxLuke::__vt
+7FDBEE98 Game/Vox.cpp - Vox::__vt
+7FDBF460 Game/AWing.cpp - AWingCockpit::__vt
+7FDBF520 Game/AWing.cpp - AWingData::__vt
+7FDBFF48 Game/BWing.cpp - BWingCockpit::__vt
+7FDC0008 Game/BWing.cpp - BWingData::__vt
+7FDC0924 Game/CloudCar.cpp - CloudCarCockpit::__vt
+7FDC09E8 Game/CloudCar.cpp - CloudCarData::__vt
+7FDC1390 Game/Falcon.cpp - FalconCockpit::__vt
+7FDC1450 Game/Falcon.cpp - FalconData::__vt
+7FDC1B80 Game/FalconGun.cpp - FalconGunCockpit::__vt
+7FDC1C44 Game/FalconGun.cpp - FalconGunData::__vt
+7FDC248C Game/Nsf.cpp - NsfCockpit::__vt
+7FDC254C Game/Nsf.cpp - NsfData::__vt
+7FDC2E2C Game/Rudi.cpp - RudiCockpit::__vt
+7FDC2EEC Game/Rudi.cpp - RudiData::__vt
+7FDC3BA0 Game/Shuttle.cpp - ShuttleCockpit::__vt
+7FDC3C64 Game/Shuttle.cpp - ShuttleData::__vt
+7FDC4720 Game/Skyhopper.cpp - SkyhopperCockpit::__vt
+7FDC47E4 Game/Skyhopper.cpp - SkyhopperData::__vt
+7FDC50F8 Game/Slave.cpp - SlaveCockpit::__vt
+7FDC51B8 Game/Slave.cpp - SlaveData::__vt
+7FDC5C18 Game/Snowspeeder.cpp - SnowspeederCockpit::__vt
+7FDC5CE0 Game/Snowspeeder.cpp - SnowspeederData::__vt
+7FDC6710 Game/Tie.cpp - TieCockpit::__vt
+7FDC67D0 Game/Tie.cpp - TieData::__vt
+7FDC707C Game/Vader.cpp - VaderCockpit::__vt
+7FDC713C Game/Vader.cpp - VaderData::__vt
+7FDC7A38 Game/XWing.cpp - XWingCockpit::__vt
+7FDC7AF8 Game/XWing.cpp - XWingData::__vt
+7FDC8598 Game/YWing.cpp - YWingCockpit::__vt
+7FDC8658 Game/YWing.cpp - YWingData::__vt
+7FDC8A6C Game/Bolts.cpp - gBoltPictures ?
+7FDC8AFC Game/Bolts.cpp - gNozzlePictures ?
+7FDC8B2C Game/Bolts.cpp - NewIonRear::__vt
+7FDC8BC0 Game/Bolts.cpp - NewLaserNozzle::__vt
+7FDC8C1C Game/Bolts.cpp - NewLaserImage::__vt
+7FDC92E8 Game/ShotFlash.cpp - kShotFlashNames
+7FDC9460 Game/EngineGlow.cpp - kEngineGlowNames
+7FDC9540 Game/Trail.cpp - NewTrail::__vt
+7FDC9730 Game/Flares.cpp - kFlareImages
+7FDC97F8 Game/Smoke.cpp - NewFlakSmoke::__vt
+7FDC9864 Game/Smoke.cpp - NewSmokeForces::__vt
+7FDC9918 Game/CraftWake.cpp - kXWingWake ?
+7FDC994C Game/CraftWake.cpp - kBWingWake ?
+7FDC9980 Game/CraftWake.cpp - kAWingWake ?
+7FDC99B4 Game/CraftWake.cpp - kCloudCarWake ?
+7FDC99E8 Game/CraftWake.cpp - kSnowspeederWake ?
+7FDC9A1C Game/CraftWake.cpp - kYWingWake ?
+7FDC9A50 Game/CraftWake.cpp - kFalconWake ?
+7FDC9A84 Game/CraftWake.cpp - kTieWake ?
+7FDC9AB8 Game/CraftWake.cpp - kVaderWake ?
+7FDC9AEC Game/CraftWake.cpp - kSkyhopperWake ?
+7FDC9B20 Game/CraftWake.cpp - kShuttleWake ?
+7FDC9B54 Game/CraftWake.cpp - kSlaveWake ?
+7FDC9B88 Game/CraftWake.cpp - kNsfWake ?
+7FDC9BBC Game/CraftWake.cpp - kRudiWake ?
+7FDC9D2C Game/VolFog.cpp - NewVolFog::__vt
+7FDC9E34 Game/IonSparks.cpp - kLookNames
+7FDC9EF8 Game/IonSparks.cpp - NewIonSparks::__vt
+7FDC9F98 Game/GlowLights.cpp - kGlowNames
+7FDC9FD4 Game/ParticleEmitter.cpp - NewEmitter::__vt
+7FDCA62C Game/Decorations.cpp - Tree::__vt
+7FDCA6A0 Game/Decorations.cpp - DecorationTree::__vt
+7FDCA7AC Game/Decorations.cpp - QuadTreeStatic::__vt
+7FDCA7E0 Game/RayCast.cpp - kPolygonAxes ?
+7FDCA874 Game/Hangar.cpp - gHangarTitle ?
+7FDCA89C Game/Hangar.cpp - gHangarHint ?
+7FDCAA08 Game/Hangar.cpp - gHangarNames
+7FDCC148 Game/Hud.cpp - gPictureData ?
+7FDCC520 Game/WingOrders.cpp - sLeftKinds
+7FDCC52C Game/WingOrders.cpp - sRightKinds
+7FDCCF68 Game/PauseMenu.cpp PauseOpen sides
+7FDCCF68 Game/PauseMenu.cpp PauseShowPage sides
+7FDCCF68 Game/PauseMenu.cpp fn_7FCD9888 sides
+7FDCCF68 Game/PauseMenu.cpp fn_7FCDB0E0 sides
+7FDCD0FC Game/Academy.cpp - NewAi::__vt
+7FDCD0FC Game/Atat.cpp - NewAi::__vt
+7FDCD0FC Game/Atst.cpp - NewAi::__vt
+7FDCD0FC Game/Flock.cpp - NewAi::__vt
+7FDCD0FC Game/HothObjects.cpp - NewAi::__vt
+7FDCD0FC Game/HothTripods.cpp - NewAi::__vt
+7FDCD0FC Game/ObjAWing.cpp - NewAi::__vt
+7FDCD0FC Game/ObjAtpt.cpp - NewAi::__vt
+7FDCD0FC Game/ObjBWing.cpp - NewAi::__vt
+7FDCD0FC Game/ObjBespin.cpp - NewAi::__vt
+7FDCD0FC Game/ObjCapitalShips.cpp - NewAi::__vt
+7FDCD0FC Game/ObjCloudCar.cpp - NewAi::__vt
+7FDCD0FC Game/ObjDs2Core.cpp - NewAi::__vt
+7FDCD0FC Game/ObjDummy.cpp - NewAi::__vt
+7FDCD0FC Game/ObjFalcon.cpp - NewAi::__vt
+7FDCD0FC Game/ObjImperialLander.cpp - NewAi::__vt
+7FDCD0FC Game/ObjImperialTroopers.cpp - NewAi::__vt
+7FDCD0FC Game/ObjMaw.cpp - NewAi::__vt
+7FDCD0FC Game/ObjProbeDroid.cpp - NewAi::__vt
+7FDCD0FC Game/ObjRebelTroopers.cpp - NewAi::__vt
+7FDCD0FC Game/ObjShuttle.cpp - NewAi::__vt
+7FDCD0FC Game/ObjSkyhopper.cpp - NewAi::__vt
+7FDCD0FC Game/ObjSnowspeeder.cpp - NewAi::__vt
+7FDCD0FC Game/ObjSpaceRocks.cpp - NewAi::__vt
+7FDCD0FC Game/ObjSpaceSlug.cpp - NewAi::__vt
+7FDCD0FC Game/ObjStarDestroyer.cpp - NewAi::__vt
+7FDCD0FC Game/ObjTatooine.cpp - NewAi::__vt
+7FDCD0FC Game/ObjTie.cpp - NewAi::__vt
+7FDCD0FC Game/ObjTripodCarry.cpp - NewAi::__vt
+7FDCD0FC Game/ObjXWing.cpp - NewAi::__vt
+7FDCD0FC Game/ObjYWing.cpp - NewAi::__vt
+7FDCD0FC Game/ObjYavin.cpp - NewAi::__vt
+7FDCD0FC Game/SimpleObjects.cpp - NewAi::__vt
+7FDCD0FC Game/Turret.cpp - NewAi::__vt
+7FDCD0FC Game/VolFog.cpp - NewAi::__vt
+7FDCD378 Game/ObjBWing.cpp - NewWinged::__vt
+7FDCD378 Game/ObjShuttle.cpp - NewWinged::__vt
+7FDCD378 Game/ObjXWing.cpp - NewWinged::__vt
+7FDCD41C Game/ObjAWing.cpp - NewFiring::__vt
+7FDCD41C Game/ObjBWing.cpp - NewFiring::__vt
+7FDCD41C Game/ObjCloudCar.cpp - NewFiring::__vt
+7FDCD41C Game/ObjFalcon.cpp - NewFiring::__vt
+7FDCD41C Game/ObjImperialTroopers.cpp - NewFiring::__vt
+7FDCD41C Game/ObjProbeDroid.cpp - NewFiring::__vt
+7FDCD41C Game/ObjRebelTroopers.cpp - NewFiring::__vt
+7FDCD41C Game/ObjShuttle.cpp - NewFiring::__vt
+7FDCD41C Game/ObjSkyhopper.cpp - NewFiring::__vt
+7FDCD41C Game/ObjSnowspeeder.cpp - NewFiring::__vt
+7FDCD41C Game/ObjTie.cpp - NewFiring::__vt
+7FDCD41C Game/ObjXWing.cpp - NewFiring::__vt
+7FDCD41C Game/ObjYWing.cpp - NewFiring::__vt
+7FDCD4B8 Game/Atst.cpp - NewMoving::__vt
+7FDCD4B8 Game/Flock.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjAWing.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjAtpt.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjBWing.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjCapitalShips.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjCloudCar.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjDummy.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjFalcon.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjImperialLander.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjImperialTroopers.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjProbeDroid.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjRebelTroopers.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjShuttle.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjSkyhopper.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjSnowspeeder.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjTie.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjXWing.cpp - NewMoving::__vt
+7FDCD4B8 Game/ObjYWing.cpp - NewMoving::__vt
+7FDCD8B4 Game/SimpleObjects.cpp - NewExhaust::__vt
+7FDCD96C Game/SimpleObjects.cpp - NewTower::__vt
+7FDCDA0C Game/SimpleObjects.cpp - NewObstacle::__vt
+7FDCDA68 Game/Academy.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/HothObjects.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjBespin.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjDs2Core.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjMaw.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjStarDestroyer.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjTatooine.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/ObjYavin.cpp - NewSimpleAi::__vt
+7FDCDA68 Game/SimpleObjects.cpp - NewSimpleAi::__vt
+7FDCDAE4 Game/CraftSelect.cpp - NewSelectSimple::__vt
+7FDCDAE4 Game/HothObjects.cpp - NewSimple::__vt
+7FDCDAE4 Game/ObjBespin.cpp - NewSimple::__vt
+7FDCDAE4 Game/ObjYavin.cpp - NewSimple::__vt
+7FDCDAE4 Game/SimpleObjects.cpp - NewSimple::__vt
+7FDCDAE4 Game/TechUpgrade.cpp - NewSimple::__vt
+7FDCDF70 Game/Sky.cpp - NewSky::__vt
+7FDCE00C Game/TechUpgrade.cpp - NewTechUpgrade::__vt
+7FDCE0F4 Game/WorldDummy.cpp - NewWorldDummy::__vt
+7FDCE3E4 Game/Flock.cpp - NewFlock::__vt
+7FDCE6E4 Game/ObjTie.cpp - NewTieWing::__vt
+7FDCE738 Game/ObjTie.cpp - NewVader::__vt
+7FDCE830 Game/ObjTie.cpp - NewBomber::__vt
+7FDCE92C Game/ObjTie.cpp - NewInterceptor::__vt
+7FDCE9C8 Game/ObjTie.cpp - NewTie::__vt
+7FDCEC78 Game/Turret.cpp - NewTurboLaserTurret::__vt
+7FDCED30 Game/Turret.cpp - NewDeathStar2Turret::__vt
+7FDCEDE8 Game/Turret.cpp - NewDeathStarTurret::__vt
+7FDCEE9C Game/Turret.cpp - NewSmallGun::__vt
+7FDCEF50 Game/Turret.cpp - NewIonCannon::__vt
+7FDCEFD0 Game/Academy.cpp - NewTurret::__vt
+7FDCEFD0 Game/HothObjects.cpp - NewTurret::__vt
+7FDCEFD0 Game/HothTripods.cpp - NewTurret::__vt
+7FDCEFD0 Game/ObjCapitalShips.cpp - NewTurret::__vt
+7FDCEFD0 Game/ObjMaw.cpp - NewTurret::__vt
+7FDCEFD0 Game/ObjYavin.cpp - NewTurret::__vt
+7FDCEFD0 Game/Turret.cpp - NewTurret::__vt
+7FDCF54C Game/CraftSelect.cpp - NewCraftSelect::__vt
+7FDCF5A4 Game/CraftSelect.cpp - NewSelectCraft::__vt
+7FDCF6E0 Game/ObjDummy.cpp - NewDummy::__vt
+7FDCF9CC Game/ObjSkyhopper.cpp - NewSkyhopper::__vt
+7FDCFB4C Game/ObjTatooine.cpp - NewC3PO::__vt
+7FDCFBF8 Game/ObjTatooine.cpp - NewR2D2::__vt
+7FDCFCE4 Game/ObjTatooine.cpp - NewSandcrawler::__vt
+7FDCFD94 Game/ObjTatooine.cpp - NewDewback::__vt
+7FDCFE44 Game/ObjTatooine.cpp - NewBantha::__vt
+7FDCFEF0 Game/ObjTatooine.cpp - NewBarge::__vt
+7FDCFF68 Game/ObjTatooine.cpp - NewThing::__vt
+7FDD0034 Game/ObjTatooine.cpp - NewBuildings::__vt
+7FDD0584 Game/Academy.cpp - kAcademyModels ?
+7FDD0B0C Game/Academy.cpp - NewSlaveGun::__vt
+7FDD0BE0 Game/Academy.cpp - NewAaBuilding::__vt
+7FDD0EE8 Game/Academy.cpp - NewRadioTower::__vt
+7FDD10FC Game/Academy.cpp - NewBuilding::__vt
+7FDD1C30 Game/ObjMaw.cpp - NewGunSphere::__vt
+7FDD1CD0 Game/ObjMaw.cpp - NewShieldCore::__vt
+7FDD1DEC Game/ObjMaw.cpp - NewGunTower::__vt
+7FDD1F44 Game/ObjMaw.cpp - NewMawBase::__vt
+7FDD23E8 Game/ObjSpaceRocks.cpp - NewSpaceDebris::__vt
+7FDD2450 Game/ObjSpaceRocks.cpp - NewAsteroid::__vt
+7FDD24F0 Game/ObjSpaceSlug.cpp - NewSlug::__vt
+7FDD2804 Game/ObjXWing.cpp - NewXWingShip::__vt
+7FDD2B38 Game/ObjYWing.cpp - NewYWingShip::__vt
+7FDD2EC0 Game/ObjBWing.cpp - NewBWingShip::__vt
+7FDD3208 Game/ObjFalcon.cpp - NewFalconShip::__vt
+7FDD32E8 Game/ObjCapitalShips.cpp - kRebelCruiserGlow
+7FDD331C Game/ObjCapitalShips.cpp - kRebelCruiserIsonGlow
+7FDD3340 Game/ObjCapitalShips.cpp - kBlockadeRunnerGlow
+7FDD3414 Game/ObjCapitalShips.cpp - kTransportSmallGlow
+7FDD3438 Game/ObjCapitalShips.cpp - kTransportGlow
+7FDD345C Game/ObjCapitalShips.cpp - kCalamariCruiserGlow1
+7FDD3464 Game/ObjCapitalShips.cpp - kTankerGlow0 ?
+7FDD3480 Game/ObjCapitalShips.cpp - kCalamariCruiserGlow0
+7FDD3488 Game/ObjCapitalShips.cpp - kTankerGlow1 ?
+7FDD34A4 Game/ObjCapitalShips.cpp - kHeadquarterGlow1
+7FDD34AC Game/ObjCapitalShips.cpp - kTankerGlow2 ?
+7FDD34C8 Game/ObjCapitalShips.cpp - kHeadquarterGlow0
+7FDD3558 Game/ObjCapitalShips.cpp - kTankerLights
+7FDD35E8 Game/ObjCapitalShips.cpp - kTankerLightBones0
+7FDD35F4 Game/ObjCapitalShips.cpp - kTankerLightBones1
+7FDD3874 Game/ObjCapitalShips.cpp - NewCalamariHeadquarter::__vt
+7FDD39B4 Game/ObjCapitalShips.cpp - NewCalamariCruiser::__vt
+7FDD3AF0 Game/ObjCapitalShips.cpp - NewRebelTransport::__vt
+7FDD3BDC Game/ObjCapitalShips.cpp - NewRunnerSlaveGun::__vt
+7FDD3CAC Game/ObjCapitalShips.cpp - NewBlockadeRunner::__vt
+7FDD3DE8 Game/ObjCapitalShips.cpp - NewRebelCruiserIson::__vt
+7FDD3F20 Game/ObjCapitalShips.cpp - NewRebelCruiser::__vt
+7FDD4018 Game/ObjCapitalShips.cpp - NewCapital::__vt
+7FDD40D0 Game/ObjStarDestroyer.cpp - kGunBones ?
+7FDD4174 Game/ObjStarDestroyer.cpp - kSystemBones ?
+7FDD4194 Game/ObjStarDestroyer.cpp - kPartBones ?
+7FDD41A4 Game/ObjStarDestroyer.cpp - kBigGlow
+7FDD41C8 Game/ObjStarDestroyer.cpp - kSmallGlow
+7FDD4204 Game/ObjStarDestroyer.cpp - kDestroyedMoreBones
+7FDD4234 Game/ObjStarDestroyer.cpp - kMorePartFlags ?
+7FDD4250 Game/ObjStarDestroyer.cpp - kDestroyedBones
+7FDD435C Game/ObjStarDestroyer.cpp - kTargetModels
+7FDD43C8 Game/ObjStarDestroyer.cpp - NewBombTarget::__vt
+7FDD4444 Game/ObjStarDestroyer.cpp - NewStarDestroyerDestroyed::__vt
+7FDD44F8 Game/ObjStarDestroyer.cpp - NewSdComDeck::__vt
+7FDD45A0 Game/ObjStarDestroyer.cpp - NewSdShieldGen::__vt
+7FDD464C Game/ObjStarDestroyer.cpp - NewStarDestroyer::__vt
+7FDD4954 Game/ObjAWing.cpp - NewAWingShip::__vt
+7FDD4B04 Game/ObjBalloonCloth.cpp - NewBalloonCloth::__vt
+7FDD4CF4 Game/ObjBespin.cpp - NewPowerGenerator::__vt
+7FDD4DA4 Game/ObjBespin.cpp - NewGasContainer::__vt
+7FDD4F2C Game/ObjBespin.cpp - NewBalloonEngine::__vt
+7FDD4FD8 Game/ObjBespin.cpp - NewBalloon::__vt
+7FDD5080 Game/ObjBespin.cpp - NewBridge::__vt
+7FDD533C Game/ObjCloudCar.cpp - NewCloudCarShip::__vt
+7FDD54D4 Game/ObjDs2Core.cpp - NewDs2Fire::__vt
+7FDD555C Game/ObjDs2Core.cpp - NewCutsceneShield::__vt
+7FDD55FC Game/ObjDs2Core.cpp - NewDs2CoreTower::__vt
+7FDD56A0 Game/ObjDs2Core.cpp - NewDs2Core::__vt
+7FDD59EC Game/Atst.cpp - NewAtst::__vt
+7FDD5AB8 Game/Attached.cpp - NewAttached::__vt
+7FDD5BA4 Game/TowCable.cpp - NewMiniTowCable::__vt
+7FDD5C74 Game/TowCable.cpp - NewTowCable::__vt
+7FDD5DEC Game/HothObjects.cpp - NewHothIndestructible::__vt
+7FDD5EA0 Game/HothObjects.cpp - NewHothCrates::__vt
+7FDD5F94 Game/HothObjects.cpp - NewHothTower::__vt
+7FDD6048 Game/HothObjects.cpp - NewHothTurret::__vt
+7FDD60FC Game/HothObjects.cpp - NewHothCannon::__vt
+7FDD61AC Game/HothObjects.cpp - NewHothIonCannon::__vt
+7FDD6258 Game/HothObjects.cpp - NewHothGenerator::__vt
+7FDD6388 Game/ObjTripodCarry.cpp - NewRebelTripodCarry::__vt
+7FDD643C Game/ObjTripodCarry.cpp - NewImperialTripodCarry::__vt
+7FDD64F4 Game/ObjTripodCarry.cpp - NewHothTripodImperialCarry::__vt
+7FDD656C Game/ObjTripodCarry.cpp - NewTripodCarry::__vt
+7FDD6690 Game/HothTripods.cpp - NewRebelTripod::__vt
+7FDD6750 Game/HothTripods.cpp - NewImperialTripod::__vt
+7FDD6814 Game/HothTripods.cpp - NewHothTripodImperial::__vt
+7FDD68D4 Game/HothTripods.cpp - NewHothTripodRebel::__vt
+7FDD6954 Game/HothTripods.cpp - NewHothTripod::__vt
+7FDD6ACC Game/ObjProbeDroid.cpp - NewProbeDroid::__vt
+7FDD6BD0 Game/ObjRebelTroopers.cpp - kRebelSnowTrooperAnimNames
+7FDD6C60 Game/ObjRebelTroopers.cpp - kRebelAssaultTrooperAnimNames
+7FDD6CD4 Game/ObjRebelTroopers.cpp - kRebelPilotAnimNames
+7FDD6DF8 Game/ObjRebelTroopers.cpp - NewRebelPilot::__vt
+7FDD6EFC Game/ObjRebelTroopers.cpp - NewRebelAssaultTrooper::__vt
+7FDD6FFC Game/ObjRebelTroopers.cpp - NewRebelSnowTrooper::__vt
+7FDD7114 Game/ObjImperialTroopers.cpp - kImperialSnowTrooperAnimNames
+7FDD719C Game/ObjImperialTroopers.cpp - kImperialOfficerAnimNames
+7FDD7210 Game/ObjImperialTroopers.cpp - kImperialStormTrooperAnimNames
+7FDD728C Game/ObjImperialTroopers.cpp - kImperialTiePilotAnimNames
+7FDD7310 Game/ObjImperialTroopers.cpp - kWompratAnimNames
+7FDD7350 Game/ObjImperialTroopers.cpp - kImperialStormDancerAnimNames
+7FDD7458 Game/ObjImperialTroopers.cpp - NewImperialStormDancer::__vt
+7FDD7550 Game/ObjImperialTroopers.cpp - NewWomprat::__vt
+7FDD7650 Game/ObjImperialTroopers.cpp - NewImperialTiePilot::__vt
+7FDD7754 Game/ObjImperialTroopers.cpp - NewImperialStormTrooper::__vt
+7FDD7854 Game/ObjImperialTroopers.cpp - NewImperialOfficer::__vt
+7FDD7958 Game/ObjImperialTroopers.cpp - NewImperialSnowTrooper::__vt
+7FDD7CE4 Game/ObjImperialTroopers.cpp - NewBloke::__vt
+7FDD7CE4 Game/ObjRebelTroopers.cpp - NewBloke::__vt
+7FDD7DA0 Game/ObjImperialLander.cpp - kLanderLights
+7FDD7DD0 Game/ObjImperialLander.cpp - kAtstLanderLightBones
+7FDD7DE8 Game/ObjImperialLander.cpp - kAtstLanderLights
+7FDD7E18 Game/ObjImperialLander.cpp - kGlow
+7FDD7E3C Game/ObjImperialLander.cpp - kBoxAt ?
+7FDD7E98 Game/ObjImperialLander.cpp - NewLanderBox::__vt
+7FDD800C Game/ObjImperialLander.cpp - NewAtstLander::__vt
+7FDD81D8 Game/ObjImperialLander.cpp - NewLander::__vt
+7FDD81D8 Game/ObjImperialLander.cpp - NewLanderBase::__vt
+7FDD83D0 Game/ObjSnowspeeder.cpp - NewSnowspeeder::__vt
+7FDD84F0 Game/ObjYavin.cpp - NewScoutTower::__vt
+7FDD85A8 Game/ObjYavin.cpp - NewRebelTurret::__vt
+7FDD8678 Game/ObjYavin.cpp - NewTempleDoor::__vt
+7FDD8730 Game/ObjYavin.cpp - NewTemple::__vt
+7FDD87B0 Engine/LevelRenderer.cpp fn_7FD2A018 kSpots
+7FDD88C0 Engine/EnvironmentMap.cpp - kTurns
+7FDD88F0 Engine/EnvironmentMap.cpp - kEye
+7FDD8928 Engine/ShadingImage.cpp - kNoImage
+7FDD89C0 Engine/SpecularMap.cpp fn_7FD2E308 kEye
+7FDD89CC Engine/SpecularMap.cpp fn_7FD2E308 kAt
+7FDD97C0 Engine/ImageBanks.cpp fn_7FD410A0 kDigits
+7FDDBE24 Game/Atmosphere.cpp - NewAtmospherePrefsbelt::__vt
+7FDDBE58 Game/Atmosphere.cpp - NewAtmosphereKothlis::__vt
+7FDDBE8C Game/Atmosphere.cpp - NewAtmosphereHoth::__vt
+7FDDBEC8 Game/Atmosphere.cpp - NewAtmosphereGeneric::__vt
+7FDDBEE4 Game/Atmosphere.cpp - NewAtmosphere::__vt
+7FDDDA60 Game/SceneSounds.cpp - NewSceneSoundOnce::__vt
+7FDDDA90 Game/SceneSounds.cpp - NewSceneSoundLoop::__vt
+7FDDDAA4 Game/SceneSounds.cpp - NewSceneSound::__vt
+7FDDF140 Game/ObjHangar.cpp - NewHangar::__vt
+7FDDF514 Game/HangarCraft.cpp - NewHangarCraft::__vt
+7FDE00C0 Game/HangarDecoration.cpp - NewHangarDecoration::__vt
+7FDE0258 Game/HangarPilot.cpp - NewHangarPilot::__vt
+7FDE041C Game/SceneCues.cpp - NewObjScroller::__vt
+7FDE1EBC Game/SceneCues.cpp - NewObjCredits::__vt
+7FDE2054 Game/ObjCutsceneCraft.cpp - NewCutsceneCraft::__vt
+7FDE20CC Game/ObjCutsceneGeneric.cpp - NewCutsceneGeneric::__vt
+7FDE2148 Game/ObjCutsceneGeneric.cpp - NewCutsceneMine::__vt
+7FDE21FC Game/ObjCutsceneVideo.cpp - NewCutsceneLogo::__vt
+7FDE2270 Game/ObjCutsceneVideo.cpp - NewCutsceneVideo::__vt
+7FDE2E04 Game/FrontEndParts.cpp - gScreenSetups ?
+7FDE3170 Game/FrontEndParts.cpp - gScreenInputs ?
+7FDE6214 Game/FrontEndObjects.cpp - NewHelmet::__vt
+7FDE629C Game/FrontEndObjects.cpp - NewSymbol::__vt
+7FDE631C Game/FrontEndObjects.cpp - NewPage::__vt
+7FDE639C Game/FrontEndObjects.cpp - NewMedal::__vt
+7FDE63F4 Game/FrontEndObjects.cpp - NewModel::__vt
+7FDE6544 Game/SelectGame.cpp - NewSelectGameLogo::__vt
+7FDE65C0 Game/SelectGame.cpp - NewSelectGameScreen::__vt
+7FDE6650 Game/Briefing.cpp - kLightDark ?
+7FDE6660 Game/Briefing.cpp - kLightRoom ?
+7FDE67CC Game/Briefing.cpp - kTexts
+7FDE6948 Game/Briefing.cpp - kLevelTexts ?
+7FDE6990 Game/Briefing.cpp - sMissions
+7FDE6A6C Game/Briefing.cpp - kIconFiles ?
+7FDE6A8C Game/Briefing.cpp - sTitleInfo ?
+7FDE6AAC Game/Briefing.cpp - sTitleMap ?
+7FDE6ACC Game/Briefing.cpp - sTitleName ?
+7FDE6AE0 Game/Briefing.cpp - sTextInfo ?
+7FDE6B00 Game/Briefing.cpp - sTextMap ?
+7FDE6B20 Game/Briefing.cpp - sTextName ?
+7FDE6B34 Game/Briefing.cpp BriefingOpen sFades
+7FDE6B34 Game/Briefing.cpp BriefingShowPrice sFades
+7FDE6B34 Game/Briefing.cpp BriefingUpdate sFades
+7FDE97D0 Game/MemoryCard.cpp CardCheckSlot look
+7FDE97D0 Game/MemoryCard.cpp CardDoLoad look
+7FDE97D0 Game/MemoryCard.cpp CardDoSave look
+7FDE97D0 Game/MemoryCard.cpp CardFormatSlot look
+7FDE97D0 Game/MemoryCard.cpp CardGetPicture look
+7FDE97D0 Game/MemoryCard.cpp CardGetStatus look
+7FDE97D0 Game/MemoryCard.cpp CardIgnore look
+7FDE97D0 Game/MemoryCard.cpp CardInit look
+7FDE97D0 Game/MemoryCard.cpp CardIsSame look
+7FDE97D0 Game/MemoryCard.cpp CardReadFile look
+7FDE97D0 Game/MemoryCard.cpp CardSetData look
+7FDE97D0 Game/MemoryCard.cpp CardStartSave look
+7FDE97D0 Game/MemoryCard.cpp CardThread look
+7FDE97D0 Game/MemoryCard.cpp CardWriteFile look
+7FDEFBD0 Game/CraftMove.cpp CraftYawAxis axis
+7FDF1180 Game/FalconGun.cpp - gFalconGunAim
+7FDF61E4 Engine/HeightTerrain.cpp - sPlanes ?
+7FDF7254 Game/Radar.cpp RadarDrawArrow colors
+7FDF7294 Game/Radar.cpp RadarDrawArrow dark
+7FDF8380 Game/TowCable.cpp TowCableGetPlace place
+7FDF83C4 Game/TowCable.cpp MiniTowCableGetPlace place
+7FE0C398 Engine/ImageBanks.cpp fn_7FD410A0 text
+7FE1E0E8 System/Sha1.cpp PasscodeHash workspace
+7FE1E0E8 System/Sha1.cpp Sha1Transform workspace
+7FE1E128 System/Sha1.cpp PasscodeHash digest
+7FE1E310 Game/Briefing.cpp - sObjects
+7FE1E410 Game/Briefing.cpp - sTexture
+7FE1E430 Game/Briefing.cpp - sLightNow ?
+7FE1E440 Game/Briefing.cpp - sIcons
+7FE1E5A0 Game/Briefing.cpp - sText ?
+8005CB88 Game/HudSprite.cpp - kImageFormats
+8005CB88 Game/MissileLock.cpp - kImageFormats
+8005CB88 Game/MissileSight.cpp - kImageFormats
+8005CB88 Game/Reticle.cpp - kImageFormats
+8005CBA4 Game/MissileLock.cpp - kCorner ?
+8005CBB0 Game/MissileLock.cpp - kArrows ?
+8005CBE0 Game/MissileLock.cpp - kArrowSprites ?
+8005CD10 Game/Harvey.cpp - kEndorBattle ?
+8005CD1C Game/Harvey.cpp - kBespinCity
+8005CDB0 Game/CraftWake.cpp - kWakes
+8005CDEC Game/CraftWake.cpp - kNeighbors
+8005CF34 Engine/Math.cpp - kNextAxis
+8005CFE8 Game/HeightRay.cpp HeightSphereRayEdges kCorners
+8005D090 Engine/TileTerrain.cpp TerrainEnlarge kFirst
+8005D0A0 Engine/TileTerrain.cpp TerrainEnlarge kSecond
+8005D0D8 Game/Radar.cpp - kDotKinds
+8005D458 Game/ObjXWing.cpp - kEngineBones
+8005D488 Game/ObjYWing.cpp - kEngineBones
+8005D4B0 Game/ObjBWing.cpp - kEngineBones
+8005D550 Game/ObjFalcon.cpp - kEngineBones
+8005D5A8 Game/ObjCapitalShips.cpp - kRebelCruiserEngines
+8005D5C4 Game/ObjCapitalShips.cpp - kRebelCruiserIsonEngines
+8005D5E0 Game/ObjCapitalShips.cpp - kBlockadeRunnerEngines0
+8005D60C Game/ObjCapitalShips.cpp - kBlockadeRunnerEngines1
+8005D638 Game/ObjCapitalShips.cpp - kSlaveGunMuzzles
+8005D658 Game/ObjCapitalShips.cpp - kTransportSmallEngines
+8005D668 Game/ObjCapitalShips.cpp - kTransportEngines
+8005D680 Game/ObjCapitalShips.cpp - kCalamariCruiserEngines1
+8005D68C Game/ObjCapitalShips.cpp - kCalamariCruiserEngines0
+8005D6A4 Game/ObjCapitalShips.cpp - kCalamariCruiserMuzzles
+8005D6BC Game/ObjCapitalShips.cpp - kHeadquarterEngines1
+8005D6CC Game/ObjCapitalShips.cpp - kHeadquarterEngines0
+8005D6DC Game/ObjCapitalShips.cpp - kHeadquarterMuzzles
+8005D708 Game/ObjStarDestroyer.cpp - kBigEngines
+8005D714 Game/ObjStarDestroyer.cpp - kSmallEngines
+8005D738 Game/ObjAWing.cpp - kEngineBones
+8005D7F8 Game/ObjCloudCar.cpp - kEngineBones
+8005DC28 Game/SoundGroups.cpp - kHangarSoundGroups
+8005DC44 Game/SoundGroups.cpp - kPauseSounds ?
+8005DC6C Game/SoundGroups.cpp - kPauseVolumeGroups ?
+8005E1C8 Game/HangarCraft.cpp - kHangarEngineSounds
+8005E238 Game/HangarCraftSway.cpp - kHangarPilotBones
+8005E270 Game/HangarCraftSway.cpp - kHangarXWingEngines
+8005E290 Game/HangarCraftSway.cpp - kHangarAWingEngines
+8005E2A0 Game/HangarCraftSway.cpp - kHangarBWingEngines
+8005E2C0 Game/HangarCraftSway.cpp - kHangarSlaveWideEngines
+8005E2CC Game/HangarCraftSway.cpp - kHangarFalconEngines
+8005E2F8 Game/HangarCraftSway.cpp - kHangarShuttleEngines
+8005E3B8 Game/VaderCape.cpp - kSmallCapeParentBones ?
+8005E408 Game/VaderCape.cpp - kSmallCapeParents ?
+8005E458 Game/VaderCape.cpp - kSmallCapeHeld ?
+8005E480 Game/VaderCape.cpp - kSmallCapeBeside ?
+8005E520 Game/VaderCape.cpp - kSmallCapeStretch ?
+8005E618 Game/VaderCape.cpp - kSmallCapeShear ?
+8005E6D8 Game/VaderCape.cpp - kSmallCapeBend ?
+80061490 Game/Briefing.cpp - kPlaces ?
+800614B4 Game/Briefing.cpp - kHangars
+800614C8 Game/Briefing.cpp - kVoices ?
+800614EC Game/Briefing.cpp - kIconRises ?
+800614FC Game/Briefing.cpp - kIconScales ?
+8006151C Game/Briefing.cpp - kHangarChoices ?
+800615A0 Game/BriefingCraft.cpp - kModelPlaces ?
+80061630 Game/BriefingCraft.cpp - kModelSizes ?
+80061660 Game/BriefingCraft.cpp - kCraftModels
+80061670 Game/BriefingCraft.cpp - kBitCraft
+80061DE8 Sdk/MathAtan.cpp - kSeries ?
+80061E04 Sdk/MathAtan.cpp - kSquareHigh ?
+80061E1C Sdk/MathAtan.cpp - kSquareLow ?
+80061E34 Sdk/MathAtan.cpp - kAngleHigh ?
+80061E50 Sdk/MathAtan.cpp - kAngleLow ?
+80061E6C Sdk/MathAtan.cpp - kCotangentHigh ?
+80061E84 Sdk/MathAtan.cpp - kCotangentLow ?
+80065888 Sdk/OSInit.cpp - sExceptionVectors ?
+800663B8 Sdk/OSInterrupt.cpp - sInterruptOrder
+80066468 Sdk/OSTime.cpp - sYearDays
+80066498 Sdk/OSTime.cpp - sLeapYearDays
+80066B58 Sdk/GXTev.cpp fn_80036AEC sColorSource
+80066B80 Sdk/GXPixel.cpp fn_800371B0 sPixelKinds
+80082880 Musyx/MacroCommands.cpp MacroStartSample sSample
+80090480 Sdk/DVDLow.cpp - gDvdBreakAlarm ?
+80092E38 Game/LevelLight.cpp - gModelColor
+80092FB8 Game/CraftManager.cpp - sRollModel
+80092FBC Game/CraftManager.cpp - sRollAnim
+80093A98 Game/Bomb.cpp - kBombResources
+8009523C Game/ObjImperialLander.cpp - kLanderLightBones
+800953A0 Engine/EnvironmentMap.cpp - kAxes
+800953C0 Engine/EnvironmentMap.cpp fn_7FD2B3C8 kBlack
+800953C4 Engine/EnvironmentMap.cpp fn_7FD2B3C8 kWhite
+800953D0 Engine/MainLight.cpp - sAhead
+800953D4 Engine/MainLight.cpp - sHoldTime
+800953D8 Engine/MainLight.cpp - sFaster
+800953DC Engine/MainLight.cpp - sNear
+800953E0 Engine/SpecularMap.cpp fn_7FD2E308 sBlack
+800953E8 Engine/TerrainShading.cpp fn_7FD2F96C sBlack
+800953EC Engine/TerrainShading.cpp fn_7FD2F96C sWhite
+80095A50 Game/Briefing.cpp - kArrowLeft
+80095A54 Game/Briefing.cpp - kArrowRight
+80095A58 Game/Briefing.cpp - kNoMedal
+80095A60 Game/Briefing.cpp - kMedalBronze
+80095A64 Game/Briefing.cpp - kMedalSilver
+80095A68 Game/Briefing.cpp - kMedalGold
+80095A6C Game/Briefing.cpp - kMedalCrystal
+80095D40 Game/Overlay.cpp OverlayStickDown wait
+80095D44 Game/Overlay.cpp OverlayStickDown init
+80095D48 Game/Overlay.cpp OverlayStickRight wait
+80095D4C Game/Overlay.cpp OverlayStickRight init
+80095D50 Game/Overlay.cpp OverlayStickUp wait
+80095D54 Game/Overlay.cpp OverlayStickUp init
+80095D58 Game/Overlay.cpp OverlayStickLeft wait
+80095D5C Game/Overlay.cpp OverlayStickLeft init
+80095E2C Game/Cockpit.cpp fn_7FC2E0F4 init
+80095E38 Game/CraftMove.cpp CraftYawAxis started
+80095E39 Game/CraftMove.cpp CraftYawAxis init
+80095E98 Game/Debris.cpp DebrisOpen sFolder
+80095E9C Game/Debris.cpp DebrisOpen init
+80095F24 Game/TuneMenu.cpp TuneStickDown wait
+80095F28 Game/TuneMenu.cpp TuneStickDown init
+80095F2C Game/TuneMenu.cpp TuneStickUp wait
+80095F30 Game/TuneMenu.cpp TuneStickUp init
+80095F34 Game/TuneMenu.cpp TuneStickLeft wait
+80095F38 Game/TuneMenu.cpp TuneStickLeft init
+80095F3C Game/TuneMenu.cpp TuneStickRight wait
+80095F40 Game/TuneMenu.cpp TuneStickRight init
+80095FF4 Game/Radar.cpp RadarDrawArrow made
+80095FF5 Game/Radar.cpp RadarDrawArrow init
+80095FF8 Game/PauseMenu.cpp fn_7FCDB818 wait
+80095FFC Game/PauseMenu.cpp fn_7FCDB818 init
+80096000 Game/PauseMenu.cpp fn_7FCDB910 wait
+80096004 Game/PauseMenu.cpp fn_7FCDB910 init
+80096008 Game/PauseMenu.cpp fn_7FCDBA2C wait
+8009600C Game/PauseMenu.cpp fn_7FCDBA2C init
+80096010 Game/PauseMenu.cpp fn_7FCDBBDC wait
+80096014 Game/PauseMenu.cpp fn_7FCDBBDC init
+80096360 Game/Briefing.cpp - sNumObjects
+80096364 Game/Briefing.cpp - sPixels
+80096368 Game/Briefing.cpp - sLight
+8009636C Game/Briefing.cpp - sLightWait
+80096370 Game/Briefing.cpp - sFont
+80096374 Game/Briefing.cpp - sTitleFont
+80096378 Game/Briefing.cpp - sCameraTime
+8009637C Game/Briefing.cpp - sRoomSound1
+80096380 Game/Briefing.cpp - sRoomSound2
+80096384 Game/Briefing.cpp - sColumn
+80096388 Game/Briefing.cpp - sRow
+80096389 Game/Briefing.cpp - sMovedSideways
+8009638A Game/Briefing.cpp - sMovedUpDown
+8009638C Game/Briefing.cpp - sRepeat
+80096390 Game/Briefing.cpp - sVoiceWait
+80096394 Game/Briefing.cpp - sLeaving
+80096398 Game/Briefing.cpp - sWay
+8009639C Game/Briefing.cpp - sState
+800963A0 Game/Briefing.cpp - sPicture
+800963A4 Game/Briefing.cpp - sLeaveTime
+800963A8 Game/Briefing.cpp - sMedalAlpha
+800963AC Game/Briefing.cpp - sMedalShown
+800963B0 Game/Briefing.cpp - sShownColumn
+800963B4 Game/Briefing.cpp - sShownRow
+800963B8 Game/Briefing.cpp - sTitle
+800963BC Game/Briefing.cpp - sTitleFade
+800963C0 Game/Briefing.cpp - sHeading
+800963C4 Game/Briefing.cpp - sHeadingFade
+800963C8 Game/Briefing.cpp - sHeadingAlpha
+800963CC Game/Briefing.cpp - sDescription
+800963D0 Game/Briefing.cpp - sDescriptionAlpha
+800963D4 Game/Briefing.cpp - sIdleAlpha
+800963D8 Game/Briefing.cpp - sPrice
+800963DC Game/Briefing.cpp - sPriceAlpha
+800963E0 Game/Briefing.cpp - sQuestion
+800963E4 Game/Briefing.cpp - sQuestionAlpha
+800963E8 Game/Briefing.cpp - sYes
+800963EC Game/Briefing.cpp - sLeft
+800963F0 Game/Briefing.cpp - sRight
+800963F4 Game/Briefing.cpp - sArrowsAlpha
+800963F8 Game/Briefing.cpp - sMedalLeft
+800963FC Game/Briefing.cpp - sMedalRight
+80096400 Game/Briefing.cpp - sBrightness
+80096404 Game/Briefing.cpp - sLit
+80096408 Game/Briefing.cpp - sCraft
+8009640C Game/Briefing.cpp - sFaded
+8009640D Game/Briefing.cpp - sCheated
+800964C4 Musyx/SoundData.cpp DataMacro sFirst
+800964C8 Musyx/SoundData.cpp DataMacro sPage
+800964CC Musyx/SoundData.cpp DataMacro sKey
+800964D4 Musyx/SoundData.cpp DataMacro sFound
+800964D8 Musyx/SoundData.cpp DataSample sFound
+800964DC Musyx/SoundData.cpp DataSample sHeader
+800964E0 Musyx/SoundData.cpp DataCurve sKey
+800964E8 Musyx/SoundData.cpp DataCurve sFound
+800964EC Musyx/SoundData.cpp DataKeymap sKey
+800964F4 Musyx/SoundData.cpp DataKeymap sFound
+800964F8 Musyx/SoundData.cpp DataLayer sFound
+800986A4 Game/Debris.cpp - kChunkIgnores
+80098890 Game/Harvey.cpp - kRazorLeastCraft
+80098898 Game/Harvey.cpp - kRazorRadius
+800988A0 Game/Harvey.cpp - kRazorNear
+800988A8 Game/Harvey.cpp - kRazorFar
+800988D8 Game/FlareLists.cpp - kHides
+800992F8 Game/Hud.cpp - kChosenColor
+80099300 Game/Hud.cpp - kSymbolColor
+80099304 Game/Hud.cpp - kShadowColor
+8009A0C0 Game/ObjAtpt.cpp - kAnimNames
+8009A2C0 Game/ObjCapitalShips.cpp - kTankerEngines0
+8009A2C8 Game/ObjCapitalShips.cpp - kTankerEngines1
+8009A2CC Game/ObjCapitalShips.cpp - kTankerEngines2
+8009A594 Game/Atat.cpp - kFootSounds
+8009A59C Game/Atat.cpp - kFootDistance
+8009B164 Engine/Video.cpp - kBlack
+8009B1DC Game/SoundGroups.cpp SoundSetOutput kModes
+8009B294 Game/Sounds.cpp fn_7FD51068 kDistances
+8009B3E8 Game/HangarCraftSway.cpp - kHangarYWingEngines
+8009B3F0 Game/HangarCraftSway.cpp - kHangarCloudCarEngines
+8009B3F8 Game/HangarCraftSway.cpp - kHangarSlaveEngines
+8009B400 Game/HangarCraftSway.cpp - kHangarSkyhopperEngines
+8009B404 Game/HangarCraftSway.cpp - kHangarShuttleFlames
+8009B40C Game/HangarCraftSway.cpp - kHangarNsfEngines
+8009B6FC Game/ObjCutsceneCraft.cpp - kGunBones
+8009B8F4 Game/FrontEndPilots.cpp GalleryInput lasts
+8009BBB0 Game/Briefing.cpp - kIconShadows
+8009BD40 Game/ObjProjection.cpp - kPictureOffset
+8009BFC8 Musyx/ReverbHi.cpp - kSignedZero
+8009BFD0 Musyx/ReverbHi.cpp - kRightGain
+8009BFD4 Musyx/ReverbHi.cpp - kMiddleGain

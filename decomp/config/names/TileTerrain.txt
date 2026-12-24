@@ -1,0 +1,38 @@
+# The Death Star's surface, a grid of tiles (TerrainSpans, TerrainSpanEdge, TerrainDraw and TerrainSetup are in symbols.txt)
+7FCBAD28 TerrainNextTile          # the walk over the tiles in sight; false after the last one
+7FCBB2B4 TerrainDrawSquares       # the far tiles as squares, written straight to the graphics chip
+7FCBB73C TerrainAddSquare         # a tile beyond +0x0C of the table: queued as a plain model, or a square
+7FCBB91C TerrainAddTowers         # a tile's towers, each at the detail its distance asks for
+7FCBBDBC TerrainPrepare           # the frame's matrices and distances
+7FCBC054 TerrainDrawPatch         # walks a patch's tiles (Red Two's notes)
+7FCBC464 TerrainStartRow          # the view's planes over a tile, and the direction of the walk
+7FCBC6EC TerrainDrawDecals
+7FCBC900 TerrainSetFog
+7FCBC910 TerrainAddLight          # the renderer calls it for a light: marks the tiles in its range
+7FCBCAFC TerrainAddDecal          # the same with a texture to project, drawn by TerrainDrawDecals
+7FCBCEA8 TerrainShade             # from the distance of what stands ahead of the camera
+7FDF5A90 gTileTerrain
+7FDF5AE0 gTerrainWalk
+7FDF5D2C gSquareLights
+7FDF5D38 gTowerFades
+80095F98 gShadeRange
+80095F9C gShadeLeast
+80095FA0 gNumSquares
+80095FA4 gSquares
+80095FA8 gSquareTurn
+80095FAC gSquareCorners
+80095FB0 gTerrainShade
+80095FB4 gNoSquares
+7FD88000 TerrainFindBounds
+7FD88194 TerrainPlacePatches
+7FD88470 TerrainLoadModel
+7FD885B4 TerrainEnlarge           # more tiles on every side of the map, taken by chance
+7FD888DC TerrainLoadTowerLists
+7FD88A14 TerrainQuarterTurns
+7FD88C0C TerrainLoadSpots
+7FD88DE4 TerrainLoadTiles
+7FD88F10 TerrainLoadTowers
+7FD89474 TerrainFindMaterials
+7FD8955C TerrainLoad              # called by LevelLoad and LevelNextPart
+7FDCB540 kModelFiles
+7FDCB550 kTowerFades

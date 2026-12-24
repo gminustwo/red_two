@@ -1,0 +1,49 @@
+# The ground made of heights: what the camera sees of it, the walk over its blocks, the light on its corners, one level's squares
+7FCBD414 HeightTerrainView       # moves the camera's volume into the grid: hull, planes, eye
+7FCBD6BC HeightTerrainSpanEdge   # the same as TerrainSpanEdge
+7FCBD92C HeightTerrainSpans      # the same as TerrainSpans, but for the patch's borders
+7FCBDBB0 HeightWalkRegisters     # assembly: sets quantizers 6 and 7 and f23-f25 for the walk
+7FCBDBD8 HeightCornerPlanes      # paired singles; results stay in f14-f22
+7FCBDCCC HeightWaterStart        # the first span of water in the row's way
+7FCBDE4C HeightTerrainFirstRow
+7FCBDFE8 HeightTerrainStartRow   # where the row's blocks are read, and where that stops
+7FCBE108 HeightTerrainNextRow
+7FCBE5F0 HeightTerrainWalk       # C++ around assembly that works on f14-f25 and f0-f3
+7FCBED90 HeightShades            # each corner's light, smoothed over 3x3 corners
+7FCBF1A8 HeightLevelShades       # for a level and for the next one
+7FCBF5B4 HeightLevelDraw         # calls the given functions for the squares of a level
+7FDF5FD4 gHeightWalk
+
+# The vertices of the blocks in sight (11 bytes, HeightVertex) and drawing them
+7FCBFDB4 HeightRowGround         # a row of blocks: ranges from its runs, first vertices, HeightLevelDraw
+7FCC001C HeightRowWater          # the same for the runs with water
+7FCC0284 HeightTerrainVertices   # fn_80031A44 (GXRedirectWriteGatherPipe) sends the stores for the chip to the buffer
+7FCC0440 HeightDrawWaterBlock    # called by HeightTerrainWater only
+7FCC068C HeightDrawItem          # called by HeightTerrainTiles for each block of a list
+7FCC0A00 HeightTerrainTiles      # sorts the blocks in sight by their looks and draws them
+7FCC1208 HeightTerrainWater
+7FCC20A4 HeightDrawBlock8        # strips of vertex numbers: 8x8 squares
+7FCC21B4 HeightDrawBlock4
+7FCC2264 HeightDrawBlock2
+7FCC22E4 HeightDrawBlock1
+7FCC233C HeightCornerLast        # HeightLevelDraw's functions: one corner of the last level
+7FCC23F0 HeightCornerNear        # of the other levels
+7FCC26A8 WaterCornerLast
+7FCC28F0 WaterCornerNear
+7FCC33C4 HeightRowLast           # a range at once, in assembly: a row of the last level
+7FCC3494 HeightRowOuter          # a row that the next level has as well
+7FCC37DC HeightRowInner          # a row between two of the next level's
+7FCC3BC4 WaterRowLast
+7FCC3D88 WaterRowOuter
+7FCC4748 WaterRowInner
+
+# Loading and unloading, for a level
+7FD8992C HeightTerrainLocate      # the distances in the file become pointers
+7FD89A54 HeightTerrainRoundOff   # missions 8, 13 and 14: the heights fall off to all sides
+7FD89EF4 HeightTerrainLevels     # how far each level goes, and from where on its corners move
+7FD8A5D8 HeightTerrainLoad
+7FD8A908 HeightTerrainUnload
+7FD8AC4C HeightTerrainLoadMixes  # the blocks' own pictures, from "mixmaps/Data_0"
+7FD8AD84 HeightTerrainLoadRepeats    # the textures that repeat, each image once, and their matrices
+7FD8B170 HeightTerrainLoadImages     # the three images laid over all of it
+7FDCB5A8 kDrawBlock

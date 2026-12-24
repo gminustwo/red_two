@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "types": {"ObjTempleDoor": {"mOpened": [0, 1]}, "AiGun": {"mOrdered": [0, 2]}}}

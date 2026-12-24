@@ -1,0 +1,8 @@
+# See-through models, sorted by depth: ModelsFlush draws them after everything else
+7FD24484 ModelQueueAdd            # what fn_7FD25E08 does with the see-through half; fn_7FD2458C is the same for static ones
+7FD246AC ModelQueueSwap
+7FD246D8 ModelQueueSort           # quicksort, the farthest first
+7FDF8818 gQueued                  # 512 of 0x58 bytes
+7FE03818 gQueueOrder
+7FE03C18 gQueueDepths
+80095390 gNumQueued

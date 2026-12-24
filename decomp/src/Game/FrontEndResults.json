@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-fwrapv"],
+ "types": {"Game": {"mNextPart": [0, 3]}}}

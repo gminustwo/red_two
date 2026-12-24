@@ -1,0 +1,2 @@
+{"flags": ["-ffp-contract=off", "-finline-hint-functions"],
+ "types": {"Weather": {"mMode": [0, 2]}}}

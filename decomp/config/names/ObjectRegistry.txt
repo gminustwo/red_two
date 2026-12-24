@@ -1,0 +1,74 @@
+# All objects of a level: their ids, the lists of them by priority and kind, and WObject, the class of them all
+7FC0BD04 NodeTake
+7FC0BD84 NodeGive
+7FC0BE14 ObjectList::~ObjectList
+7FC0BE14 ObjectList::__dt              # the same, as the game's compiler names it
+7FC0BE14 ListDelete                    # and for clang
+7FC0BE68 ListClear
+7FC0BF30 ListRemove
+7FC0C030 ListPurge
+7FC0C118 ListAddFirst
+7FC0C1E8 ListAddLast
+7FC0C2C8 ObjectsOpen
+7FC0C894 ObjectsClose
+7FC0C8E8 ObjectsPurge
+7FC0C98C ObjectsSetCamera
+7FC0C994 ObjectsUpdate
+7FC0CA9C ObjectsUpdateNew
+7FC0CC64 ObjectsDraw
+7FC0CCD8 ObjectById
+7FC0CCF8 ObjectExists
+7FC0CD2C ObjectSide
+7FC0CD60 ObjectPlace
+7FC0CD94 ObjectsFirst
+7FC0CE48 ObjectsNext
+7FC0CECC ObjectsPause
+7FC0CF60 ObjectDeleteById
+7FC0CFC8 ObjectDelete
+7FC0D02C WObjectDelete
+7FC0D2CC ObjectsMakeRoom
+7FC0D4A4 WObjectNew
+7FC0D508 WObjectFree
+7FC0D53C WObjectInit
+7FC0D7B8 WObjectSetAsleep
+7FC0D7E0 WObjectIs
+7FC0D820 WObjectIsAny
+7FC0D878 WObjectKindOf
+7FC0D8C8 WObjectAddKind
+7FC0DA98 WObjectRemoveNode
+7FC0DB7C WObjectRemoveKind
+7FC0DC60 ObjectResolve
+7FC0DD0C ObjectsDeleteAll
+7FC0DE20 ObjectWalkFirst
+7FC0DF98 ObjectWalkNext
+7FC0E074 WObjectUpdate
+7FC0E078 WObjectUpdateAsleep
+7FC0E07C WObjectDraw
+7FC0E088 WObjectMove
+7FC0E0B8 WObjectShift
+7FC0E194 WObjectFindSphere
+7FC0E1E0 WObjectGetSphere
+7FC0E2DC WObjectGetBox
+7FC0E324 WObjectInView
+7FC0E374 WObjectUpdateDistance
+7FC0E460 WObjectGetPoint
+7FC0E500 WObjectSceneCue
+7FC0E510 ObjectsFind
+7FC0E764 ObjectsSort
+7FDE984C gObjects
+80095D78 gObjectDelta
+80095D80 gObjectCamera
+80095D88 gObjectPriority
+80095D8C gObjectFrame
+80095D90 gMaxObjects
+80095D94 gMaxNodes
+7FC0F7DC ObjectRegistry::~ObjectRegistry
+7FC0F7DC ObjectRegistry::__dt
+7FC0F7DC ObjectRegistryDtor            # and for clang
+7FC0EB60 FindInCylinder
+7FC0ECE0 FindInCone
+7FC0EE80 ObjectsFindAmong             # the same with ids instead of kinds
+7FC0F094 ObjectsWithin
+7FC0F31C ObjectsByDistance
+7FC0F5F4 ObjectsSortByDistance        # the same with ids instead of kinds
+7FC0F7A4 __sinit_ObjectRegistry_cpp    # the compiler's: has gObjects destroyed when the program ends

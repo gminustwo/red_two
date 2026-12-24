@@ -1,0 +1,18 @@
+# The base craft: making it, its parts and its state at a start; most are in its table at 7FDBE500
+7FC2FA00 CraftDtor                   # +08, the compiler's
+7FC2FA6C CraftShutdown               # +DC
+7FC2FC0C CraftForceDtor              # the compiler's
+7FC2FC6C CraftInit                   # +D8: the parts, the lists it is in, then a full reset
+7FC2FFD0 CraftNoTurrets              # +2E4
+7FC2FFD8 CraftForceCtor              # the compiler's
+7FC30014 CraftResetInput             # +E4
+7FC301C0 CraftNoCockpit              # +E8: the classes make their own
+7FC301CC CraftDropCockpit            # +EC
+7FC3020C CraftMakeChaser             # +F0: the camera that looks behind
+7FC302B8 CraftDropChaser             # +F4
+7FC302FC CraftMakeVoices             # +F8: Luke, Wedge or Vader, and R2
+7FC30464 CraftDropVoices             # +FC
+7FC304E4 CraftStopSound              # +104: the engine's
+7FC30508 CraftFullShield             # +144: with the pilot's upgrade
+7FC3056C CraftReset                  # +10C: a bit for each thing to reset
+7FC30C8C CraftNoSound                # +100

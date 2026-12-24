@@ -1,0 +1,39 @@
+# The pilots in the briefing room. The class names OBJPilot, DATAPilot, AsianPilot, BlackPilot, WhitePilot and SullustanPilot are the game's.
+7FD83C70 BriefingPilotNew
+7FD83CC8 BriefingPilotInit       # (pilot, model's name, animation, bone)
+7FD83DEC BriefingPilotDestroy
+7FD83E3C BriefingPilotDelete     # the destructor
+7FD83EA0 BriefingPilotUpdate
+7FD83F1C BriefingPilotDraw
+7FD84024 BriefingPilotsLoad      # finds their animations
+7FD841F8 BriefingPilotsMake
+7FD84418 BriefingPilotsDelete
+7FD84478 __sinit_ObjPilot_cpp    # the compiler's: fills the tables of the four kinds in
+7FD844CC SullustanPilot::GetInfo
+7FD844D8 WhitePilot::GetInfo
+7FD844E4 BlackPilot::GetInfo
+7FD844F0 AsianPilot::GetInfo
+7FDE6DA0 gAsianPilotAnims
+7FDE6F7C gBlackPilotAnims
+7FDE7158 gWhitePilotAnims
+7FDE7334 gSullustanPilotAnims
+7FDE6DEC gAsianPilotInfo
+7FDE6FC8 gBlackPilotInfo
+7FDE71A4 gWhitePilotInfo
+7FDE7380 gSullustanPilotInfo
+7FDE73A8 NewObjPilot::__vt
+7FDE74AC NewDataPilot::__vt
+7FDE74A0 AsianPilot::__vt
+7FDE7478 BlackPilot::__vt
+7FDE7450 WhitePilot::__vt
+7FDE7428 SullustanPilot::__vt
+7FE1E9A0 gAsianPilot
+7FE1E9E4 gBlackPilot
+7FE1EA28 gWhitePilot
+7FE1EA6C gSullustanPilot
+7FE1EAB0 gBriefingPilots
+80096418 gNumBriefingPilots
+7FD844CC SullustanPilotGetInfo
+7FD844D8 WhitePilotGetInfo
+7FD844E4 BlackPilotGetInfo
+7FD844F0 AsianPilotGetInfo          # for clang, which gets plain functions

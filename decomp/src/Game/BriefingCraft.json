@@ -1,0 +1,4 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks"],
+ "expanded": ["_ZN13BriefingCraftC2Ejj"],
+ "args": {"BriefingCraft": {"2": [0, 16383]}},
+ "types": {"BriefingCraftIcon": {"mModel": [0, 11]}, "BriefingCraft": {"mCount": [0, 12]}}}

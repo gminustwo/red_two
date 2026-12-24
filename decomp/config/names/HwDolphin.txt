@@ -1,0 +1,15 @@
+# MusyX and the console's sound hardware (src/Musyx/HwDolphin.cpp). Names are ours.
+80026A64 dspInitCallback
+80063DA0 kDspCode
+80095B30 sDspCodeBytes
+8008CC80 sDsp
+800965D0 sMix
+800965D4 sBuffers
+800965D8 sDspIsDone
+800965DC sMixWaits
+800965E0 sMixing
+800965E4 sBufferStart
+800965E8 sDspIsReady
+800965EC sInterruptsOff
+800965F0 sInterrupts
+800965F4 sBuffer

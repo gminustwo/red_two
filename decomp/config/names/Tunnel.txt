@@ -1,0 +1,16 @@
+# The pieces of the Death Star's tunnel; type information TunnelTree : QuadTreeStatic : Tree
+80095F78 gTunnel
+7FCA58A0 TunnelTreeRadius        # TunnelTree's virtual functions +0x28 and +0x2C
+7FCA58C8 TunnelTreePos
+7FCA58E0 TunnelLoad
+7FCA5910 Tunnel::Tunnel          # from the level objects of the kind 0x8B ("Got piece %d")
+7FCA5910 Tunnel::__ct
+7FCA5910 Tunnel
+7FCA5C88 TunnelObjectSpawn       # LevelObjectSpawn's for that kind: empty
+7FCA5C8C TunnelDraw
+7FCA5CC0 TunnelDrawPieces
+7FCA60D0 TunnelFree
+7FCA6170 TunnelHitRay
+7FCA6194 TunnelHitBall
+7FCA627C TunnelHitNode
+7FCA67DC TunnelAtStart

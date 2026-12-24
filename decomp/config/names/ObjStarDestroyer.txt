@@ -1,0 +1,58 @@
+# The star destroyers. The class names are in the game's type information: OBJstarDestroyer (its table: 7FDD464C),
+# OBJsdShieldGen (7FDD45A0), OBJsdComDeck (7FDD44F8), OBJstarDestroyerDestroyed (7FDD4444), OBJstarDestBombTarget (7FDD43C8).
+7FD097FC StarDestroyerGlowBones
+7FD09820 ObjStarDestroyerDelete
+7FD09894 ObjStarDestroyerUpdate
+7FD09B84 ObjStarDestroyerDamage     # only shows the hit
+7FD09D98 ObjStarDestroyerBurnPlayer # behind the engines
+7FD09EC0 ObjStarDestroyerUpdateAsleep
+7FD09F70 ObjStarDestroyerX44
+7FD09F78 ObjStarDestroyerSceneCue
+7FD09F9C StarDestroyerPauseList               # (ids, count, on)
+7FD0A060 ObjStarDestroyerPauseParts
+7FD0A0D0 ObjStarDestroyerDraw
+7FD0A1E4 ObjSdShieldGenDelete
+7FD0A268 ObjSdShieldGenDraw
+7FD0A320 ObjSdShieldGenWreck
+7FD0A440 ObjSdShieldGenUpdate
+7FD0A47C ObjSdShieldGenDamage       # twice as much while it is stunned
+7FD0A4E0 ObjSdShieldGenStunned
+7FD0A510 ObjSdShieldGenDeathSound
+7FD0A53C ObjSdComDeckDelete
+7FD0A5C0 ObjSdComDeckDraw
+7FD0A678 ObjSdComDeckWreck
+7FD0A768 ObjSdComDeckDeathSound
+7FD0A794 ObjStarDestroyerDestroyedDelete
+7FD0A808 ObjStarDestroyerDestroyedUpdate
+7FD0AAC4 ObjStarDestroyerDestroyedUpdateAsleep
+7FD0AB44 ObjStarDestroyerDestroyedDamage
+7FD0AD60 ObjStarDestroyerDestroyedPassHit   # to the least damaged target
+7FD0AE5C ObjStarDestroyerDestroyedDraw
+7FD0AF24 ObjBombTargetDelete
+7FD0AF98 ObjBombTargetUpdate
+7FD0AFD0 ObjBombTargetDraw
+7FD0B0DC ObjBombTargetDamage
+7FD0B224 ObjBombTargetSetStage
+7FD0B324 ObjBombTargetWreck
+7FD0B434 ObjBombTargetHitSound
+7FD0B458 ObjBombTargetDeathSound
+7FD0B488 ObjBombTargetHitEffect
+7FD0B6FC ObjBombTargetDeathEffect
+7FD0B84C StarDestroyerGlowParams
+7FD967A4 ObjStarDestroyerNew      # these come from the same file, but the linker put them elsewhere
+7FD96864 ObjStarDestroyerDestroy  # +0x50 of its table, like the others
+7FD96A14 ObjStarDestroyerInit     # (object, level object), like the others
+7FD96DEC ObjSdShieldGenLoad
+7FD96E00 ObjSdShieldGenNew
+7FD96EAC ObjSdShieldGenDestroy
+7FD96F04 ObjSdShieldGenInit
+7FD96F44 ObjSdComDeckLoad
+7FD96F58 ObjSdComDeckNew
+7FD96FD4 ObjSdComDeckDestroy
+7FD97020 ObjSdComDeckInit
+7FD97060 ObjStarDestroyerDestroyedNew
+7FD970D0 ObjStarDestroyerDestroyedDestroy
+7FD971DC ObjStarDestroyerDestroyedInit
+7FD974C4 ObjBombTargetNew
+7FD97534 ObjBombTargetDestroy
+7FD975A4 ObjBombTargetInit

@@ -1,0 +1,4 @@
+# The lists of the flares of a frame, 7FC7F570 to 7FC8022B
+7FDF2CE4 gFlareSpots
+7FDF38E4 gFlareLists              # by FlareKind
+80095EC4 gFreeFlareSpots

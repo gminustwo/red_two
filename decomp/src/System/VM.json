@@ -1,0 +1,21 @@
+{
+  "mwcc": [
+    "-inline",
+    "auto"
+  ],
+  "flags": [
+    "-fno-inline-functions",
+    "-fno-delete-null-pointer-checks"
+  ],
+  "skip": {
+    "VMPageOut": "needs the instruction tlbie, which C++ can't say and GUIDE.md keeps out",
+    "VMPageIn": "needs the instruction tlbie, which C++ can't say and GUIDE.md keeps out",
+    "VMDsiPager": "needs the instruction tlbie, which C++ can't say and GUIDE.md keeps out",
+    "VMDiscardPage": "needs the instruction tlbie, which C++ can't say and GUIDE.md keeps out",
+    "VMLockPage": "calls VMPageIn, which needs tlbie",
+    "VMPageOutRange": "calls VMPageOut, which needs tlbie",
+    "VMDiscardRange": "calls VMDiscardPage, which needs tlbie",
+    "VMInit": "needs the instructions mtsr, mtsdr1 and tlbie, which C++ can't say and GUIDE.md keeps out",
+    "VMSetup": "calls VMInit and VMPageOut, which need such instructions"
+  }
+}

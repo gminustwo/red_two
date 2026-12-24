@@ -1,0 +1,15 @@
+# Commands of MusyX's sound macros (src/Musyx/MacroCommands.cpp). Names are ours.
+80016160 MacroWait
+80016468 MacroLoop
+800165C0 MacroStartVoice
+80016758 MacroStartSample
+80016934 MacroVibrato
+80016AB4 MacroKeyFromRate
+80016C44 MacroSetEnvelope
+80016E9C MacroSetPitchEnvelope
+8001711C MacroMovePan
+800171BC MacroBendVolume
+8001723C MacroFade
+80017368 MacroRandomKey
+80062338 kHalfTones
+80096510 gMacroTime

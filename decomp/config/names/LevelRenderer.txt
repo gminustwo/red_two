@@ -1,0 +1,4 @@
+# Sets the renderer up for the game and for each level
+7FD29F90 LevelSetSuns
+7FD29FF0 LevelSetAmbient
+7FD2A18C LevelApplySuns

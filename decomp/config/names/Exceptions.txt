@@ -1,0 +1,31 @@
+# What the game's compiler writes or calls by itself. MemDelete stands for operator delete.
+80006C58 __dl
+8004D674 std::exception::__dt    # sets its table, frees it for how > 0
+8004D6E0 std::exception::what
+8004D8E0 PartialArray::__dt      # takes back the first objects of an array when a constructor throws
+8004E05C std::bad_cast::__dt
+8004E0D8 std::bad_typeid::__dt
+8004E154 std::bad_typeid::what
+8004E160 std::bad_cast::what
+# The same for clang (src/Sdk/Exceptions.cpp)
+8004D674 ExceptionDelete
+8004D6E0 ExceptionWhat
+8004D8E0 PartialArrayDtor
+8004E05C BadCastDelete
+8004E0D8 BadTypeidDelete
+8004E154 BadTypeidWhat
+8004E160 BadCastWhat
+8004E8F0 BadExceptionDelete
+8004F5D0 BadExceptionWhat
+8004E1E0 __throw                 # keeps all registers, then looks for who catches
+8004E728 __unexpected            # an exception left a function that promised not to throw it
+8004E8F0 std::bad_exception::__dt
+8004F5D0 std::bad_exception::what
+# Data
+800674B8 std::exception::__vt
+800674D4 std::bad_typeid::__vt
+800674F0 std::bad_cast::__vt
+800675E8 std::bad_exception::__vt
+80095C20 gTerminateHandler
+80095C24 gUnexpectedHandler
+80092998 gFragments

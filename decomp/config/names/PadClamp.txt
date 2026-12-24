@@ -1,0 +1,4 @@
+# The dead zones of the controllers
+8003D2B0 PadClampStick                  # fits a stick into an octagon
+8003D3E0 PADClamp
+80095BE0 gPadClampRegion

@@ -1,0 +1,5 @@
+# The cutscene player: a scene's model, cameras, actors, lights and the player's ship in it
+# Data
+8005DCF8 kShipOrder               # per class of ship the others by number, up to -1: who lends the player's ship its place
+8005DDCC kShipFiles               # file, package and model of each class's detailed model
+8005DE74 kPilotFiles              # the pilots' for them

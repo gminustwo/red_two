@@ -1,0 +1,8 @@
+80006B7C MemNewFirst             # gMemNew's first value: sets the heaps up, then puts MemNewDefault there
+80006C08 MemNewDefault           # HeapAlloc with flags 0x30002
+80006C30 MemNew                  # operator new, going by its 74 callers
+80006C58 MemDelete
+80006C80 MemNewArray             # the same code as MemNew, other callers
+80006CA8 MemDeleteArray
+# Data
+80092DA0 gMemNew

@@ -1,0 +1,8 @@
+# How a memory card is unlocked
+80067200 gCardDspProgram                # for the sound processor: works out the answer
+80043100 CardReverseBits
+8004326C CardReadLocked                 # a read whose answer doesn't matter, or is covered
+800433B0 CardRandomLength
+80043444 CARDUnlock                     # (slot, 12 bytes for the card's number)
+80043F80 CardDspStarted                 # sends the question's address
+80043FF0 CardDspDone                    # gives the card the answer and goes on with mounting

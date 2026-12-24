@@ -1,0 +1,14 @@
+{
+ "flags": [
+  "-ffp-contract=off"
+ ],
+ "mwcc": [
+  "-inline",
+  "auto"
+ ],
+ "quantizers": {
+  "7": 3589
+ },
+ "finite": true,
+ "types": {"Bolt": {"mFrom": [0, 1], "mTo": [0, 1]}}
+}

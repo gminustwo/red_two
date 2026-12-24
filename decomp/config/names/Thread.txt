@@ -1,0 +1,19 @@
+# Threads, locks and message queues: thin layers over the SDK's
+7FC26064 ThreadInit              # clears gThreads and makes its lock -> 1; main calls it
+7FC260E0 ThreadCreate            # (queue size, stack size, priority, entry) -> the thread, not started yet
+7FC26200 ThreadCurrent           # 0x8002E2FC reads the running thread at 0x800000E4
+7FC26220 ThreadStart             # (thread, argument) keeps the argument for ThreadArgument and resumes it
+7FC2629C ThreadYield
+7FC262BC ThreadArgument          # what ThreadStart got for the running thread
+7FC262E0 ThreadSend              # (thread, message, flags: 1 waits for room, 0x8000 to the front)
+7FC26354 ThreadReceive           # waits for the running thread's next message
+7FC26388 MutexCreate             # (taken) a queue with one message; its presence means free
+7FC263F4 MutexLock
+7FC2641C MutexUnlock
+7FC26444 MutexDelete
+7FC26464 MessageQueueCreate      # (size)
+7FC264D0 MessageQueueSend        # (queue, message, flags) like ThreadSend
+7FC26544 MessageQueuePoll        # (queue) -> the next message or null
+7FC26584 MessageQueueReceive     # (queue) waits for it
+# Data
+7FDEFB98 gThreads                # a lock, the number of threads, whether ThreadInit ran

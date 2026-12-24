@@ -1,0 +1,22 @@
+7FC57678 RudiFire                # (lasers, how): 1 two guns, 2 one, 3 all four; how is from fn_7FC39198
+7FC57D00 RudiMissileMuzzle       # from the table of PLAYERcraftRudiSecondaryWeaponVars: the place the next missile leaves from
+7FC57DE0 RudiWeaponsLoad
+7FC57E54 RudiWeaponsReset
+7FC57EC4 RudiWeaponsDrop
+7FC57F10 RudiWeaponsUnlock
+7FC57F54 RudiWeaponsLock
+7FC57F98 RudiWeaponsDisable
+7FC58004 RudiWeaponsEnable
+7FC58070 RudiLaserCharge
+7FC58078 RudiSetMissiles
+7FC58084 RudiSetMissilesLeft
+7FC5808C RudiMissilesLeft
+7FC58094 RudiSetMissileSlot
+7FC580B8 RudiMissileSlot
+7FC580DC RudiTargets      # what they are locked on to
+7FC58100 RudiForgetTargets
+7FC58124 RudiWeaponsDraw
+7FC58184 RudiWeaponsUpdate       # each frame: the lasers, then the missiles
+7FC58248 RudiMissileSound
+7FDC3060 kRudiGuns
+7FDC3080 kRudiTubes

@@ -1,0 +1,4 @@
+{
+  "flags": ["-fno-inline-functions", "-fno-delete-null-pointer-checks", "-fwrapv"],
+  "args": {"fn_80034ED0": {"2": [0, 5]}, "fn_800350DC": {"3": [0, 7]}, "fn_80035284": {"2": [0, 7]}}
+}

@@ -1,7 +1,7 @@
 # Packs a Windows build into a zip: the program, its symbols (crash call stacks in the session
 # logs), the DLLs next to it, the license and a short readme.
 #   powershell -ExecutionPolicy Bypass -File tools\make_release_win.ps1 [-BuildDir build\windows] [-Out build\RedTwo-windows-x64.zip]
-# The program holds the recompiled game: the zip is for the person whose disc it was built from.
+# The program holds the game's code in compiled form, none of its data.
 param(
     [string]$BuildDir = "",
     [string]$Out = ""
@@ -59,7 +59,7 @@ else { Write-Warning "no build\initial_pipeline_cache.db: the zip has no starter
 python (Join-Path $root "tools\third_party_notices.py") $BuildDir (Join-Path $stage "THIRD_PARTY_NOTICES.txt")
 if ($LASTEXITCODE) { throw "third_party_notices.py failed" }
 @"
-Red Two - Star Wars: Rogue Squadron II - Rogue Leader, recompiled for PC
+Red Two - Star Wars: Rogue Squadron II - Rogue Leader for PC
 
 Requirements
   64-bit Windows 10 or 11, a CPU with AVX2 (Intel Haswell / AMD Zen or newer), a graphics card

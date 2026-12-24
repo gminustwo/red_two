@@ -1,0 +1,5 @@
+# One color over the picture, and the lens (src/Engine/ScreenFade.cpp)
+7FD43434 ScreenDarken             # (brightness)
+7FD43478 ScreenFill               # (color)
+7FD43668 SetLens                  # (fovY, aspect, near, far)
+7FD436A8 RestoreLens              # after something flat was drawn

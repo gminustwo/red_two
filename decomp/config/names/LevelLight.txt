@@ -1,0 +1,8 @@
+7FC22D40 LevelLightInit
+7FC22984 LevelLightsLoad
+7FC229AC LevelLightsFree
+7FC22A48 LevelLightsUpdate
+7FC22A70 LevelLightsMake
+7FC22B74 LevelLightsShow
+80095E00 gLevelLights
+80095E04 gNumLevelLights

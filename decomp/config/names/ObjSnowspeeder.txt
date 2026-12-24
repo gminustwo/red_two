@@ -1,0 +1,15 @@
+# The snowspeeder that others fly. Its class name is in the game's type information: OBJsnowSpeeder (table 7FDD83D0).
+7FD23034 ObjSnowspeederUpdate          # moves the four flaps (anims 0, 4, 8, 12) to where Turning and Faster want them
+7FD2324C ObjSnowspeederDraw
+7FD23384 ObjSnowspeederDrawPilots      # two of them, bones 0x2A and 0x2B of the detailed model
+7FD23480 ObjSnowspeederUpdateAsleep
+7FD2350C ObjSnowspeederSceneCue        # 8: its engine's sound off and on
+7FD235AC ObjSnowspeederPoseDetailed    # copies six anims' times to the detailed model
+7FD236B8 ObjSnowspeederSetDetailed     # (ship, , model)
+7FD23790 ObjSnowspeederFire            # bones 8 and 9 in turn
+7FD23860 ObjSnowspeederTurning         # +0x74 of the table: (ship, turn)
+7FD238B8 ObjSnowspeederFaster          # +0x78: (ship, by how much the speed changed)
+7FD23918 ObjSnowspeederDelete
+7FD9CD70 ObjSnowspeederNew
+7FD9CE04 ObjSnowspeederInit      # (ship, its level object from the flags on, its level object)
+7FD9CFEC ObjSnowspeederDestroy

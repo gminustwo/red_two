@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-inline", "auto"],
+  "flags": ["-fno-inline-functions"],
+  "globals": {"sDirectoryCount": [0, 9], "sCurveCount": [0, 9], "sKeymapCount": [0, 9], "sLayerCount": [0, 9], "sMacroCount": [0, 9], "sSoundGroupCount": [0, 9]}
+}

@@ -1,0 +1,2 @@
+8003B7AC DVDStoreError                  # in the console's battery memory
+80066DF0 gDvdErrors

@@ -1,0 +1,4 @@
+# Musyx/ReverbHi: the larger reverb
+8002740C ReverbHiCrosstalk             # mixes left and right, by hand in paired singles
+8002759C ReverbHiChannel               # by hand
+80027AA8 ReverbHiProcess

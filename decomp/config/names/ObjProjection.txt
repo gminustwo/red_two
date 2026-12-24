@@ -1,0 +1,30 @@
+# The holograms over the briefing room's table. The class name OBJProjection is the game's.
+7FD844FC ProjectionFlickerInit   # a constructor
+7FD84534 ProjectionInit
+7FD8463C ProjectionDestroy
+7FD846C8 ProjectionDelete        # the destructor
+7FD8472C ProjectionUpdate
+7FD851F0 ProjectionMakeList
+7FD853A8 ProjectionDraw
+7FD85B00 ProjectionsLoad         # the noise
+7FD85B58 ProjectionsMake
+7FD85C50 ProjectionsDelete
+7FD85CD4 ProjectionsUpdate
+7FD85CFC ProjectionsTurn
+7FD85D24 ProjectionsFade
+7FD85DB0 ProjectionWheelOpen
+7FD85E90 ProjectionWheelClose
+7FD85F30 ProjectionWheelTurn
+7FD8602C ProjectionWheelUpdate
+7FDE75A8 NewObjProjection::__vt
+80061558 kProjectionTurns
+7FE1EAF0 gProjectionNoise
+7FE1EB1C gProjections
+7FE1EB34 gProjectionWheel
+80096420 gProjectionMovie
+80096424 gProjectionMovieClosed
+80096425 gProjectionMovieStopping
+80096428 gProjectionMovieWait
+8009642C gProjectionList
+80096430 gProjectionListSize
+80096434 gNumProjections

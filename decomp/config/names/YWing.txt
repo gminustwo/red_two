@@ -1,0 +1,60 @@
+# The Y-wing. PLAYERcraftYWing and the like in the game's type information. "table" is the craft's table of virtual
+# functions at 7FDC80F8, "weapons" the one of the weapons' part, at 7FDC814C.
+7FC66290 YWingLoadData               # speeds, turning, "ywing"
+7FC664B0 YWingCockpitInit            # cockpit's table +0x54
+7FC664D4 YWingCockpitReset           # +0x5C
+7FC66578 YWingCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftYWing
+7FC66650 YWingCreate                 # new, then the table's +0xD8; called by CraftCreate for class 5
+7FC66784 YWingStartSound             # table +0x100
+7FC667E4 YWingReset                  # +0x10C
+7FC66804 YWingMakeCockpit            # +0xE8
+7FC66898 YWingSetEngines             # +0x260
+7FC668DC YWingView1                  # +0x314: one camera view each
+7FC6694C YWingView2
+7FC669C4 YWingView3
+7FC66A3C YWingView4
+7FDC7D70 kYWingEyes
+7FDC7D7C kYWingEngines
+# Effects
+7FC66C08 YWingGlowBones
+7FC66C10 YWingPlasmaBones
+7FC66C18 YWingEffectsInit            # +0x348
+7FC66C74 YWingEffectsClose
+7FC66C98 YWingEffectsReset
+7FC66CDC YWingEffectsUpdate
+7FC66D08 YWingEffectsDraw
+7FC66D5C YWingPlasmaParams
+7FC66D68 YWingGlowParams
+# Weapons
+7FC66D74 YWingFire                   # (lasers, LaserShot)
+7FC67440 YWingMissileMuzzle          # (missiles, out, craft, stay) -> bone
+7FC67588 YWingFireIons               # (missiles, craft)
+7FC67844 YWingMissileSound
+7FC67908 YWingHasBombs               # weapons +0x68: aimed through the sight, else torpedoes; those only in mission 1
+7FC67918 YWingIsAiming               # +0x6C
+7FC67930 YWingBombPlace              # +0x7C: (craft, out) -> out, where the bombs' camera sits
+7FC679C4 YWingWeaponsLoad            # +0x08
+7FC67A54 YWingWeaponsReset           # +0x2C
+7FC67ACC YWingWeaponsDrop            # +0x0C
+7FC67B18 YWingWeaponsUnlock          # +0x24
+7FC67B5C YWingWeaponsLock            # +0x28
+7FC67BA0 YWingWeaponsDisable         # +0x34
+7FC67C0C YWingWeaponsEnable          # +0x38
+7FC67C78 YWingLaserCharge            # +0x54
+7FC67C80 YWingSetMissiles            # +0x10
+7FC67C8C YWingSetMissilesLeft        # +0x14
+7FC67C94 YWingMissilesLeft           # +0x18
+7FC67C9C YWingSetMissileSlot         # +0x1C
+7FC67CC0 YWingMissileSlot            # +0x20
+7FC67CE4 YWingIonCharge              # +0x58: 0 to 1
+7FC67D10 YWingTargets                # +0x5C
+7FC67D34 YWingForgetTargets          # +0x60
+7FC67D58 YWingWeaponsDraw            # +0x50
+7FC67DB8 YWingWeaponsDrawAt          # +0x4C
+7FC67E0C YWingWeaponsUpdate          # +0x30
+7FC67F58 YWingHoldStart              # +0x70
+7FC67F90 YWingHoldEnd                # +0x74
+7FC67FD4 YWingHold                   # +0x78: raises the sound's pitch
+7FDC87D0 kYWingGuns
+7FDC87E0 kYWingIonGuns
+7FDC87F0 kYWingTubes

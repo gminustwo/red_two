@@ -1,0 +1,4 @@
+80044314 CardSegmentRead
+800443F0 CARDReadBlocks                 # (slot, address, bytes, to, callback)
+80044454 CardPageWritten
+80044530 CARDWriteBlocks

@@ -1,0 +1,11 @@
+# What the player's craft makes the controller do
+7FDF05F8 gRumbleOn              # 14 effects, how long the motor runs each time
+7FDF0A58 gRumbleOff             # and how long it does not
+7FDF0EB8 gRumbleEffects
+80095E50 gCraftRumbleReady       # set by CraftRumbleSetUp, read nowhere so far
+7FDBEEA8 kTimes
+7FDBEEE0 kStrengths
+7FDBEF18 kCounts
+7FC49104 CraftRumbleHit          # (craft, hit) by what hit it and how hard
+7FC491E4 CraftRumble             # (craft, effect 0-13) unless a higher one runs
+7FC492BC CraftRumbleSetUp        # works out the effects from three tables

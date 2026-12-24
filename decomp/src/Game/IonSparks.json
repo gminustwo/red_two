@@ -1,0 +1,2 @@
+{"flags": ["-finline-hint-functions", "-ffp-contract=off", "-fcheck-new"],
+ "types": {"IonSparks": {"mUntilDead": [0, 1]}}}

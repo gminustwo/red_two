@@ -1,0 +1,19 @@
+7FD7381C WonSetup                  # screen 28: the pictures "missionSW" and "completeSW"
+7FD73A20 ResultsKeep               # opens the next mission, sets the medal, adds the points, enters the score, saves
+7FD73D20 FrontEndCheckAce          # 15 gold medals and the four parts of the training: SetUnlockFlag 0x40
+7FD73DA8 WonUpdate                 # nothing
+7FD73DAC ResultsSetup              # screen 30, "FrntEnd_missionSuccessful_..." and "FrntEnd_missionFailed_..."
+7FD74C5C ResultsInput
+7FD74D44 LostSetup                 # screen 29: the pictures "missionSW" and "failedSW"
+7FD74EF8 LostUpdate                # nothing
+7FD74EFC TrainingSetup             # screen 31, "FrntEnd_training_..."
+7FD75EAC TrainingInput
+7FD75F18 GameOverSetup             # screen 34: the pictures "gameSW" and "overSW"
+7FD760E0 GameOverInput
+7FD76114 CreditsSetup              # screen 35: level 23
+7FD76154 CreditsUpdate
+7FD7618C AudioTestSetup            # screen 36: level 13
+7FD761CC AudioTestUpdate
+7FD76204 EndingSetup               # screen 37, after the last mission: level 14
+7FD76244 EndingUpdate
+7FD7627C WonAceSetup               # screen 32: the same as WonSetup in the ace mode

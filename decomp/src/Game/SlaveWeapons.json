@@ -1,0 +1,3 @@
+{"opt": "-O2",
+ "types": {"SlaveLasers": {"mSide": [0, 1]}, "SlaveMissiles": {"mSide": [0, 1]}},
+ "flags": ["-finline-hint-functions", "-fno-delete-null-pointer-checks", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-mllvm", "-opt-disable=deadargelim"]}

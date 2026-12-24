@@ -1,0 +1,3 @@
+# MusyX's pitches. Names are ours.
+8001B580 PitchUpOne                 # a half tone higher
+8001B5BC PitchOfKey                 # (key, sample's key and rate): 4096 for the mixer's rate

@@ -1,0 +1,3 @@
+80061B50 gBinaryPowers  # 10 to the power 1, 2, 4 ... 256
+80061B98 gPowersOfTen   # 10 to the power 1 ... 8
+80061CD8 gLowerCase     # by character

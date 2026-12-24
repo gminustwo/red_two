@@ -1,0 +1,10 @@
+# The ribbon behind a missile, 7FC7AD78 to 7FC7BB9B. The game calls the class OBJFXTrail.
+7FC7AEDC TrailMove
+7FC7AFE0 TrailInit
+7FC7B084 TrailNew
+7FC7B0E4 TrailDestroy
+7FC7B13C TrailDelete
+7FC7B1A0 TrailAddPoint
+7FC7B240 TrailUpdate
+7FC7B278 TrailDraw
+7FDC9540 gTrailTable

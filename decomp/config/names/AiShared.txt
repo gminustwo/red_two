@@ -1,0 +1,12 @@
+# What all AI objects of a level share; the names are ours
+7FCE4D74 AiSharedInit            # (shared) 40 soldiers' models, 10 planes; gravity by mission
+7FCE4E50 AiSharedUpdate          # (shared) each frame: the camera's angles and the wings' button
+7FCE4FEC AiSharedTakeModel       # (shared) counts a soldier with a model; false if there are enough
+7FCE502C AiSharedGiveModel       # (shared)
+7FCE503C AiSharedSetPlane        # (shared, number, three points, r8) "Too many bloke planes Tony %d!"
+7FCE5174 AiSharedGetPlane        # (shared, number, point, normal) "dodgy ai ground plane %d"
+7FCE5234 AiSharedHeight          # (shared, number, position, height) false without that plane
+7FCE52E8 AiLevelOpen                  # from LevelLoad and LevelNextPart
+7FCE5330 AiLevelUpdate                # from the frame loops
+7FCE5358 AiLevelClose                 # from LevelUnload and LevelNextPart
+7FDF8088 gAiShared

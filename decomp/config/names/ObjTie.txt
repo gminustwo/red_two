@@ -1,0 +1,51 @@
+# The enemy's TIE fighters. The class names are in the game's type information: OBJtieFighter (table 7FDCE9C8), OBJtieVader
+# (7FDCE738), OBJtieBomber (7FDCE830), OBJtieInterceptor (7FDCE92C), and WingDebris (7FDCE6E4) for the wings that they lose.
+7FD8D97C ObjTieNew
+7FD8D9F8 ObjTieDestroy
+7FD8DA40 ObjTieInit
+7FD8DBA8 ObjTieInterceptorNew
+7FD8DC30 ObjTieInterceptorInit
+7FD8DD90 ObjTieBomberNew
+7FD8DE18 ObjTieBomberInit
+7FD8DFA8 ObjTieVaderNew
+7FD8E030 ObjTieVaderInit
+7FCF5A18 ObjTieUpdate            # flying or, without health, dying
+7FCF5A7C ObjTieHitGround         # a burn mark on the ground, or a splash and two ripples on water
+7FCF5C98 ObjTieBreakWings        # both wings, each in several pieces, go on by themselves
+7FCF5F14 ObjTieUpdateDying       # spins or falls, with smoke and small explosions, until it hits something
+7FCF6A2C ObjTieDraw
+7FCF6B68 ObjTieDeathSound
+7FCF6B98 ObjTieFallSound         # its engine screams; one of four sounds, by speed and spin
+7FCF6C70 ObjTieMoveSound         # each frame; silent while it stands still
+7FCF6D38 ObjTieFire              # its lasers in turn, two shots with 0.1 seconds between them
+7FCF6E50 ObjTieUpdateAsleep
+7FCF6F30 ObjTieX44
+7FCF6F6C ObjTieSceneCue          # cue 8 turns its sound off
+7FCF6FCC ObjTieSetDetailed
+7FCF7074 ObjTieDrawCallback
+7FCF70A4 ObjTieDamage            # when its health is gone chance picks how it goes
+7FCF7C0C ObjTieDelete
+7FCF7CA0 ObjTieInterceptorFire
+7FCF7DB8 ObjTieBomberFire        # a homing missile
+7FCF7E7C ObjTieBomberDrop        # a bomb
+7FCF7EF0 ObjTieBomberHitTurn     # it hardly turns when it is hit
+7FCF7F04 ObjTieBomberSceneCue    # cue 0xFFFF drops a bomb
+7FCF7F90 ObjTieVaderFire
+7FCF80BC ObjTieVaderDrawCallback
+7FCF80EC TieWingNew
+7FCF8144 TieWingDestroy
+7FCF81B0 TieWingDelete
+7FCF8214 TieWingUpdate
+7FCF8424 TieWingUpdateAsleep
+7FCF8450 TieWingDraw
+7FCF84B8 TieWingInit
+7FCF85F8 ObjTieVaderDelete
+7FCF868C ObjTieBomberDelete
+7FCF8720 ObjTieInterceptorDelete
+80094300 gTypeTieFighter         # "OBJtieFighter"
+80094308 gTypeTieVader           # "OBJtieVader"
+7FDCE480 kTieGravity                # units a second, each second, for what falls
+8005D190 kTieFallSounds
+8005D1A0 kTieWings
+80099D2C kTieBurn
+80099D68 kTieInTheWay

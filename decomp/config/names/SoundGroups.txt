@@ -1,0 +1,50 @@
+# The sounds in memory and the volumes (Game/SoundGroups.cpp).
+7FD48E50 SoundDirectoryLoad     # (name) "audio/data"; its distances become pointers
+7FD49008 SoundAlloc             # MusyX's malloc
+7FD4902C SoundFindStream        # (sound) -> the file of a long sound and its entry
+7FD490F0 SoundLoadSongs         # (set, goes with the level)
+7FD49254 SoundInit              # (step)
+7FD495E4 SoundSamplesLoaded     # called when a group's samples are there: gives it to MusyX
+7FD4965C SoundLoadLevel
+7FD4A3C0 SoundStart
+7FD4A46C SoundUnload
+7FD4A4B4 SoundUnloadLevel
+7FD4AB34 SoundLoadSet28
+7FD4ADD0 SoundUnloadSet28
+7FD4B0F4 SoundStartPart
+7FD4B144 SoundEndPart
+7FD4B190 SongStart              # (group, song, para) -> the song that plays, or -1
+7FD4B254 SongCrossFade
+7FD4B340 VolumeSetOptions       # (music, effects, voices) the player's
+7FD4B408 VolumeFade             # (music, effects, voices, seconds)
+7FD4B524 VolumeFadeForSpeech    # (music, effects, seconds)
+7FD4B5F8 VolumeInit
+7FD4B70C VolumeSetMode
+7FD4B734 SoundSetOutput
+7FD4B760 VolumeUpdate
+7FD4BBE4 VolumeOfVoices
+7FD4BC18 VolumePause
+7FD4BF18 VolumeTestMusic
+7FD4BF80 VolumeTestEffects
+7FD4BFE8 VolumeTestVoices
+7FD4C050 SoundOnlyMusic
+7FE19510 gSoundGroups
+7FE19C10 gNumSoundGroups
+7FE19C14 gSoundSongs
+7FE1A214 gLevelSoundGroups
+7FE1A258 gMusicVolume
+7FE1A27C gEffectsVolume
+7FE1A2A0 gVoicesVolume
+80096250 gSoundDirectory
+80096254 gSoundFile
+80096258 gSoundStreamFile
+80096260 gNumSoundSongs
+80096264 gVolumeMode
+80096288 gSoundLevel
+7FDDB934 kLevelSoundSets
+7FDDB968 kCraftSoundGroups
+7FDDB9A4 gReverb
+80095490 gGameSoundHooks
+80096282 gCommentary
+80096284 gSoundTable
+7FE1A2C4 gSoundStreamName

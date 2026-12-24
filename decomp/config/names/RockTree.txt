@@ -1,0 +1,18 @@
+80095F50 gRockRoot       # these six: read from the code of the unit
+80095F54 gRockNodes
+80095F58 gRockNumbers
+80095F5C gRockLeaves
+80095F60 gNumRockNodes
+80095F62 gNumRockNumbers
+7FC9E6D0 RockTreeInit
+7FC9E6F0 RockTreeOpen    # (most rocks)
+7FC9E834 RockNodeNew     # (middle, half its size)
+7FC9E8C4 RockNodeDelete
+7FC9EA00 RockTreeAdd     # (number, place, radius)
+7FC9EA5C RockNodeAdd      # splits a node with four numbers in it
+7FC9F710 RockTreePack    # all lists into one block, once they are all there
+7FC9F760 RockNodeCount
+7FC9F80C RockNodePack
+7FC9F8E4 RockTreeMove    # (number) called for each rock that moved
+7FC9F9F0 RockTreeRemove
+7FC9FB98 RockTreeClose

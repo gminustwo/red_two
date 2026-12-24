@@ -1,0 +1,58 @@
+# The A-wing. The names in the game's type information: PLAYERconfigEntryAWing, PLAYERcockpitAWing, PLAYERcraftAWing,
+# PLAYERcraftAWingGlowFX, PLAYERcraftAWingPlasmaFX, PLAYERcraftAWingSecondaryWeaponVars. "table" is the craft's table of
+# virtual functions at 7FDBEFE0; the weapons' part has its own inside it, at +0x54.
+7FC2F170 CraftData::CraftData        # sets the table and the numbers all craft share
+7FC2F170 CraftData::__ct             # the same, as the game's compiler names it
+7FC2F170 _ZN9CraftDataC2Ev           # and as clang does, in tools/check.py
+7FC2E048 Cockpit::Cockpit
+7FC2E048 Cockpit::__ct
+7FC2E048 _ZN7CockpitC2Ev
+7FC49ECC AWingData::AWingData
+7FC49ECC _ZN9AWingDataC2Ev
+7FC49ECC AWingData::__ct
+7FC49ECC AWingData
+7FC49F7C AWingLoadData               # speeds, turning, "awing"
+7FC4A190 AWingCockpitInit            # cockpit's table +0x54
+7FC4A1B4 AWingCockpitReset           # +0x5C
+7FC4A210 AWingCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftAWing
+7FC4A254 AWingCockpitDraw            # +0x74: the guns' animation
+7FC4A364 AWingCreate                 # new, then the table's +0xD8; called by CraftCreate for class 2
+7FC4A4B0 AWingEngineSound            # +0x100: starts it, with other sounds in the cockpit
+7FC4A510 AWingReset                  # +0x10C
+7FC4A5BC AWingMakeCockpit            # +0xE8
+7FC4A650 AWingBoostReady             # +0x16C: 0 to 1
+7FC4A680 AWingPoseModel              # +0x2E0: the flaps
+7FC4A6C0 AWingBoost                  # +0x17C: starts a boost if the last one was 15 s ago
+7FC4A778 AWingUpdate                 # +0x18C: the boost's course, then the flaps from the stick and the way the nose moves
+# Effects
+7FC4B09C AWingGlowBones
+7FC4B0A4 AWingPlasmaBones
+7FC4B0AC AWingEffectsInit            # +0x348
+7FC4B108 AWingEffectsClose           # +0x34C
+7FC4B12C AWingEffectsReset           # +0x350
+7FC4B170 AWingEffectsUpdate          # +0x354
+7FC4B19C AWingEffectsDraw            # +0x358
+7FC4B1F0 AWingPlasmaParams
+7FC4B1FC AWingGlowParams
+# Weapons
+7FDBF698 kAWingGuns                  # bones of the craft, then of the cockpit
+7FDBF6A8 kAWingTubes
+7FC4B208 AWingFire                   # (lasers, 1 two bolts in turn, 2 one bolt, 3 both guns at once with strong bolts), then turns the guns to a target
+7FC4B94C AWingMissileMuzzle          # (missiles, out, craft, stay) -> bone; the tubes take turns
+7FC4BA2C AWingWeaponsInit            # (craft, slot, link); weapons' table +0x08
+7FC4BAA0 AWingWeaponsReset           # +0x2C
+7FC4BB1C AWingWeaponsClose           # +0x0C
+7FC4BB68 AWingWeaponsUnlock          # +0x24: counts back what the next one counts up
+7FC4BBAC AWingWeaponsLock          # +0x28
+7FC4BBF0 AWingWeaponsDisable             # +0x34: false if they were disabled
+7FC4BC5C AWingWeaponsEnable              # +0x38
+7FC4BCD0 AWingFillAmmo               # +0x10: count and maximum
+7FC4BCE0 AWingSetAmmo                # +0x14
+7FC4BCEC AWingGetAmmo                # +0x18
+7FC4BCF8 AWingSetSlot                # +0x1C
+7FC4BD1C AWingGetSlot                # +0x20
+7FC4BD40 AWingTargets                # +0x5C: (craft, ids, count) what the missiles are locked on to, a guess
+7FC4BD64 AWingForgetTargets          # +0x60
+7FC4BD88 AWingDrawMarks              # +0x50: the missiles' marks and the reticle
+7FC4BDE8 AWingWeaponsUpdate          # +0x30: fires what the buttons ask for
+7FC4BF10 AWingMissileSound           # (missiles, place) sound 32, in the cockpit 33

@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-inline", "auto", "-inline", "deferred", "-bool", "off", "-str", "reuse,pool,readonly"],
+  "flags": ["-fno-inline-functions", "-fwrapv"]
+}

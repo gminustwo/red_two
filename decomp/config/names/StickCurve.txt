@@ -1,0 +1,2 @@
+7FC68038 fn_7FC68038  # one of nine curves for a value between two others
+7FC68254 fn_7FC68254  # the stick's octagon made a circle

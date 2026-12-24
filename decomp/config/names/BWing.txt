@@ -1,0 +1,46 @@
+# The B-wing, like the A-wing in AWing.txt: PLAYERconfigEntryBWing, PLAYERcockpitBWing, PLAYERcraftBWing... in the game's type
+# information. "table" is the craft's table of virtual functions at 7FDBFAB8.
+7FC4BFA0 BWingData::BWingData
+7FC4BFA0 BWingData::__ct
+7FC4BFA0 BWingData
+7FC4BFA0 _ZN9BWingDataC2Ev
+7FC4C050 BWingLoadData               # speeds, turning, "bwing"
+7FC4C244 BWingCockpitInit            # cockpit's table +0x54
+7FC4C268 BWingCockpitReset           # +0x5C
+7FC4C2D4 BWingCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftBWing
+7FC4C318 BWingCockpitPoseModel       # +0x70: its wings
+7FC4C368 BWingCockpitDraw            # +0x74
+7FC4C420 BWingWingPosition           # table +0x2C8
+7FC4C4BC BWingCreate                 # new, then the table's +0xD8; called by CraftCreate for class 1
+7FC4C5F4 BWingSetEngines             # +0x260
+7FC4C62C BWingEngineSound            # +0x100
+7FC4C68C BWingReset                  # +0x10C
+7FC4C6F8 BWingMakeCockpit            # +0xE8
+7FC4C78C BWingSetGlow                # +0x178: sets x6cc_, the glow's size
+7FC4C7F8 BWingWingsMoving            # +0x2D4
+7FC4C868 BWingWingsClosed            # +0x2D0
+7FC4C894 BWingWingsOpen              # +0x2CC
+7FC4C8C0 BWingCheckWings             # +0x17C: opens or closes them if the button says so
+7FC4C9E8 BWingPoseModel              # +0x2E0
+7FC4CA38 BWingMoveWings              # opens or closes them, with the sounds
+7FC4CB84 BWingUpdate                 # +0x18C
+7FC4CD4C BWingCloseWings             # +0x1E8
+7FC4CDD4 BWingSend                   # +0x1EC: (craft, r4, place) sends it to a place, in state 4
+7FC4D038 BWingViewPos                # +0x2FC: (craft, out, view) -> true if it has its own
+7FC4D25C BWingViewTarget             # +0x300
+7FC4D420 BWingView1                  # one camera view each
+7FC4D500 BWingView2
+7FC4D628 BWingView3
+7FC4D730 BWingWingsOpening
+7FC4D790 BWingWingsClosing
+7FDBF738 kBWingEngines
+# Effects
+7FC4D8B8 BWingGlowBones
+7FC4D8C4 BWingPlasmaBones
+7FC4D8D0 BWingEffectsInit            # +0x348
+7FC4D92C BWingEffectsClose
+7FC4D950 BWingEffectsReset
+7FC4D994 BWingEffectsUpdate
+7FC4D9C0 BWingEffectsDraw
+7FC4DA14 BWingPlasmaParams
+7FC4DA20 BWingGlowParams

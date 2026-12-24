@@ -1,0 +1,4 @@
+# The laser's cross, src/Game/Reticle.cpp
+7FC6BE94 ReticleDrop             # frees its four pictures
+7FC6BEFC ReticleReset            # hides it at once
+7FC6BF20 ReticleUpdate           # (reticle, dt) fades it in or out

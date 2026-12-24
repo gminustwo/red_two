@@ -1,0 +1,36 @@
+# The radar in the head-up display, src/Game/Radar.cpp
+7FCD1DAC RadarSetUpDots          # gets ready for dots and lines
+7FCD1F88 RadarMakeLens           # and the picture of the static
+7FCD21D0 RadarDrawMap
+7FCD29D4 RadarDrawArc            # the arc towards the goal
+7FCD3038 RadarDrawArrow          # the cone that points up or down to the goal
+7FCD37F4 RadarMakeHeightMap      # the map, from gHeightTerrains
+7FCD3C38 RadarLoad
+7FCD48E4 RadarNew                # it loads at the next update
+7FCD48F0 RadarFree
+7FCD4954 RadarUpdate
+7FCD4A2C RadarFindDots           # and where they are on it
+7FCD4E34 RadarDraw               # (pass, alpha)
+7FCD5294 RadarFindGoal           # the nearest level object of the kind 0x21 whose conditions hold
+7FCD5A58 RadarJam                # (on) +0x78, asked by a script
+# Data
+80093E30 gArcNarrow              # degrees the arc to the goal covers far away and near
+80093E34 gArcWide
+80093E38 gArcFrom                # parts of the range where it begins and has its full size
+80093E3C gArcTo
+80093E40 gGoalColor
+80093E44 gGoalColorBright
+80093E48 gGoalBlinks
+80093E4C gGoalBlinkSpeed
+80093E50 gArrowFrom              # degrees up or down where the arrow appears and disappears
+80093E54 gArrowTo
+80093E58 gArrowPlaceBelow
+80093E5C gArrowPlaceAbove
+80093E60 gArrowLengthBelow
+80093E64 gArrowLengthAbove
+80093E68 gArrowWidthBelow
+80093E6C gArrowWidthAbove
+80093E70 gRadarDotColor
+80095FF0 gRadarBend              # the exponent of the curve that squeezes the edge
+7FDF72D4 gRadarDots
+7FCD5ABC RadarStaticInit         # made by the compiler: fills gRadarBend in

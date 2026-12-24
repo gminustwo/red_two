@@ -1,0 +1,9 @@
+# The turret's sight, src/Game/MissileSight.cpp
+7FC6C624 SightLoad               # its picture, "hud_cross_l"
+7FC6C780 SightDrop
+7FC6C7D0 SightReset
+7FC6C7FC SightStart              # the C-stick moves it from now on
+7FC6C814 SightStop
+7FC6C820 SightAngles             # (sight, pitch, yaw) degrees
+7FC6C834 SightUpdate             # (sight, dt) the average of the C-stick's last 8 frames, up to 90 degrees
+7FC6C9D4 SightDraw

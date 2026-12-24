@@ -1,0 +1,1 @@
+{"flags": ["-ffp-contract=off", "-fno-inline-functions", "-finline-hint-functions", "-fno-delete-null-pointer-checks", "-fcheck-new"], "mwcc": ["-inline", "auto"], "expanded": ["operator new", "_ZN7TextBoxC2Ev"]}

@@ -1,0 +1,15 @@
+# The menu with the orders for the wingmen and the ground troops, src/Game/WingOrders.cpp. It is part of the HUD's source file.
+7FCD0214 OrdersUpdate            # the menu's states (+0x46C), then the control pad's choice
+7FCD0C8C OrdersOfferLocked       # shows page 3 while the missiles are locked on something (OrdersUpdate asks them)
+7FCD0CC0 OrdersSetOpen           # +0x458
+7FCD0D00 OrdersShow              # (page) if no more important one stands; 6 goes back. Plays its question
+7FCD1198 OrdersFindTargets       # the level objects of two lists of kinds
+7FCD1584 OrdersForgetTroops
+7FCD1594 OrdersTellTroops        # logs: 0 defend, 1 attack (right), 2 retreat, 3 attack (left)
+7FCD170C OrdersMarkTargets       # puts them on the list of kind 0x2D (wingmen) or 0x2E (troops)
+7FCD1968 OrdersMarkLocked        # what the missiles are locked on becomes kind 0x2D
+7FCD1B2C OrdersSpeak             # two voice lines
+7FCD1C00 OrdersRunScript         # "player_StartPosition" +0x84
+# Data
+80093DE0 gAskTime                # 20 s until the wingmen ask for orders
+80093DE4 gAskTimeAfterAttack     # 50 s

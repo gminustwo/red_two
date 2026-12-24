@@ -1,0 +1,10 @@
+# The camera's flight through the briefing room
+7FD7F450 BriefingCameraFind
+7FD7F498 BriefingCameraOpen
+7FD7F594 BriefingCameraClose
+7FD7F5E0 BriefingCameraShow
+7FD7F688 BriefingCameraStart
+7FD7F6A0 BriefingCameraEnd
+80096358 gBriefingCameraFile
+7FE1E140 gBriefingCameraAnim
+7FE1E14C gBriefingCameraModel

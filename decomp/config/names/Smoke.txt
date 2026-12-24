@@ -1,0 +1,32 @@
+7FC81C54 SmokeForcesDestroy      # +0x50 of the table
+7FC81C8C SmokeForcesDelete       # +0x08 of the table: the destructor
+7FC81CF0 SmokeForcesInit
+7FC81E6C SmokeForcesUpdate       # +0x0C of the table
+7FC82188 SmokeMin                # the smaller one of two numbers
+7FC82194 SmokeInit
+7FC823BC SmokeClose
+7FC8240C SmokeWindsUpdate
+7FC82638 SmokeClear
+7FC826C8 SmokeUpdate
+7FC82774 SmokeDraw
+7FC8280C SmokeStart              # (what kind, place, object, bone) -> the emitter's id
+7FC82B24 SmokeStop
+7FC82BA4 SmokeForcesAdd
+7FC82C30 SmokeMakePuff           # the emitters call it
+7FC82D9C SmokeAdd
+7FC82EF8 SmokeAddColored
+7FC830BC SmokeSetUpDraw
+7FC83328 SmokeEndDraw            # empty
+7FC8332C SmokePuffUpdate
+7FC836DC SmokePuffDraw
+7FC8398C FlakSmokeDestroy        # +0x50 of the table
+7FC839C4 FlakSmokeDelete         # +0x08 of the table: the destructor
+7FC83A28 FlakSmokeUpdate         # +0x0C of the table
+7FC83E7C FlakSmokeMakeAll
+7FDF3910 gSmoke
+7FDC97F8 gFlakSmokeTable         # its virtual functions
+7FDC9864 gSmokeForcesTable       # its virtual functions
+8005CD68 kSmokeRates             # frames a second
+8005CD90 kSmokePushers           # kinds of objects
+80093D90 gSmokeWindX
+80093D94 gSmokeWindZ

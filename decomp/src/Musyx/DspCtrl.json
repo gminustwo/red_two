@@ -1,0 +1,4 @@
+{
+  "flags": ["-fno-inline-functions"],
+  "globals": {"gDspStudioCount": [1, 4], "gDspFrame": [0, 2], "gDspAuxFrame": [0, 1]}
+}

@@ -1,0 +1,3 @@
+# Setting up MusyX's larger reverb (src/Musyx/Reverb.cpp). Names are ours.
+80026F40 ReverbHiCreate
+80065780 kReverbDelays               # [8] in samples

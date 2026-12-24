@@ -1,0 +1,39 @@
+8000ACA8 SeqFreeNotes            # puts all of a song's notes back
+8000AD84 SeqNewNote              # (time to end, section) sorted into the song's list
+8000AE78 SeqEndNotes             # lets go of those whose time has come; whether some are left
+8000AFA4 SeqEndAllNotes
+8000B074 SeqFreeNote
+8000B0D4 SeqNewId                # (index) an id that no other song has
+8000B170 SeqFind
+8000B1DC SeqStart
+8000BCCC SeqUpdateTempo          # (section)
+8000BDB4 SeqMoveToPaused
+8000BE18 SeqPause
+8000BFCC SeqStop
+8000C19C SeqStopGroup
+8000C22C SeqSetSpeed
+8000C308 SeqContinue
+8000C414 SeqSetTrackMute
+8000C4C8 SeqSetVolume
+8000C664 SeqCrossFadeNow
+8000CB98 SeqReadStream           # (data, time, delta) -> the data after it, null at the end
+8000CC3C SeqNextEvent            # (track)
+8000CE54 SeqInsertEvent          # (section, event)
+8000CEC8 SeqDoEvent              # (event, section, loop flag) -> the track's next one
+8000D5E0 SeqStartTracks
+8000D688 SeqRestartTracks        # (section)
+8000D74C SeqUpdateSection        # (section, milliseconds) whether it goes on
+8000D9C0 SeqUpdate               # (milliseconds) all songs
+8000E088 SeqInit
+800680F0 gSeqNotes
+800694F0 gSeqs
+80075830 gSeqPriorities
+80096450 gSeq                    # the one being worked on
+80096454 gSeqNotesFree
+80096458 gSeqIndex               # its mIndex
+8009645C gSeqFadesOut            # whether its volume group is on its way to 0
+80096460 gSeqNextId
+80096464 gSeqsFree
+80096468 gSeqsPaused
+8009646C gSeqsPlaying
+80053758 floorf

@@ -1,0 +1,4 @@
+# Functions that the checker reaches only in part, read against the game's code. tools/decomp.py of the port takes them.
+# address, function: what isn't reached
+7FD489F0 DebugPrint: does nothing; not reached: the game keeps the floats of variable arguments only if there are some
+7FD865C0 FurnitureMakeAll: eight times the same few lines; not reached: what the last four, of a kind below 0, never run (4 * 29 of 378 instructions)

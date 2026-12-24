@@ -1,0 +1,12 @@
+# QuadTreeStatic of the game's type information: the tree of things that never move. The class names around it: DecorationTree, TunnelTree
+7FCA680C StaticTreeInit             # its table's +0x08: an empty leaf as the root
+7FCA6858 StaticTreeFree          # +0x14
+7FCA691C StaticTreeNewLeaf          # +0x18
+7FCA6954 StaticTreeNewBranch        # +0x1C
+7FCA6998 StaticTreeFreeNode         # +0x20: and everything below it
+7FCA6A48 StaticTreeFreeItems        # +0x24
+7FCA6A6C StaticTreeAdd              # +0x0C: (tree, item's number)
+7FCA6B34 StaticTreeInsert           # +0x30: (tree, item, pos, radius, node, the node's middle by value, its edge)
+7FCA6FFC StaticTreeCount            # (tree, branches, leaves, node): how many there are below a node
+7FCA70C8 StaticTreePack             # +0x10: moves nodes and items into one block each
+7FCA72D0 StaticTreeMove             # (tree, branches so far, leaves so far, node)

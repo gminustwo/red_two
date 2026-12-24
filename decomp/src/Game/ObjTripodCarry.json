@@ -1,0 +1,3 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks", "-fcheck-new"],
+ "mwcc": ["-inline", "auto"],
+ "types": {"TripodCarry": {"mSlows": [0, 1], "mStands": [0, 1]}, "AiMoveState": {"x0c_": [0, 1]}}}

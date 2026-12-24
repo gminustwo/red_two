@@ -1,0 +1,23 @@
+# Movies from the disc. The class names MOVDataReader, MOVDataDecoder, MOVDataDisplay and MOVYUVHelper are in the game's type information.
+7FD82170 MovieBlockRead          # the disc's callback: the next block, or the end by an error
+7FD82288 MovieReadNext           # when there is room for one more block
+7FD82324 MovieReaderClear
+7FD82350 MovieReaderOpen         # (movie, buffers)
+7FD824A8 MovieReaderClose        # waits for the disc and frees the buffers
+7FD8263C MovieDiscError          # prints "Temporary DVD error handler" and stops the program
+7FD82720 MovieDecoderClear
+7FD82750 MovieSoundPut           # (voice, data, frames) into the ring
+7FD827D0 MovieSoundTake          # (voice, to, frames) out of it -> how many there were
+7FD82870 MovieSoundFill          # MusyX's callback
+7FD8297C MovieDecoderOpen        # (movie, loop)
+7FD82E70 MovieDecoderClose       # false: not yet
+7FDE6B50 kMovieDiscErrorText
+7FDE6C0C NewMovieReader::__vt
+7FDE6BFC NewMovieDecoder::__vt
+7FDD8DC4 NewMovieDisplay::__vt
+80096410 gMovies                 # the first one
+8009BC78 kMoviePans              # of the two voices
+7FD835A8 NewMovieDisplay::NewMovieDisplay
+7FD835A8 NewMovieDisplay::__ct
+7FD835A8 NewMovieDisplay
+7FD835A8 _ZN15NewMovieDisplayC2Ev

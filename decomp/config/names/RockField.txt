@@ -1,0 +1,5 @@
+80095F48 gRocks              # what 7FC9A8EC makes
+7FC9A8EC RockField::__ct
+7FC9A8EC RockField::RockField
+7FC9A8EC RockField
+7FC9A8EC _ZN9RockFieldC2Ev

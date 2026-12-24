@@ -1,0 +1,3 @@
+{"opt": "-O2",
+ "flags": ["-finline-hint-functions", "-fno-delete-null-pointer-checks", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-mllvm", "-opt-disable=deadargelim"],
+ "types": {"NsfLasers": {"mGun": [0, 1]}, "NsfMissiles": {"mTube": [0, 0]}}}

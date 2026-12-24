@@ -1,0 +1,17 @@
+# The ground made of heights: two of the tests in gRays, and what everything else asks for the ground at a place
+7FCAD288 HeightClipRay
+7FCAD488 HeightRayCell
+7FCAF1D4 HeightRayBlock
+7FCAF724 HeightRayBlocks
+7FCAFCEC HeightRay               # in gRays.mGroundRays
+7FCB0054 HeightSphereRayEdges    # a ball against a triangle's edges and corners
+7FCB0614 HeightSphereRayHalves   # against the two triangles of a cell
+7FCB0E40 HeightSphereRayBlock
+7FCB2BE8 HeightSphereRayBlocks
+7FCB30BC HeightSphereRay         # in gRays.mGroundSphereRays
+7FCB34EC HeightGround
+7FCB4280 HeightGroundAndWater
+7FDF5190 gHeightRayBlocks
+7FDF5490 gHeightRayCells
+7FDF5E60 gHeightTerrains
+7FCB50C0 HeightSink              # how far the ground sinks with the distance to the camera

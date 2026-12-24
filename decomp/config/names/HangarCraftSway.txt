@@ -1,0 +1,35 @@
+# The second half of the hangar's craft. The class name, OBJhangarCraft, is in the game's type information (table 7FDDF514).
+7FD60328 HangarCraftDraw              # with its pilots; pass 2 the glow and the flames
+7FD604D4 HangarCraftSwayStart
+7FD606B8 HangarCraftSway              # turns it a little about each axis and lifts it
+7FD60A48 HangarCraftX44               # a scene begins or ends: the chosen one gets its pilots and engines
+7FD60AF4 HangarCraftSetChosen
+7FD60AFC HangarCraftMakePilots
+7FD60BB4 HangarCraftCallback
+7FD60BD4 HangarCraftLight
+7FD60C04 CockpitLightXWing            # moves away the lit or the unlit version of a material
+7FD60E64 CockpitLightAWing
+7FD610C4 CockpitLightBWing
+7FD61A64 HangarNsfFlamesBones
+7FD61A6C HangarNsfGlowBones
+7FD61A74 HangarShuttleFlamesBones
+7FD61A7C HangarShuttleGlowBones
+7FD61A88 HangarSkyhopperFlamesBones
+7FD61A90 HangarSkyhopperGlowBones
+7FD61A98 HangarSlaveWideFlamesBones
+7FD61AA4 HangarSlaveFlamesBones
+7FD61AAC HangarSlaveWideGlowBones
+7FD61AB8 HangarSlaveGlowBones
+7FD61AC0 HangarCloudCarFlamesBones
+7FD61AC8 HangarCloudCarGlowBones
+7FD61AD0 HangarFalconFlamesBones
+7FD61ADC HangarFalconGlowBones
+7FD61AE8 HangarBWingFlamesBones
+7FD61B00 HangarBWingGlowBones
+7FD61B18 HangarAWingFlamesBones
+7FD61B30 HangarAWingGlowBones
+7FD61B48 HangarYWingFlamesBones
+7FD61B50 HangarYWingGlowBones
+7FD61B58 HangarXWingFlamesBones
+7FD61B70 HangarXWingGlowBones
+7FD61B88 HangarXWingInnerGlowBones

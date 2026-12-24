@@ -1,0 +1,12 @@
+7FDF40B0 gHitSparks
+7FDC98C8 kHitSparkColors            # five times four
+8005CDA0 kHitSparkGravity
+7FC84CD0 HitSparksSetUpDraw         # (camera)
+7FC84E6C HitSparkDraw               # a line through its last places
+7FC84F84 HitSparkMake               # the emitters' maker
+7FC85158 HitSparksInit              # (how many at once)
+7FC851F4 HitSparksClose
+7FC85248 HitSparksDraw              # (camera)
+7FC852F8 HitSparksUpdate            # (dt)
+7FC85470 HitSparksClear
+7FC85500 HitSparksStart             # -> the emitter

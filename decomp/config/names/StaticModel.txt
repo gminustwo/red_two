@@ -1,0 +1,2 @@
+# Models without bones as the renderer sees them
+7FD276C4 StaticModelColor

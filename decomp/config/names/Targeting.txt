@@ -1,0 +1,6 @@
+# Looking for something to shoot at, src/Game/Targeting.cpp
+7FC6CDA8 TargetsAmong            # (ids, count, out, most, from, dir) the points of these objects, the nearest first
+7FC6D098 TargetsFind             # (out, most, from, dir, search, kinds) ObjectsFind, then TargetsAmong
+7FC6D11C TargetsFindAmong        # the same among the objects of a list of targets
+7FC6D1E4 TargetsNear             # (out, most, from, kinds) ObjectsByDistance, then TargetsAmong
+7FC6D258 TargetsNearAmong

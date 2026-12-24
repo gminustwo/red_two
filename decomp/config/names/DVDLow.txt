@@ -1,0 +1,42 @@
+# The disc drive's lowest layer, one command at a time, named after its public interface. A callback gets the reasons as bits:
+# 1 done, 2 an error, 4 the cover closed, 8 stopped, 16 no answer in time
+80037CA4 DVDLowInitWA
+80037CE4 DVDInterrupt
+80037FD8 DVDAlarmForWA                  # sends the next one of gDvdCommands
+8003805C DVDAlarmForTimeout
+800380CC DVDLowReadNow
+800381DC DVDLowSeekTwice                # seeks before it reads
+8003825C DVDLowRead
+800384F4 DVDLowSeek
+80038588 DVDLowWaitCoverClose
+800385B4 DVDLowReadDiskID
+80038658 DVDLowStopMotor
+800386E4 DVDLowRequestError
+80038770 DVDLowInquiry
+8003880C DVDLowAudioStream
+800388A4 DVDLowRequestAudioStatus
+80038930 DVDLowAudioBufferConfig
+800389CC DVDLowReset
+80038A88 DVDLowBreak
+80038A9C DVDLowClearCallback
+80038AB4 DVDLowSetWAType
+800903F0 gDvdCommands
+80090430 gDvdWaitAlarm
+80090458 gDvdTimeoutAlarm
+800904A8 gDvdLastRead
+800904B4 gDvdThisRead
+80095BB8 gDvdFirstRead
+800966D0 gDvdStopAtNext
+800966D4 gDvdReadLength
+800966D8 gDvdDone
+800966DC gDvdCoverDone
+800966E0 gDvdResetTime
+800966E8 gDvdWasReset
+800966EC gDvdWaitsForCover
+800966F0 gDvdBreaking
+800966F4 gDvdSeekMode
+800966F8 gDvdSeekPlace
+80096700 gDvdReadEnd
+80096708 gDvdReadStart
+80096710 gDvdReading
+80096714 gDvdNextCommand

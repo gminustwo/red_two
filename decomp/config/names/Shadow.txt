@@ -1,0 +1,8 @@
+# The shadows of models: outlines from the sun, drawn into textures
+7FD3C644 SharedMaterialsInit     # makes lbl_80096218: a texture from black to white and two materials
+7FD3C794 ShadowNew
+7FD3C89C ShadowDelete
+7FD3C8DC ShadowSetModel
+7FD3C8F8 ShadowDraw              # looks from the sun, draws the model and copies the depths into the shadow's texture
+7FD3CEB8 ShadowSetMatrices       # from the camera's space to the texture's, twice (the second a little smaller), and to its depth
+7FD3CFE4 ShadowNeedsDraw         # small shadows of still models are redrawn only when they turn, moving ones in turns

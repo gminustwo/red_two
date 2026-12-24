@@ -1,0 +1,5 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks"],
+ "mwcc": ["-inline", "auto"],
+ "types": {"MovieInfo": {"mWidth": [512, 640, 360], "mHeight": [16, 480], "mNumVoices": [0, 2]},
+   "Movie": {"mFrame": [0, 3], "mShown": [0, 3], "mNumVoices": [0, 2], "mNumBuffers": [1, 8], "mPicture": [0, 7], "mSound": [0, 7],
+   "mWrite": [0, 7], "mTime": [0.0, 0.5], "mPictureTime": [0.01, 0.2]}, "MovieVoice": {"mRead": [0, 1023], "mWrite": [0, 1023]}}}

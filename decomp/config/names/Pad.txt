@@ -1,0 +1,6 @@
+# The controllers
+7FC23F60 PadInit                 # main calls it
+7FC23FA4 PadUpdate               # PADRead's only caller: fills gPads, sticks and triggers as fractions
+7FC24200 PadGet                  # (port) -> its Pad
+# Data
+7FDEE6E8 gPads                   # the SDK's four readings, then four Pads

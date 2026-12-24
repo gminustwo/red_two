@@ -1,0 +1,42 @@
+80008BF0 VMInit                  # page table, segment 7 and the vectors
+80009008 VMProgramRange          # of the paged program that was read behind the first one
+800090D8 VMLoadProgram
+80009214 VMSetup                 # called once by HeapInit with the memory layout
+8000949C VMGetRange
+800094B0 VMRoom
+8000798C VMInitSlots
+80007C78 VMTakeSlot
+80007DC8 VMUnlinkSlot
+80007F14 VMMarkDirty
+80007FD4 VMFindFrame
+8000801C VMPageOut
+8000821C VMPageIn
+8000880C VMLockPage
+800088D8 VMUnlockPage
+80008958 VMPageOutRange
+80008A38 VMDiscardPage
+80008B9C VMDiscardRange
+# Data
+80095CB0 gVMTable
+80095CB4 gVMFramesAddress
+80095CB8 gVMFrameBytes
+80095CBC gVMFrameCount
+80095CC0 gVMAramBase
+80095CC4 gVMAramSize
+80095CC8 gVMRangeStart
+80095CCC gVMRangeEnd
+80095CD0 gVMSlots
+80095CD4 gVMFree
+80095CD6 gVMDirty
+80095CD8 gVMClean
+80095CDA gVMStored
+80095CDC gVMStoredCount
+80095CDE gVMDirtyCount
+80095CE0 gVMFreeCount
+80095CE4 gVMSlotOf
+80095CE8 gVMFrames
+80095CEC gVMFreeFrames
+80095CF0 gVMDsiHandler
+80095CF4 gVMIsiHandler
+80092DA8 gVMRandom               # picks the page that has to go
+80095CF8 gVMReady

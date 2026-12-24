@@ -1,0 +1,48 @@
+# AiGenericMove: how objects fly or drive by themselves. The class name is the game's, the functions' names are ours.
+7FCE0C04 AiGenericMoveInit
+7FCE0C7C AiGenericMoveDelete
+7FCE0C9C AiTurnHeading           # (move, place, turned, from, to, rate, most) around y
+7FCE0E20 AiTurnPitch             # (move, place, pitch, rate, most)
+7FCE0F50 AiSteer                 # (move, place, point, away, avoided, wobbled, what, ahead, most turn) -> how far ahead the point is
+7FCE13A0 AiGenericMoveWobbleOff
+7FCE13CC AiGenericMoveWobbleOn   # "Invalid wobble %f\n"
+7FCE17D8 AiBankFromAxes
+7FCE18A4 AiBank                  # (move, place, turn, roll)
+7FCE1A5C AiSpeedUp
+7FCE1A80 AiSpeedUpBy             # (move, place, speed, acceleration)
+7FCE1B0C AiSetVelocity
+7FCE1C00 AiGenericMoveX24
+7FCE1C08 AiGenericMoveTowards    # follows its target; "Flyover\n" in mode 7
+7FCE247C AiVelocityAlong         # (move, normal) the speed stays, its direction follows the ground
+7FCE2550 AiStandUp
+7FCE25D4 AiGenericMoveUpdate     # what its mode does, then AiRunInto
+7FCE263C AiGenericMoveSetMode
+7FCE2650 AiGenericMoveSetModeLater
+7FCE266C AiAvoid                 # two rays 150 units ahead; "hit aabb\n"
+7FCE2AB4 AiAvoidDepth            # (move, place, pitch, height) for four missions
+7FCE2C04 AiAvoidBox              # past the nearer side of gLastHitShape
+7FCE31B8 AiAvoidSurface          # along it
+7FCE36B4 AiAvoidObject           # away from its middle
+7FCE3A40 AiHoverUpdate           # its height over the ground, as the snowspeeder's
+7FCE3E0C AiRunInto               # (object, direction, normal) 0 free, 1 hit, 2 destroyed by it
+7FCE407C AiBounce                # (position, direction, hit, out)
+7FCE429C AiGenericMoveDeathSound
+7FCE42CC AiGenericMoveFall       # shot down: spins, smokes, blows up on the ground
+7FCE474C AiGenericMoveGround
+7FCE4774 AiGround                # (normal, plane, x, y, z) -> the height
+7FCE48CC AiHoverInit
+7FCE48E4 AiGenericMoveX2c
+7FCE48EC AiGenericMoveStay       # modes 0, 6 and 7 of AiGenericMoveUpdate
+7FCE48F0 AiAngleTo               # (from, to) angles from 0 to 2 pi
+7FCE4948 AiAngleTowards          # (from, to, most)
+7FCE4A0C AiPlaceHeading
+7FCE4A78 AiHeading               # (x, z)
+7FCE4AD0 AiPlacePitch
+7FCE4B90 AiPitch                 # (x, y, z)
+80093FC0 gTypeWObjectOfMove      # "WObject", this file's copy
+80093FDC gTypeAiFiring           # "AiGenericMovingFiringObject"
+80093FFC gTypePlayerCraftOfMove  # "PLAYERcraft"
+80099708 kAvoidKinds
+80099710 kAvoidNearKinds
+80099738 kRunIntoKinds
+7FDCD190 kAiMoveModes

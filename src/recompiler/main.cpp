@@ -70,6 +70,16 @@ int main(int argc, char** argv) {
     std::filesystem::create_directories(argv[3]);
     Emitter em(img, an, cfg);
     if (!em.write(argv[3], files)) return 1;
+    // tools/decomp.py looks things up in the program too, and can't read disc images (in the build folder: never committed)
+    if (region == "GSWE64") {
+        const std::string path = std::string(argv[3]) + "/main.dol";
+        std::ofstream dol(path, std::ios::binary);
+        dol.write(reinterpret_cast<const char*>(img.file.data()), std::streamsize(img.file.size()));
+        if (!dol.flush()) {
+            fprintf(stderr, "cannot write %s\n", path.c_str());
+            return 1;
+        }
+    }
 
     size_t insns = 0, tables = 0;
     for (auto& [e, f] : an.funcs) {

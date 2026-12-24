@@ -1,0 +1,19 @@
+# The names in the game's type information: PHYSICScollisionObject, PHYSICScollisionCylinder, PHYSICScollisionGame,
+# PHYSICScollisionSphere.
+7FC298CC PhysicsCollider::PhysicsCollider
+7FC298CC PhysicsCollider::__ct
+7FC298CC PhysicsCollider
+7FC298CC _ZN15PhysicsColliderC2Ev
+7FC27EA8 CylinderCollider::CylinderCollider
+7FC27EA8 CylinderCollider::__ct
+7FC27EA8 CylinderCollider
+7FC27EA8 _ZN16CylinderColliderC2Ev
+7FC2931C GameCollider::GameCollider
+7FC2931C GameCollider::__ct
+7FC2931C GameCollider
+7FC2931C _ZN12GameColliderC2Ev
+7FC29CF4 SphereCollider::SphereCollider
+7FC29CF4 SphereCollider::__ct
+7FC29CF4 SphereCollider
+7FC29CF4 _ZN14SphereColliderC2Ev
+7FC29C3C DistanceToLine

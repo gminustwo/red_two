@@ -1,0 +1,17 @@
+# The textures of the ground made of heights and what is laid over it; the same source file as HeightTerrain
+7FCC53E4 HeightTexturesStart
+7FCC54B8 HeightTexturesEnd
+7FCC54E0 HeightSetLook           # (terrain, item, look, level 0, further, level 1)
+7FCC5688 HeightSetCount          # one of three set-ups of the graphics chip
+7FCC5820 HeightMatrixId
+7FCC582C HeightSetMatrix
+7FCC589C HeightSetTexture
+7FCC5908 HeightSetBlend
+7FCC59B4 HeightEndBlend
+7FCC5A18 HeightDecalAdd          # nothing calls it
+7FCC5B88 HeightDecalsDraw
+7FCC5F68 HeightWaterDecalAdd     # nothing calls it
+7FCC60D8 HeightWaterDecalsDraw
+7FCC64A4 HeightNormalScale       # nine rays from the camera; the normals of the ground are scaled with the result
+7FCC6658 HeightLookAt
+7FCC6714 HeightColorAt           # the first color of the texture there, lit by the sun and the ambient light

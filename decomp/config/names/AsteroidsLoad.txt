@@ -1,0 +1,5 @@
+# The loader of the small asteroids: the first functions of the source file that src/Game/AsteroidsMove.cpp goes on with
+7FC9FCE4 Asteroids::__ct
+7FC9FCE4 Asteroids::Asteroids
+7FC9FCE4 Asteroids
+7FC9FCE4 _ZN9AsteroidsC2Ev

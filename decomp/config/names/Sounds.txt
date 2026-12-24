@@ -1,0 +1,10 @@
+# The sounds of the game by their own numbers (Game/Sounds.cpp); most keep their fn_ names.
+7FD50A98 SoundTableSet
+7FD50AA8 SoundsUpdate           # each frame
+7FD51184 CommentaryStart
+7FD51224 CommentaryRuns
+7FD51288 SoundPlayPanned        # (sound, pan, span, volume)
+7FD514B8 SoundMissionKind       # 0 to 2, for the sounds that come in three versions
+7FDDBF30 kSoundTable
+8005DC90 kTurretSounds
+8005DCC0 kCommentaries          # by the mission, 0xFFFF for none

@@ -1,0 +1,12 @@
+# The memory for the graphics commands
+7FD2BBA4 DrawFifoUse
+7FE05D38 gFifoWhole
+7FE05DB8 gFifoShort
+80096158 gFifoFirst
+8009615C gFifoMemory
+80096160 gFifoSize
+80096164 gFifoShortSize
+80096168 gFifoKind
+8009616C gFifoOldKind
+80096170 gFifoLent
+80096174 gFifoOld

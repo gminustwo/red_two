@@ -1,0 +1,78 @@
+# The Imperial shuttle. The names in the game's type information: PLAYERconfigEntryShuttle, PLAYERcockpitShuttle,
+# PLAYERcraftShuttle and so on. "table" is the craft's table of virtual functions at 7FDC3708.
+7FC0D4A4 Craft::operator new
+7FC0D4A4 Craft::__nw
+7FC0D4A4 _ZN5CraftnwEm
+7FC0D4A4 Cockpit::operator new
+7FC0D4A4 Cockpit::__nw
+7FC0D4A4 _ZN7CockpitnwEm
+7FC2F954 Craft::Craft                # the constructor of what all craft share
+7FC2F954 Craft::__ct
+7FC2F954 _ZN5CraftC2Ev
+7FC582B0 ShuttleData::ShuttleData
+7FC582B0 ShuttleData::__ct
+7FC582B0 ShuttleData
+7FC582B0 _ZN11ShuttleDataC2Ev
+7FC58360 ShuttleLoadData             # speeds, turning, "shuttle"
+7FC58584 ShuttleCockpitInit          # cockpit's table +0x54
+7FC585A8 ShuttleCockpitReset         # +0x5C
+7FC58674 ShuttleCockpitSetCraft      # +0x60: dynamic_cast to PLAYERcraftShuttle
+7FC586B8 ShuttleCockpitPose          # +0x70
+7FC58718 ShuttleCockpitUpdate        # +0x74
+7FC58848 ShuttleWingPosition         # table +0x2C8
+7FC588E4 ShuttleCreate               # new, then the table's +0xD8
+7FC58A6C ShuttleSetEngines           # +0x260
+7FC58AA4 ShuttleStartSound           # +0x100
+7FC58B20 ShuttleStopSound            # +0x104
+7FC58B54 ShuttleReset                # +0x10C
+7FC58BF0 ShuttleMakeCockpit          # +0xE8
+7FC58C84 ShuttleSetX6cc              # +0x178
+7FC58CF0 ShuttleWingsMoving          # +0x2D4
+7FC58D60 ShuttleWingsClosed          # +0x2D0
+7FC58D8C ShuttleWingsOpen            # +0x2CC
+7FC58DB8 ShuttleControlWings         # +0x17C
+7FC58F1C ShuttlePoseModel            # +0x2E0
+7FC58FE0 ShuttleNumTurrets           # +0x2E4
+7FC58FE8 ShuttleMoveWings            # opens or closes the wings
+7FC590E8 ShuttleUpdate               # +0x18C
+7FC5938C ShuttleTurretMuzzle         # +0x2F0
+7FC5942C ShuttleTurnTurret
+7FC596D8 ShuttleCloseWings           # +0x1E8
+7FC59834 ShuttleSend                 # +0x1EC: (craft, r4, place)
+7FC59ABC ShuttleView1                # +0x314 and on: one camera view each
+7FC59B2C ShuttleView2
+7FC59BA4 ShuttleView3
+7FC59C1C ShuttleCraftUpdate          # +0x0C: the base craft's, and the second engine sound
+7FC59C60 ShuttleWingsOpening
+7FC59CC0 ShuttleWingsClosing
+# Effects
+7FC59DB8 ShuttleGlowBones
+7FC59DC4 ShuttlePlasmaBones
+7FC59DCC ShuttleLightBones           # (lights, kind): eight bones each
+7FC59DE0 ShuttleEffectsInit          # +0x348
+7FC59E44 ShuttleEffectsClose         # +0x34C
+7FC59E7C ShuttleEffectsReset         # +0x350
+7FC59EC0 ShuttleEffectsUpdate        # +0x354
+7FC59F34 ShuttleEffectsDraw          # +0x358
+7FC59F88 ShuttlePlasmaParams
+7FC59F94 ShuttleGlowParams
+# Weapons
+7FDC3E70 kShuttleGuns                # bones of the craft, then of the cockpit
+7FDC3EB0 kShuttleTubes
+7FC59FA0 ShuttleFire                 # (lasers, 1 two bolts in turn, 2 one bolt, 3 all eight guns with strong bolts)
+7FC5A600 ShuttleMissileMuzzle        # (missiles, out, craft, stay) -> bone
+7FC5A6E0 ShuttleWeaponsInit          # (craft, slot, link)
+7FC5A754 ShuttleWeaponsReset
+7FC5A7C4 ShuttleWeaponsClose
+7FC5A810 ShuttleWeaponsUnlock
+7FC5A854 ShuttleWeaponsLock
+7FC5A898 ShuttleWeaponsDisable
+7FC5A904 ShuttleWeaponsEnable
+7FC5A970 ShuttleLaserCharge
+7FC5A978 ShuttleSetSlot
+7FC5A99C ShuttleGetSlot
+7FC5A9C0 ShuttleTargets
+7FC5A9E4 ShuttleForgetTargets
+7FC5AA08 ShuttleDrawMarks
+7FC5AA68 ShuttleWeaponsUpdate        # the missiles' button fires the turret's gun
+7FC5AAEC ShuttleMissileSound         # none

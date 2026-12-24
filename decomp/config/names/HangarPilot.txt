@@ -1,0 +1,42 @@
+# The pilot in the hangar. The class name, OBJhangarPilot, is in the game's type information (table 7FDE0258).
+7FD62080 HangarPilotOnAnim            # an animation stopped by itself: forgets it
+7FD620B8 HangarPilotSetGait           # blends to another way of walking
+7FD621C0 HangarPilotLoad
+7FD621D0 HangarPilotUnload
+7FD621D4 HangarPilotNew
+7FD62240 HangarPilotDestroy
+7FD622F8 HangarPilotDelete
+7FD6235C HangarPilotSetViews
+7FD62648 HangarPilotLoadModel         # Luke's or Vader's, and the animations
+7FD62988 HangarPilotInit
+7FD62BE8 HangarPilotDraw
+7FD62C88 HangarPilotSwitchView        # X: outside or through his eyes
+7FD62DE0 HangarPilotFade              # transparent when the camera comes close
+7FD62F08 HangarPilotLook              # the C stick in first person
+7FD63134 HangarPilotZoom              # the C stick otherwise: three distances
+7FD634C8 HangarPilotUpdate
+7FD63680 HangarPilotPose
+7FD636CC HangarPilotMove
+7FD63700 HangarPilotInput
+7FD6374C HangarPilotWalk              # with the footsteps
+7FD63BCC HangarPilotStep              # walks or stands
+7FD63CD0 HangarPilotPushAway          # looks in eight directions
+7FD63E40 HangarPilotGo                # slides along walls
+7FD6415C HangarPilotFindChest
+7FD64190 HangarPilotX44               # pauses it or lets it go on
+7FD641B8 HangarPilotIsVader
+7FD641D4 HangarPilotStaticInit        # made by the compiler: the two views and their destructor
+7FD64230 HangarPilotState::~HangarPilotState
+7FD64230 HangarPilotState::__dt       # the same, as the game's compiler names it
+7FD64230 HangarPilotStateDtor
+7FC1506C CameraViewConstruct          # CameraView::CameraView, to call it for a view that exists
+7FE1CF08 gHangarPilotEntry                  # for the destructor at the end of the program
+7FE1CF14 gHangarPilotState                       # HangarPilotState
+7FE1D7BC gHangarPilotFiles
+800962D8 gNumHangarPilotFiles
+8005E310 kSeatNear
+8005E31C kSeatUsual
+8005E328 kSeatFar
+8005E334 kPilotFootBones
+8005E344 kPilotFootsteps
+8009B4CC kPilotFootHeights

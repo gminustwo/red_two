@@ -1,0 +1,10 @@
+# The first half of the hangar's craft (the second: HangarCraftSway.txt)
+7FD5F358 HangarCraftMakeEngines    # its glow and flames, by the craft
+7FD5FB70 HangarCraftNew
+7FD5FC08 HangarCraftDestroy
+7FD5FCEC HangarCraftDelete
+7FD5FD50 HangarCraftInit
+7FD600BC HangarCraftUpdate
+7FD60290 HangarCraftUpdateAsleep
+800955D0 gHangarOfCraft            # ids: the hangar
+800955D4 gPilotOfCraft             # and the pilot

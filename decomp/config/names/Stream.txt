@@ -1,0 +1,15 @@
+# MusyX's streams (src/Musyx/Stream.cpp). The snd names are those of its public interface, by what they do.
+800123CC StreamsInit
+80012498 StreamsHandle              # once for every list of commands: what has been played is filled again
+80012D08 StreamKill                 # (voice): the voice was taken away
+80012D8C StreamFind                 # (stream) -> its number or -1
+80012F24 sndStreamARAMUpdate        # (stream, offset, length, offset, length)
+80013628 sndStreamADPCMParameter    # (stream, coefficients)
+8001386C sndStreamMixParameterEx    # (stream, volume, pan, span, aux A, aux B)
+80013AC0 sndStreamFrq               # (stream, rate)
+80013F78 sndStreamActivate          # (stream) -> whether it plays
+80014178 sndStreamDeactivate        # (stream)
+80076A48 sStreams
+800964B0 sStreamWait
+800964B1 sStreamPeriod
+800964B4 sStreamNextId

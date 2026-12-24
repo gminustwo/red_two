@@ -1,0 +1,8 @@
+7FC690A0 fn_7FC690A0  # moves a value to its end or back to 0
+7FC6910C fn_7FC6910C  # HudSprite: sets it up
+7FC69254 fn_7FC69254  # frees it
+7FC6929C fn_7FC6929C  # what the graphics chip needs before a sprite
+7FC69444 fn_7FC69444  # the flat screen
+7FC69494 fn_7FC69494  # its color
+7FC694A8 fn_7FC694A8  # draws it upright
+7FC69634 fn_7FC69634  # draws it turned

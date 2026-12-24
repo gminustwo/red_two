@@ -1,0 +1,3 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "mwcc": ["-inline", "auto"],
+ "types": {"ObjYWing": {"mGunSide": [0, 1], "mGunSet": [0, 0]}, "ShipGlow": {"mKind": [0, 1]}, "ShipFlames": {"mKind": [0, 1]}}}

@@ -1,0 +1,11 @@
+80095ED0 gMarks                  # the structure, allocated
+7FDC9750 kMarkDistances          # how far each kind is drawn, squared
+80093B58 kMarkOnGround           # which kinds MarkDrawOnGround draws: the explosion's glow
+7FC80440 MarksOpen               # (count) loads "burnMark", "atatMark", ...
+7FC80630 MarksClose
+7FC80670 MarksClear              # all of them free
+7FC806F8 MarkAdd                 # (kind, flags, place, color, colors, number of colors, sizes, seconds)
+7FC809A8 MarksDraw               # (dt)
+7FC80FA8 MarkTake                # a free one, or the oldest one of the first kind that has any
+7FC81020 MarkDraw                # as a square
+7FC81128 MarkDrawOnGround

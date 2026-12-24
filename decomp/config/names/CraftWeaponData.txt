@@ -1,0 +1,9 @@
+7FC684C0 fn_7FC684C0  # fills in the weapons' numbers for a class of craft
+7FC68D78 fn_7FC68D78  # the skyhopper's, for its turret or its other missiles
+7FC68E98 fn_7FC68E98  # how many missiles a craft starts with
+7FC68F4C fn_7FC68F4C  # an order without a target
+7FC68F98 fn_7FC68F98  # what a charge makes of a shot
+7FC69078 fn_7FC69078  # the numbers of a gun that isn't a craft's
+7FC6908C fn_7FC6908C  # and of a homing missile
+8005C870 kWeapons
+8005CB48 kMissiles

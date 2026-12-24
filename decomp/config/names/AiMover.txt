@@ -1,0 +1,14 @@
+# How objects move along the level's paths; the names are ours, but AIMOVE for the object's part
+7FCE53A0 AiMoveInit              # (part, object, level object)
+7FCE5454 AiMoveDestroy
+7FCE54F8 AiMoveUpdate            # (part, seconds) path, flock, by itself or falling; then the area triggers
+7FCE55B0 AiMoverSetPath          # (mover, path, speed, start, x0c, x10, lean)
+7FCE5730 AiMoverWanted           # (level object) whether it names a path
+7FCE57C8 AiMoverInit             # (mover, object, level object) false without a path
+7FCE59D0 AiMoverUpdate           # (mover, seconds)
+7FCE625C AiMoverNextPath         # picks one of the four that may follow, false if none may
+7FCE65D8 AiMoverEvent            # (mover, number of a level object) kinds 1A to 1D
+7FCE6BB0 AiMoverSetSpeed         # (mover, by length, speed, seconds or length)
+7FCE6C68 AiMoverPlaceNear        # (mover, position, place)
+7FCE6D78 AiMoverWaitFor          # (mover, flag, not used)
+7FCE6DE0 AiMoverEventLength      # (mover, number of a level object) -1 if it isn't on the path

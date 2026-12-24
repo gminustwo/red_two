@@ -1,0 +1,6 @@
+# The sun's shadows on the ground made of heights
+7FDF61E8 gShadowBlock
+7FCC6E48 HeightShadowUnpack      # called by HeightCornerShadow only
+7FCC7100 HeightShadowsLoad       # the resource "shadow_0"
+7FCC71A8 HeightShadowsFree       # does nothing
+7FCC71AC HeightCornerShadow

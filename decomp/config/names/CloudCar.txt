@@ -1,0 +1,44 @@
+# The cloud car, like the A-wing in AWing.txt: PLAYERconfigEntryCloudCar, PLAYERcockpitCloudCar, PLAYERcraftCloudCar... in the
+# game's type information. "table" is the craft's table of virtual functions at 7FDC04AC. Its constructor is in CraftData.txt.
+7FC4EB4C CloudCarLoadData            # speeds, turning, "cloudcar"
+7FC4ED60 CloudCarCockpitInit         # cockpit's table +0x54
+7FC4ED84 CloudCarCockpitReset        # +0x5C
+7FC4EDD8 CloudCarCockpitSetCraft     # +0x60: dynamic_cast to PLAYERcraftCloudCar
+7FC4EEB0 CloudCarCreate              # new, then the table's +0xD8; called by CraftCreate for class 3
+7FC4EFFC CloudCarEngineSound         # +0x100
+7FC4F05C CloudCarReset               # +0x10C
+7FC4F07C CloudCarMakeCockpit         # +0xE8
+7FC4F110 CloudCarSetEngines          # +0x260
+7FC4F170 CloudCarView1               # one camera view each
+7FC4F1E0 CloudCarView2
+7FC4F258 CloudCarView3
+7FDC023C kCloudCarEngines
+# Effects
+7FC4F360 CloudCarGlowBones
+7FC4F368 CloudCarPlasmaBones
+7FC4F370 CloudCarEffectsInit         # +0x348
+7FC4F3CC CloudCarEffectsClose
+7FC4F3F0 CloudCarEffectsReset
+7FC4F434 CloudCarEffectsUpdate
+7FC4F460 CloudCarEffectsDraw
+7FC4F4B4 CloudCarPlasmaParams
+7FC4F4C0 CloudCarGlowParams
+# Weapons; the functions of the weapons' table go by the offsets in CraftHealthTable
+7FC4F4CC CloudCarFire                # (lasers, LaserShot)
+7FC4FB8C CloudCarMissileMuzzle       # (missiles, out, craft, stay) -> bone; all of them 0
+7FC4FC6C CloudCarWeaponsLoad         # +0x08
+7FC4FCE0 CloudCarWeaponsReset        # +0x2C
+7FC4FD50 CloudCarWeaponsDrop         # +0x0C
+7FC4FD9C CloudCarWeaponsUnlock       # +0x24
+7FC4FDE0 CloudCarWeaponsLock         # +0x28
+7FC4FE24 CloudCarWeaponsDisable      # +0x34
+7FC4FE90 CloudCarWeaponsEnable       # +0x38
+7FC4FEFC CloudCarLaserCharge         # +0x4C
+7FC4FF04 CloudCarSetMissileSlot      # +0x1C
+7FC4FF28 CloudCarMissileSlot         # +0x20
+7FC4FF4C CloudCarTargets             # +0x5C
+7FC4FF70 CloudCarForgetTargets       # +0x60
+7FC4FF94 CloudCarWeaponsDraw         # +0x50
+7FC4FFF4 CloudCarWeaponsUpdate       # +0x30: the lasers only
+7FDC0B60 kCloudCarGuns
+7FDC0B70 kCloudCarTubes

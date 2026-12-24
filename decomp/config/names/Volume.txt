@@ -1,0 +1,6 @@
+# From a voice's volume and place to the volumes of the channels. Data
+80063320 gDlsVolumes                 # [129]
+80063524 gPanCurves                  # [4]
+80063534 gBackCurves                 # [4]
+# Functions
+80020854 CalcVolumes                 # (table, 9 volumes, volume, pan, span, aux A, aux B, delay, matrix)

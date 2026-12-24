@@ -1,0 +1,36 @@
+# The soldiers of the Rebels. The class names of the game's type information are close to these; the tables are 7FDD6FFC,
+# 7FDD6EFC and 7FDD6DF8. What the functions do shows their place in the table, see BlokeFaceTable.
+7FD1E7B0 ObjBlokeDelete
+7FD1E844 RebelSnowTrooperGetAnims
+7FD1E850 RebelSnowTrooperGetModelName
+7FD1E85C RebelSnowTrooperGetMuzzle
+7FD1E878 RebelSnowTrooperShootSound
+7FD1EA8C RebelSnowTrooperDelete
+7FDF8460 gRebelSnowTrooperAnims
+7FD1E8A4 RebelAssaultTrooperGetAnims
+7FD1E8B0 RebelAssaultTrooperGetModelName
+7FD1E8BC RebelAssaultTrooperGetMuzzle
+7FD1E8D8 RebelAssaultTrooperShootSound
+7FD1E9F8 RebelAssaultTrooperDelete
+7FDF846C gRebelAssaultTrooperAnims
+7FD1E904 RebelPilotGetAnims
+7FD1E910 RebelPilotGetModelName
+7FD1E91C RebelPilotGetMuzzle
+7FD1E938 RebelPilotShootSound
+7FD1E964 RebelPilotDelete
+7FDF8478 gRebelPilotAnims
+7FD9B57C RebelSnowTrooperLoad
+7FD9B5BC RebelSnowTrooperUnload
+7FD9B5E0 RebelSnowTrooperNew
+7FD9B650 RebelSnowTrooperInit
+800960B8 gRebelSnowTrooperAnimSet
+7FD9B6B0 RebelAssaultTrooperLoad
+7FD9B6F0 RebelAssaultTrooperUnload
+7FD9B714 RebelAssaultTrooperNew
+7FD9B784 RebelAssaultTrooperInit
+800960BC gRebelAssaultTrooperAnimSet
+7FD9B7E4 RebelPilotLoad
+7FD9B824 RebelPilotUnload
+7FD9B848 RebelPilotNew
+7FD9B8B8 RebelPilotInit
+800960C0 gRebelPilotAnimSet

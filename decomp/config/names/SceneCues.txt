@@ -1,0 +1,11 @@
+# What the tracks of cutscenes can do (7FD55D68-7FD56AD8)
+7FD55D68 SceneTextClear
+7FD55DAC SceneShotCueRun         # (object, place, how, cue, time): a bolt from the place, or the object's guns fire
+7FD55F14 SceneExplosionCueRun    # (object, place, cue, model, bone)
+7FD56174 SceneSmokeCueRun        # (object, place, cue, model, bone)
+7FD56304 SceneTextIsDone         # and deletes it then
+7FD563D4 SceneTextUpdate
+7FD56478 SceneTextFade
+7FD564B8 SceneCueRun             # (object, place, how, kind, cue, bone, time) -> SceneCueResult
+# Data
+7FE1C478 gSceneText              # the opening's text or the credits, which the scene waits for

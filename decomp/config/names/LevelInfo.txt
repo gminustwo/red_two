@@ -1,0 +1,4 @@
+7FC22E9C LevelInfoLoad            # the file "level/info"
+7FC22EE8 LevelInfoFirst           # (mission, part)
+7FC22F70 LevelInfoSecond          # (mission, part): the wingmen's craft
+80095E0C gLevelInfo

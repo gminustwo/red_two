@@ -1,0 +1,68 @@
+# Boba Fett's ship. The names in the game's type information: PLAYERconfigEntrySlave, PLAYERcockpitSlave, PLAYERcraftSlave,
+# PLAYERcraftSlaveGlowFX, ...SlaveWideGlowFX, ...SlavePlasmaFX, ...SlaveWidePlasmaFX, ...SlaveSecondaryWeaponVars. "table" is
+# the craft's table of virtual functions at 7FDC4C78; the weapons' part has its own inside it, at +0x54.
+7FC5C9F0 SlaveLoadData               # speeds, turning, "slave"
+7FC5CBE8 SlaveCockpitInit            # cockpit's table +0x54
+7FC5CC0C SlaveCockpitReset           # +0x5C
+7FC5CCD8 SlaveCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftSlave
+7FC5CD1C SlaveCockpitPoseModel       # +0x70
+7FC5CDE4 SlaveCockpitUpdate          # +0x74: shows what the craft's parts do
+7FC5CF1C SlaveWingPosition           # table +0x2C8
+7FC5CFB8 SlaveCreate                 # new, then the table's +0xD8; called by CraftCreate for class 12
+7FC5D130 SlaveSetEngines             # +0x260
+7FC5D168 SlaveEngineSound            # +0x100
+7FC5D1C8 SlaveReset                  # +0x10C
+7FC5D284 SlaveMakeCockpit            # +0xE8
+7FC5D318 SlaveSetGlow                # +0x178: sets x6cc_, the glow's size
+7FC5D384 SlaveWingsMoving            # +0x2D4
+7FC5D3F4 SlaveWingsClosed            # +0x2D0
+7FC5D420 SlaveWingsOpen              # +0x2CC
+7FC5D450 SlavePoseModel              # +0x2E0
+7FC5D518 SlaveMoveWings              # opens or closes them, with the sounds
+7FC5D63C SlaveUpdate                 # +0x18C
+7FC5DDB0 SlaveCloseWings             # +0x1E8
+7FC5DE38 SlaveSend                   # +0x1EC: (craft, r4, place) sends it to a place, in state 4
+7FC5DFE8 SlaveView1                  # +0x314 and on: one camera view each
+7FC5E058 SlaveView2
+7FC5E0D0 SlaveView3
+7FC5E158 SlaveWingsOpening           # +0x2D8
+7FC5E1B8 SlaveWingsClosing           # +0x2DC
+7FDC4A08 kSlaveEyes
+7FDC4A14 kSlaveEngines
+# Effects
+7FC5E2A0 SlaveGlowBones
+7FC5E2A8 SlaveWideGlowBones
+7FC5E2B4 SlaveFlameBones
+7FC5E2BC SlaveWideFlameBones
+7FC5E2CC SlaveEffectsInit            # +0x348
+7FC5E348 SlaveEffectsClose           # +0x34C
+7FC5E380 SlaveEffectsReset           # +0x350
+7FC5E3D0 SlaveEffectsUpdate          # +0x354
+7FC5E418 SlaveEffectsDraw            # +0x358
+7FC5E48C SlaveWideFlameParams
+7FC5E498 SlaveFlameParams
+7FC5E4A4 SlaveWideGlowParams
+7FC5E4B0 SlaveGlowParams
+# Weapons
+7FDC5440 kSlaveGuns                  # bones of the craft, then of the cockpit
+7FDC5460 kSlaveTubes                 # all 0
+7FC5E4BC SlaveFire                   # (lasers, 1 two bolts in turn, 2 one bolt, 3 both guns with strong bolts)
+7FC5EBA8 SlaveMissileMuzzle          # (missiles, out, craft, stay) -> bone
+7FC5EC88 SlaveWeaponsInit            # (craft, slot, link); weapons' table +0x08
+7FC5ECFC SlaveWeaponsReset           # +0x2C
+7FC5ED78 SlaveWeaponsClose           # +0x0C
+7FC5EDC4 SlaveWeaponsUnlock          # +0x24
+7FC5EE08 SlaveWeaponsLock            # +0x28
+7FC5EE4C SlaveWeaponsDisable         # +0x34
+7FC5EEB8 SlaveWeaponsEnable          # +0x38
+7FC5EF24 SlaveLaserCharge            # +0x58
+7FC5EF2C SlaveFillAmmo               # +0x10
+7FC5EF3C SlaveSetAmmo                # +0x14
+7FC5EF48 SlaveGetAmmo                # +0x18
+7FC5EF54 SlaveSetSlot                # +0x1C
+7FC5EF78 SlaveGetSlot                # +0x20
+7FC5EF9C SlaveTargets                # +0x5C
+7FC5EFC0 SlaveForgetTargets          # +0x60
+7FC5EFE4 SlaveDrawMarks              # +0x50
+7FC5F044 SlaveWeaponsUpdate          # +0x30: fires what the buttons ask for
+7FC5F1B0 SlaveMissileSound           # (missiles, place) sound 0x6E, in the cockpit 0x6F

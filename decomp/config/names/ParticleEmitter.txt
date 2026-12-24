@@ -1,0 +1,34 @@
+# The game's PARTICLEemitter: an object that sends out particles
+7FDC9FD4 gEmitterTable           # its virtual functions
+7FC8C9C8 EmitterNew
+7FC8CA28 EmitterDestroy          # +0x50 of the table
+7FC8CAB0 EmitterDelete           # +0x08 of the table: the destructor
+7FC8CB14 EmitterInit
+7FC8CB6C EmitterReset
+7FC8CBF4 EmitterFollow           # moves it with its object, or by its own speed
+7FC8CD40 EmitterFollowModel      # the same for one at a bone
+7FC8CE34 EmitterUpdate           # +0x0C of the table
+7FC8D0B4 EmitterSetMaker         # the function that makes the particles
+7FC8D0BC EmitterSetFlags
+7FC8D0E0 EmitterAttach           # to an object
+7FC8D1A8 EmitterAttachModel      # to a bone of its model
+7FC8D3F8 EmitterDetach
+7FC8D410 EmitterSetPos
+7FC8D42C EmitterSetAxes
+7FC8D484 EmitterSetPoint
+7FC8D490 EmitterSetBox
+7FC8D4A4 EmitterSetRing
+7FC8D4BC EmitterSetTube
+7FC8D4D8 EmitterStart            # where the next particle starts
+7FC8D834 EmitterAim              # and the way it flies
+7FC8D9D8 EmitterSetRate
+7FC8DA10 EmitterSetRateLoss
+7FC8DA1C EmitterSetAngles
+7FC8DA38 EmitterSetBothWays
+7FC8DA40 EmitterSetOutwards
+7FC8DA60 EmitterSetSpeed
+7FC8DA6C EmitterSetSizes
+7FC8DA80 EmitterSetLife
+7FC8DAB4 EmitterSetExtra
+7FC8DAFC EmitterEmit             # one particle
+7FC8DC70 EmitterRun

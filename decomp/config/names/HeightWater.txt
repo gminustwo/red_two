@@ -1,0 +1,6 @@
+# The water on the ground made of heights
+80095FD0 gWaterTime
+7FCC6A88 HeightWavesFill         # a sine: heights, then slopes
+7FCC6BD4 HeightWavesShuffle      # PseudoDes of place and seed
+7FCC6D00 HeightWaterLoad         # called while the terrain is set up (7FD8A5D8)
+7FCC6E08 HeightWaterFree

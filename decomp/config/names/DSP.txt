@@ -1,0 +1,5 @@
+# The sound processor, by its public interface
+8003F5A4 DSPCheckMailFromDSP
+8003F5B4 DSPReadMailFromDSP
+8003F708 DSPDebugPrintf                 # saves its arguments and does nothing
+80096800 gDspInitialized

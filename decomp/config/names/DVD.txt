@@ -1,0 +1,51 @@
+# The disc library's core; the functions the game calls are in include/Sdk/DVD.hpp by their addresses
+8003930C DVDStateReadFileTable
+80039360 DVDFileTableRead
+800393E0 DVDFailed
+80039488 DVDTimedOut
+80039524 DVDStateGetError
+8003954C DVDErrorKind
+80039600 DVDGotError
+80039894 DVDSeekedAgain
+800398FC DVDGotErrorAgain
+80039994 DVDStateRetry
+800399BC DVDStoppedToRetry
+80039B14 DVDStateCheckDisc
+80039BF8 DVDStateSetAudio
+80039C2C DVDStateReadHeader
+80039C64 DVDStoppedWrongDisc
+80039D78 DVDHeaderRead
+80039E1C DVDAudioSet
+80039F18 DVDResetDone
+80039F5C DVDStateCoverClosed
+8003A028 DVDStateReadDiscID
+8003A058 DVDDiscIDRead
+8003A0C8 DVDStateWaitForCover
+8003A0F0 DVDCoverClosed
+8003A1D4 DVDStateReady
+8003A41C DVDStateBusy
+8003A6DC DVDCommandDone
+8003B388 DVDCanceled
+80090540 gDvdNoBlock                    # stands in for the running order between two
+80090570 gDvdResetAlarm
+800904C0 gDvdBuffer
+80095BC8 gDvdInvalidates                # reads drop what the processor's cache has of their memory
+80096730 gDvdCancelQueue
+80096738 gDvdBlock                      # the order that runs
+8009673C gDvdDiscID
+80096740 gDvdBoot
+80096744 gDvdPaused
+80096748 gDvdHasPaused
+8009674C gDvdStreamEnds
+80096750 gDvdFatal
+80096754 gDvdCommand
+80096758 gDvdCanceling
+8009675C gDvdCancelDone
+80096760 gDvdResume
+80096764 gDvdCancelError
+80096768 gDvdLastError
+8009676C gDvdRetries
+80096770 gDvdNeedsReset
+80096774 gDvdFromBootRom
+80096778 gDvdInited
+8009677C gDvdLastState

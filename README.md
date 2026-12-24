@@ -5,11 +5,15 @@
 [![Discord](https://img.shields.io/discord/1574134109800894704?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/cc65jQwbqG)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
 
-A static recompilation of **Star Wars: Rogue Squadron II – Rogue Leader** (GameCube) for PC.
+A PC port of **Star Wars: Rogue Squadron II – Rogue Leader** (GameCube), built on a decompilation of
+the game.
 
-The game's own PowerPC code is translated to C++ ahead of time and runs on a native runtime
-that stands in for the console's hardware. **No game data is included**: you need your own disc
-image of the game, for the downloads as for your own build, revision 0 of any release: USA
+The game's code is in [`decomp/`](decomp) as C++, written from the original function by function, and
+runs on a native runtime that stands in for the console's hardware. That is the USA release; the
+other releases' code is still recompiled: translated from the disc's machine code when Red Two is built.
+
+**Red Two does not include any copyrighted assets.** You need your own copy of the game: a disc
+image, for the downloads as for your own build, revision 0 of any release: USA
 (`GSWE64`), Europe (`GSWP64`), France (`GSWF64`), Germany (`GSWD64`), Italy (`GSWI64`), Spain
 (`GSWS64`) or Japan (`GSWJ13`). The disc you start decides which one runs; each keeps its own
 memory card and save states.
@@ -20,9 +24,8 @@ start it and choose your disc image (`.iso`, `.gcm`, `.ciso`, `.rvz` or `.wia`, 
 launcher's disc page: type or paste its path, pick it in the file dialog, or find it in the
 built-in browser (controller-friendly). Red Two remembers it; one next to the program is also
 found by itself.
-Since 1.7.0 the downloads run the USA disc's game code almost entirely from a decompilation (C++ written from
-the game's code, not part of this repository), the other discs' from the recompiler.
-Or build Red Two yourself (below): the build recompiles the game from your disc. The Windows zip
+Since 1.7.0 the USA disc runs decompiled code: 7,637 of its 7,760 functions, with the rest and the
+other discs' code from the recompiler. Or build Red Two yourself (below), from your own disc. The Windows zip
 is portable (everything of yours stays in its `user` folder) and brings the Visual C++ runtime
 with it; it needs a CPU with AVX2 (Intel Haswell / AMD Ryzen or newer) and says so otherwise.
 For older processors there is a **compat** download (`-windows-x64-compat.zip`), a little slower,
@@ -46,13 +49,15 @@ discs' cards start with their own ID) over to bring your saves along.
 
 ## Building (Windows)
 
-Requirements: Visual Studio 2022 Build Tools (C++), CMake 3.25+, Ninja, clang-cl (LLVM).
+Requirements: Visual Studio 2022 Build Tools (C++), CMake 3.25+, Ninja, clang-cl (LLVM); for the
+decompiled code also Python 3 and [MSYS2](https://www.msys2.org)'s clang
+(`pacman -S mingw-w64-ucrt-x86_64-clang`; LLVM's own Windows installer may lack PowerPC).
 
 ```powershell
 # 0. Once: online co-op's libraries (without them it is left out)
 powershell -ExecutionPolicy Bypass -File tools\build_netdeps.ps1
 
-# 1. Build: recompiles the game straight from your disc image (RVZ, WIA, ISO, GCM or CISO)
+# 1. Build, with your disc image (RVZ, WIA, ISO, GCM or CISO)
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc "<your Rogue Leader.rvz>"
 
 # 2. Run
@@ -64,8 +69,14 @@ else looks for `orig\GSWE64.iso`, `orig\GSWE64.rvz`, `GSWE64.rvz`, `GSWE64.iso` 
 Leader image next to the program or in the user folder (the USA one first), else the launcher asks
 for it.
 
-The build recompiles the USA disc (required: `-Disc`, or `orig\GSWE64.iso` / `.rvz`, or
-`orig\GSWE64\sys\main.dol`) and every other release it finds: `orig\GSWP64.iso` / `.rvz`,
+**The decompiled code.** The build turns [`decomp/`](decomp) into the port's code (`tools/decomp.py`) and
+takes the few functions it lacks from your disc. It says "The USA release's game code: .../decomp"
+when it does; without Python or a recent clang that knows PowerPC (23 works, 18 is too old) it says so and
+recompiles everything.
+CMake's `R2_DECOMP_CLANG` and `R2_DECOMP_PYTHON` name others, `R2_DECOMP=OFF` leaves the decompiled code out.
+
+The build needs the USA disc (`-Disc`, or `orig\GSWE64.iso` / `.rvz`, or
+`orig\GSWE64\sys\main.dol`) and recompiles every other release it finds: `orig\GSWP64.iso` / `.rvz`,
 `orig\GSWP64\sys\main.dol` or CMake's `R2_DOL_GSWP64`, and the same for `GSWF64`, `GSWD64`,
 `GSWI64`, `GSWS64` and `GSWJ13`. A disc that was not built in is refused with a message.
 `config/GSWE64` names the game's functions; the other `config/<ID>` folders translate those
@@ -79,10 +90,11 @@ symbols, DLLs, a readme) for your own use on another PC.
 
 ## Building (Linux) and the Steam Deck AppImage
 
-Requirements: clang, lld, CMake 3.25+, Ninja, git, and SDL3's build dependencies (X11, Wayland,
+Requirements: clang, lld, Python 3, CMake 3.25+, Ninja, git, and SDL3's build dependencies (X11, Wayland,
 xkbcommon, ALSA / PulseAudio / PipeWire, udev and D-Bus development packages) and libusb's
 (`libusb-1.0-0-dev`, for the GameCube controller adapter). Ubuntu 24.04 (also
-under WSL2) works; the result needs glibc 2.38 or later (SteamOS 3.6+).
+under WSL2) works, but its clang 18 is too old for the decompiled code: name a newer one with
+`R2_DECOMP_CLANG`. The result needs glibc 2.38 or later (SteamOS 3.6+).
 
 ```bash
 tools/build_netdeps.sh                                    # once: online co-op's libraries (without them it is left out)
@@ -105,7 +117,8 @@ and uses less battery, and an OLED Deck's 90 Hz screen has room for "Frame rate"
 ## Building (macOS, Apple Silicon)
 
 Requirements: the Xcode command line tools (`xcode-select --install`), CMake 3.25+ and Ninja
-(`brew install cmake ninja`). Dawn (Metal), SDL3 and the other libraries are fetched and linked
+(`brew install cmake ninja`), and for the decompiled code `brew install llvm` (Apple's clang doesn't
+know PowerPC). Dawn (Metal), SDL3 and the other libraries are fetched and linked
 in statically: the app needs nothing installed to run.
 
 ```bash
@@ -389,6 +402,11 @@ instead, where others can upvote them; if someone asked already, upvote theirs.
 
 ## How it works
 
+[`decomp/`](decomp) holds the decompiled game: C++ for the console's processor, checked function by function
+against the original. `tools/decomp.py` has clang compile it for that processor and writes the result as
+C++ that uses the console's memory as the recompiled code does, so that both kinds of function call
+each other and the hooks, cheats and save states work the same with either.
+
 `tools/rvz.py` and `src/common/disc_image.cpp` read the disc; the recompiler (`src/recompiler`)
 finds the game's functions in `main.dol` without symbols and writes them out as C++ - including the
 second executable the game hides inside `main.dol` and runs from its own demand-paged virtual
@@ -410,9 +428,11 @@ cinematic bars and faster audio catch-up. Rendering is [Aurora](https://github.c
 
 ## Legal
 
-Red Two is released under the [MIT License](LICENSE). It covers this repository's own code
-only, not the game's code that a build (and the prebuilt downloads) contain in compiled form.
+Red Two is released under the [MIT License](LICENSE). It covers the port's own code only, not the
+game's: neither the decompiled source in [`decomp/`](decomp) nor the game code that a build (and the
+prebuilt downloads) contain in compiled form.
 
-This repository contains no code or assets from the game. Star Wars and Rogue Leader are
+This repository contains no assets from the game, and we do not condone piracy: play with your own
+copy. Star Wars and Rogue Leader are
 trademarks of Lucasfilm Ltd.; GameCube is a trademark of Nintendo. This project is not
 affiliated with or endorsed by them.

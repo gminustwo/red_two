@@ -1,0 +1,27 @@
+{
+ "opt": "-O2",
+ "mwcc": [
+  "-inline",
+  "auto"
+ ],
+ "flags": [
+  "-finline-hint-functions",
+  "-fno-inline-functions",
+  "-fno-delete-null-pointer-checks",
+  "-ffp-contract=off",
+  "-mllvm",
+  "-max-store-memcpy=32",
+  "-mllvm",
+  "-opt-disable=deadargelim",
+  "-mllvm",
+  "-opt-disable=function-attrs"
+ ],
+ "types": {
+  "AnimTrack": {
+   "mSlot": [
+    0,
+    7
+   ]
+  }
+ }
+}

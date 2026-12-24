@@ -1,0 +1,3 @@
+# See src/Engine/Dither.cpp
+7FE05D18 gDitherTexture
+80096150 gDitherImage

@@ -1,0 +1,11 @@
+{
+    "mwcc": ["-inline", "auto"],
+    "flags": ["-ffp-contract=off", "-finline-hint-functions"],
+    "types": {
+        "TevStages": {"mStage": [0, 12], "mCoord": [0, 7], "mMap": [0, 7], "mKeptCoord": [-1, 7]},
+        "MaterialRole": {"mTexture": [0, 3]},
+        "RenderState": {"mNumStages": [0, 16]},
+        "Weather": {"mMode": [0, 2]},
+        "Material": {"mKind": [0, 33]}
+    }
+}

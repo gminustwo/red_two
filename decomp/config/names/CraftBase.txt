@@ -1,0 +1,44 @@
+# The middle of the base craft's file (Game/CraftUpdate, CraftSteer, CraftGround, CraftScene); offsets in its table at 7FDBE500
+7FC30C90 CraftSetX70c                # +158
+7FC30C98 CraftSetX6f8                # +14C
+7FC30CA0 CraftSetShield              # +13C: 1.0 of CraftData's x0f4_ is a full one
+7FC30CA8 CraftFollowCamera           # +110: keeps x3a0_, the craft as seen from the camera
+7FC30DFC CraftUpdate                 # +0C: a frame, by the craft's state
+7FC31200 CraftWingsOpen              # +2CC: craft without moving wings say yes
+7FC31208 CraftSetX71c                # +168
+7FC31210 CraftGetX71c                # +164: seconds since it began to fly, a guess
+7FC31218 fn_7FC31218                 # +18C: nothing
+7FC3121C CraftSetTurn                # +114: from a quaternion
+7FC3147C CraftSetRotation            # +118: from a matrix
+7FC314C4 CraftTurnLike               # +11C
+7FC31510 CraftSetPosition            # +120
+7FC31570 CraftMoveToPlace            # +124
+7FC315A0 CraftMoveToMatrix           # +128
+7FC3189C CraftFindInLevel            # the craft as seen from the plane that counts as level
+7FC31930 CraftNearsLevel
+7FC31A6C CraftAngleToUp
+7FC31ACC CraftYawFactor              # +194: less in the cockpit and inside a Death Star
+7FC31B7C CraftPitchFactor            # +198
+7FC31C2C CraftCheckButtons           # the wings' button and another one, as they go down
+7FC32418 CraftSpeed                  # +238
+7FC3242C CraftSlowest                # +23C
+7FC32440 CraftSteer                  # +190: the sticks through a curve, then the turns about the three axes
+7FC33104 CraftIsUnderWay             # +170: for more than 2 seconds
+7FC331D0 fn_7FC331D0                 # +17C: nothing
+7FC331D4 CraftCheckUpgrade           # upgrade 6: the targeting computer's button works as a switch
+7FC332CC CraftAimStart               # +180: the targeting computer, which works in the cockpit's view only
+7FC33378 CraftAimEnd                 # +184
+7FC3348C CraftAimControl             # +188: by the Y button
+7FC33968 CraftClearance
+7FC33AD0 CraftNumEngines             # +264
+7FC33C18 CraftGroundBelow            # (craft, how, out): 1 the mean of all parts, 2 the lowest; else only the middle
+7FC33F1C CraftFindGround             # +130: the ground's height and normal, below and ahead
+7FC34708 CraftSetInScene             # +44
+7FC34754 CraftSceneBegin             # +340: the player lets go: state 7
+7FC3491C CraftSceneEnd               # +344
+7FC34A6C CraftTurretTarget           # +2E8
+7FC34C08 CraftTurretAim              # +2EC
+7FC34F58 CraftTurretMuzzle           # +2F0
+7FC34FC4 CraftTakeOptions            # from gProgress.mOptions
+7FC350A4 CraftDraw                   # +14
+7FC352C0 MatrixAngles

@@ -1,0 +1,13 @@
+# OBJflock (the name is in the game's type information): the start of its file; its table is 7FDCE3E4
+7FD8D038 FlockNew
+7FD8D0B4 FlockDestroy
+7FD8D18C FlockInit
+7FCF0008 FlockLoad               # false: nothing to load
+7FCF0010 FlockDelete
+7FCF0094 FlockMakeMembers        # (flock, 0 from the spots, 1 the first time, 2)
+7FCF062C FlockRowOf              # (member) in the table below; 6 if it isn't there
+7FDCE148 kFlockRows              # size, first and last member; 15 is missing: the game's row 3 ends with 14
+8009424C gTypeBlokeOfFlock       # "OBJbloke"
+8009426C gTypeSnowSpeederOfFlock # "OBJsnowSpeeder"
+8009427C gTypeAtptOfFlock        # "OBJatpt"
+80094294 gTypeAtstOfFlock        # "OBJatst"

@@ -1,0 +1,21 @@
+7FD71054 FeatureMovieSetup         # screen 19: the documentary (FrontEnd::x04_ 1) or the trailer
+7FD710A8 FrontEndDrawMovie         # draws it over the whole picture
+7FD71488 FeatureMovieUpdate        # "rogue2/makingof.movie", "rogue2/teaser.movie"
+7FD71670 GallerySetup              # screen 20, "FrntEnd_opts_musicHall_musicHall" or "FrntEnd_opts_artGallery_artGallery"
+7FD71A14 GalleryInput              # "### Music data is loaded."; plays kSongs one by one
+7FD71F7C CardErrorSetup            # screen 21, "FrntEnd_loadGame_...": reads the memory card
+7FD72164 CardErrorInput
+7FD721B4 SaveScreenSetup           # screen 22: saves, then goes on
+7FD72234 SaveScreenInput
+7FD72288 PilotsSetup               # screen 23, "FrntEnd_selectGame_..."
+7FD727E8 PilotsInput
+7FD72BE8 PilotNameSetup            # screen 24: three letters with the ring
+7FD72D74 PilotsShow                # the names, the medals of the current pilot
+7FD72EC0 PilotNameInput
+7FD72FA4 PilotNameShow
+7FD72FF4 PilotConfirmSetup         # screen 25, "FrntEnd_selectGame_areYouSure"
+7FD731E4 PilotConfirmInput         # calls ProgressNewPilot
+7FD73328 PilotEraseSetup           # screen 26, with "FrntEnd_selectGame_eraseGame"
+7FD735A0 PilotEraseInput           # calls ProgressClearPilot
+7FD73690 LeaveSetup                # screen 27: sets Game::mNextStep, mNextMission and mNextPart
+7FD7378C LeaveUpdate               # ends the menus once the ship has flown off

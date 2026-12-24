@@ -1,0 +1,10 @@
+# The camera's look back at what chases the player's craft
+7FC2D858 ChaserView::ChaserView
+7FC2D858 ChaserView::__ct
+7FC2D858 ChaserView
+7FC2D858 _ZN10ChaserViewC2Ev
+7FC2D8DC ChaserViewReset
+7FC2D92C ChaserViewSees              # (view, object, range, degrees) whether it is behind the craft and flies the same way
+7FC2DB48 ChaserViewFind              # the nearest such object of kind 0x30
+7FC2DC88 ChaserViewEnd               # called as the button is let go
+7FC2DD04 ChaserViewUpdate            # (view, seconds) every frame

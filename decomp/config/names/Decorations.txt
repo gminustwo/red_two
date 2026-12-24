@@ -1,0 +1,25 @@
+# The trees of a level; type information DecorationTree : QuadTreeStatic : Tree
+80095F70 gDecorations
+7FCA2DB8 DecorationTreeRadius    # DecorationTree's virtual functions +0x28 and +0x2C
+7FCA2DE0 DecorationTreePos
+7FCA2E08 DecorationsLoad
+7FCA2E98 DecorationsUpdate       # nothing is left to do in it
+7FCA2EC4 DecorationsDraw
+7FCA2EF0 DecorationsFree
+7FCA2F4C DecorationRadius
+7FCA2F74 DecorationPos
+7FCA2F88 DecorationsHitRay       # these two are given to RaysAddGround, for every ray at the ground
+7FCA2FAC DecorationsHitBall
+7FCA307C DecorationTree::DecorationTree
+7FCA307C DecorationTree::__ct
+7FCA307C DecorationTree
+7FCA307C _ZN14DecorationTreeC2Ev
+7FCA30D4 DecorationTreeDelete    # destructor
+7FCA31A8 DecorationTreeMake      # from the level objects of the kinds 0x91 (one tree) and 0x93 (an area) -> 0 if none
+7FCA3DC0 DecorationTreeUpdate    # empty
+7FCA3DC4 DecorationTreeDraw
+7FCA46CC DecorationTreeFollow    # moves the square with the camera
+7FCA4CF4 DecorationTreePlace     # one of the square at a random spot near pos
+7FCA5068 DecorationTreePlaceAll
+7FCA520C DecorationTreeNumber    # (tree, cell) of the square
+7FCA522C DecorationTreeHit       # (tree, from, way, length, what, hit, found, node, center; radius, size)

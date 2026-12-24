@@ -1,0 +1,8 @@
+7FD795F4 DemoReset
+7FD79600 DemoBegin              # from MissionLoop when it is the demo
+7FD79648 DemoEnd                # a button was pressed: the menus come next, otherwise the title's level
+7FD796B0 DemoDelete
+7FD796F4 DemoTick
+7FD79720 DemoThink              # empty
+7FD79724 DemoClearControls      # from ControlsTick, so that nobody flies
+7FD79758 DemoSceneIsOver        # what the scene calls at its end: DemoEnd

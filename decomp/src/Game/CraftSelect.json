@@ -1,0 +1,7 @@
+{
+ "flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks", "-fcheck-new"],
+ "mwcc": ["-inline", "auto"],
+ "expanded": ["operator new"],
+ "types": {"ObjCraftSelect": {"mState": [0, 5], "mFadeState": [0, 3]}, "ObjSelectCraft": {"mClass": [0, 14]}},
+ "args": {"SelectCraftSet": {"2": [0, 14]}, "SelectCraftSetAt": {"2": [0, 14]}, "CraftSelectSetView": {"2": [-1, 1]}}
+}

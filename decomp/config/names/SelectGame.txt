@@ -1,0 +1,22 @@
+# The ring of saved games in the menu (kScreenPilots to kScreenPilotErase). The class names OBJfrontendSelectGame (its table: 7FDE65C0) and
+# OBJfrontendSelectGameRebelLogo (7FDE6544) are the game's.
+7FD7C4E8 SelectGameScreenSetUp
+7FD7C578 SelectGameScreenDestroy
+7FD7C5D0 SelectGameScreenDelete
+7FD7C634 SelectGameScreenUpdate
+7FD7C638 SelectGameScreenDraw
+7FD7C80C SelectGameLogoSetUp
+7FD7C8A0 SelectGameLogoDestroy
+7FD7C8F8 SelectGameLogoDelete
+7FD7C95C SelectGameLogoUpdate
+7FD7C9A4 SelectGameLogoDraw
+7FD7CB2C SelectGameInit
+7FD7CB40 SelectGameOpen
+7FD7CC8C SelectGameClose
+7FD7CCE4 SelectGameShow
+7FD7CDB8 SelectGameSetPilots      # screens of unused pilots go black and get the logo
+7FD7CE7C SelectGameLeave
+7FD7CE88 SelectGameTurn           # left: 0, right: 1
+7FD7CEA0 SelectGameUpdate
+7FD7D16C SelectGamePlace
+7FD7D4C8 SelectGameClearLogoFlags

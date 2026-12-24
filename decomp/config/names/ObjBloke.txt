@@ -1,0 +1,47 @@
+# Soldiers. The class name, OBJbloke, is in the game's type information (table 7FDD7CE4); so is "blokeLods%s", the name of the
+# textures of the pictures that stand for them far away.
+7FD1F078 ObjBlokeTakeModel       # one of the few models for soldiers, near the camera
+7FD1F1E8 ObjBlokeOnAnimEvent
+7FD1F224 ObjBlokeAnimEvent
+7FD1F240 ObjBlokeGetAnims
+7FD1F248 ObjBlokeUpdate          # model or picture, by distance; footprints
+7FD1F84C ObjBlokeUpdateAsleep    # keeps him on the ground
+7FD1F960 ObjBlokePlayAnim
+7FD1FA20 ObjBlokeSetState
+7FD1FB00 ObjBlokeDraw
+7FD1FDF4 BlokeAddSpot            # a picture for a flock's member without an object
+7FD1FFA4 BlokeAddPicture
+7FD20118 BlokePicturesDraw       # by texture: the shadows, then the pictures, all facing the camera
+7FD211A8 BlokePicturesClear
+7FD2127C ObjBlokeFire
+7FD212BC ObjBlokeShoot
+7FD2140C BlokeSpotShoot          # a flock's member without an object fires
+7FD214F4 ObjBlokeFindSphere
+7FD21550 ObjBlokeGetSphere
+7FD21594 ObjBlokeX2c
+7FD21644 ObjBlokeGetBox
+7FD21708 ObjBlokeDeathSound
+7FDD7A10 kShootTimes
+7FDD7A58 kBlokeRadii
+7FDD7A7C kBlokeCenters
+7FDD7AE8 kBlokeBoxes
+8005DB78 kPictureAnims
+7FDF84C8 gBlokeTextures
+7FDF8510 gBlokeTexObjs
+7FDF8760 gBlokeNormal
+7FDF876C gBlokeLists
+7FDF87B4 gBlokeCounts
+7FDF87D8 gBlokeShadows
+800960E0 gBlokeUsers
+800960E4 gMostBlokePictures
+800960E8 gBlokePictures
+800960EC gNumBlokePictures
+7FDF8750 gBlokeSphere
+800951C8 kPictureColor
+800951CC kPartyAmbient
+8009A948 kPictureShadow
+8005DB78 kPictureAnims
+7FD9C050 BlokesLoad              # (name, number of animations, their set, the animations, their files)
+7FD9C220 BlokesUnload            # (set)
+7FD9C2A0 ObjBlokeInit            # (bloke, look, record, animation)
+7FD9C400 ObjBlokeDestroy         # for every kind of soldier

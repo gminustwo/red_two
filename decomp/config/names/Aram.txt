@@ -1,0 +1,12 @@
+# MusyX's sound memory (src/Musyx/Aram.cpp). Names are ours.
+800261DC SoundCopyDone
+8008C5F0 sCopies                     # [16]
+8008C870 sStreamBuffers              # [64]
+800965B0 sEnd
+800965B4 sSamplesEnd
+800965B8 sStreamsStart
+800965BC sNextCopy
+800965BD sCopiesLeft
+800965C0 sUsed
+800965C4 sFree
+800965C8 sIdle

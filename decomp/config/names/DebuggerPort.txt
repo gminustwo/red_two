@@ -1,0 +1,31 @@
+# The debugger's drivers, called through the table at 80067498
+80048310 DbgPortIsStub
+80048318 DbgPortTransfer         # up to 4 bytes over the serial bus
+800485B0 DbgPortReadMail         # the number that the chip passes on
+8004865C DbgPortReadBuffer
+80048738 DbgPortWriteBuffer
+80048814 DbgPortReadStatus
+800488C0 DbgPortReceived
+800488FC DbgPortInterrupt        # the debugger's interrupt, number 25
+8004893C DbgPortInit
+800489B4 DbgPortEnableInterrupts
+80048A08 DbgPortPoll
+80048AA4 DbgPortRead
+80048B30 DbgPortWrite
+80048D90 DbgPortReserve
+80048D94 DbgPortUnreserve
+80048D98 DbgStubInit
+80048D9C DbgStubEnableInterrupts
+80048DA0 DbgStubPoll
+80048DA8 DbgStubRead
+80048DB0 DbgStubWrite
+80048DB8 DbgStubReserve
+80048DBC DbgStubUnreserve
+80048DC0 DbgStubIsStub
+800968A8 gDbgOnMessage
+800968AC gDbgOnInterrupt
+800968B0 gDbgMail                # the last number from the chip
+800968B4 gDbgWaiting             # how many bytes wait
+800968B8 gDbgPending
+800968BC gDbgHasMail
+80095C10 gDbgMessages            # counts those sent

@@ -1,0 +1,48 @@
+# The Imperial Lander, the one with walkers in a box, and the box. The class names are in the game's type information:
+# OBJimperialLander (table 7FDD81D8), OBJimperialATSTLander (7FDD800C), OBJimperialLanderBox (7FDD7E98),
+# FXCraftGlowImperialLander (7FDD811C). What makes and removes them comes at the end.
+7FD2170C ObjImperialLanderUpdate
+7FD21AC0 ObjImperialLanderStopped              # +0x9C of the table: nothing
+7FD21AC4 ObjImperialLanderUpdateAsleep
+7FD21B24 ObjImperialLanderX44                  # true
+7FD21B2C ObjImperialLanderSceneCue             # 0
+7FD21B34 ObjImperialLanderDraw
+7FD21C34 ObjImperialLanderDamage
+7FD21D18 ObjImperialLanderWreck
+7FD21D48 ObjImperialLanderHitSound
+7FD21D6C ObjImperialLanderDeathSound
+7FD21D98 ObjImperialLanderHitEffect
+7FD2200C ObjImperialLanderDeathEffect
+7FD2215C ObjImperialLanderLightGroups
+7FD22170 ObjImperialLanderLightBones
+7FD22180 ObjAtstLanderLightGroups
+7FD22194 ObjAtstLanderLightBones
+7FD221A8 ObjImperialLanderGlowStart
+7FD221D4 ObjImperialLanderGlowBones
+7FD221EC ObjAtstLanderNew
+7FD22284 ObjImperialLanderDelete
+7FD22318 ObjAtstLanderDeathSound
+7FD22344 ObjAtstLanderUpdate                   # stays over the ground and carries the box
+7FD224FC ObjAtstLanderStopped                  # drops it
+7FD22568 ObjLanderBoxDelete
+7FD225EC ObjLanderBoxUpdate                    # falls, opens, then its walkers may be made
+7FD228DC ObjLanderBoxDraw
+7FD229E4 ObjLanderBoxDrop
+7FD22A3C ObjLanderBoxDamage                    # only the player's shots count
+7FD22B3C ObjLanderBoxWreck
+7FD22B6C ObjLanderBoxHitSound
+7FD22B90 ObjLanderBoxDeathSound
+7FD22BC0 ObjLanderBoxHitEffect
+7FD22E34 ObjLanderBoxDeathEffect
+7FD22F84 ObjAtstLanderDelete
+7FD23028 ObjImperialLanderGlowParams
+7FD9C484 ObjImperialLanderNew
+7FD9C560 ObjImperialLanderDestroy
+7FD9C5C0 LanderInit                            # (lander, record, three events on its path, a flag, with a box)
+7FD9C924 ObjImperialLanderInit
+7FD9C95C ObjAtstLanderLoad                     # keeps its walkers from being made with the level
+7FD9CA08 ObjAtstLanderDestroy
+7FD9CA68 ObjAtstLanderInit                     # makes the box too
+7FD9CAFC ObjLanderBoxNew
+7FD9CB6C ObjLanderBoxDestroy
+7FD9CBDC ObjLanderBoxInit                      # (box, lander, its walkers)

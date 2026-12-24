@@ -1,0 +1,22 @@
+80009DFC AnimSlotRest            # the pose without an animation
+80009FF8 KeyTrackFollow
+8000A3A4 KeyTrackFollowForCode
+8000A3D4 PoseCodeRun
+8000A410 AnimSlotSetTime         # in frames
+8000A4F0 AnimSlotStop
+8000A524 AnimSlotSetWeight
+8000A538 ModelBodySetTrackCallback
+8000A56C ModelBodySetJointCallback
+8000A5A0 KeyCursorInit
+8000A6A0 AnimSlotStart
+8000A7F0 AnimSlotSetFloat
+8000A808 AnimSlotValues
+8000A81C AnimSlotFloat
+8000A834 AnimSlotWord
+8000A84C ModelBodyInit
+8000A914 ModelAnimFix
+8000A974 ModelBodyCamera
+8000AA48 ModelBodyLight
+8000AB40 ModelBodyBone
+# Data
+80095D18 gPoseCodeR2

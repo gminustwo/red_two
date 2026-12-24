@@ -1,0 +1,5 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "expanded": ["operator new"],
+ "mwcc": ["-inline", "auto"],
+ "args": {"ObjImperialLanderLightBones": {"2": [0, 0]}, "ObjAtstLanderLightBones": {"2": [0, 0]}},
+ "types": {"ObjImperialLander": {"mPhase": [0, 4]}}}

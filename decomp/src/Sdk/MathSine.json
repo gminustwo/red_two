@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-inline", "auto", "-bool", "off", "-fp_contract", "on"],
+  "sinit": "80053BBC",
+  "flags": ["-fno-inline-functions", "-fwrapv", "-ffp-contract=on"]
+}

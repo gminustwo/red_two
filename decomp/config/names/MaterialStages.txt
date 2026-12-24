@@ -1,0 +1,23 @@
+7FD37098 MaterialKind8           # the functions of the table at 7FDD96A0, by a material's mKind
+7FD36DD8 MaterialKind12          # texture, highlight and environment map
+7FD37358 MaterialKind13
+7FD38344 MaterialKind14          # 14 to 23: bump maps as normals (indirect stages, a tangent space matrix)
+7FD38630 MaterialKind15
+7FD3895C MaterialKind16
+7FD3924C MaterialKind17
+7FD39CFC MaterialKind18
+7FD3A734 MaterialKind19
+7FD38D9C MaterialKind20          # 20 to 23: with the environment map
+7FD397A4 MaterialKind21
+7FD3A1F0 MaterialKind22
+7FD3AC90 MaterialKind23
+7FD3767C MaterialKind24          # 24 to 27: embossed bump maps, the picture moved to the light and subtracted
+7FD379BC MaterialKind25
+7FD37D10 MaterialKind26
+7FD37F70 MaterialKind27
+7FD3B25C MaterialKind28          # pictures on the ground
+7FD3B5E4 MaterialKind29          # what lies behind it, moved by a bump map: water, a guess
+7FD3B80C MaterialKind30          # embossed, and more light where the height is
+7FD3BC30 MaterialKind31          # pictures on water
+7FD3BDC8 MaterialKind32          # what lies behind it, moved by two textures that swim or jump: flag 0x2000000
+7FD3C1EC MaterialKind33          # what lies behind it, moved by the material's texture

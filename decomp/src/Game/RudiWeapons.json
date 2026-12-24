@@ -1,0 +1,2 @@
+{"flags": ["-ffp-contract=off"],
+ "types": {"RudiLasers": {"mGun": [0, 3]}, "RudiMissiles": {"mTube": [0, 1]}}}

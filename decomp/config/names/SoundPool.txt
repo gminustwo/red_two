@@ -1,0 +1,10 @@
+# Sounds that play once at a place (Game/SoundPool.cpp).
+7FD4E53C SoundPoolReset
+7FD4E684 SoundPoolStop
+7FD4E708 SoundPoolMove
+7FD4E7F4 SoundPoolRelease       # (pool, sound, priority)
+7FD4E8B8 SoundPoolTake          # (pool, priority) -> a free one, or null
+7FD4EBA8 SoundPoolInit
+7FD4ECF8 SoundPoolUpdate
+7FD4ED20 SoundPoolStopAll
+7FE1A8E0 gSoundPool

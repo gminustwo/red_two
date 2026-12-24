@@ -1,0 +1,6 @@
+80045CC8 CardMountStep
+80046080 CARDMountCallback
+80046188 CARDMountAsync
+80046358 CARDDoUnmount
+80067360 kSectorSizes
+80067380 kLatencies

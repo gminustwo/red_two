@@ -1,0 +1,99 @@
+# Turrets that turn after their target. The class names are in the game's type information: OBJturret (table 7FDCEFD0),
+# OBJsdIonCannon (7FDCEF50), OBJsdSmallGun (7FDCEE9C), OBJdeathStarTurret (7FDCEDE8), OBJdeathStar2Turret (7FDCED30),
+# OBJturboLaserTurret (7FDCEC78). 7FD8E184 and 7FD8E1F0 take
+# apart and set up the part they all have.
+7FD8E514 IonCannonLoad
+7FD8E530 IonCannonNew
+7FD8E5F4 IonCannonDestroy
+7FD8E680 IonCannonInit
+7FCF9DFC IonCannonInit1
+7FD8E870 SmallGunLoad
+7FD8E88C SmallGunNew
+7FD8E950 SmallGunDestroy
+7FD8E9DC SmallGunInit
+7FD8EB18 SmallGunInit1
+7FD8EB3C DeathStarTurretLoad
+7FD8EB58 DeathStarTurretNew
+7FD8EC1C DeathStarTurretDestroy
+7FD8ECB8 DeathStarTurretInit
+7FD8EEC8 DeathStar2TurretLoad
+7FD8EEE4 DeathStar2TurretNew
+7FD8EFA8 DeathStar2TurretDestroy
+7FD8F044 DeathStar2TurretInit
+7FD8F25C TurboLaserTurretLoad
+7FD8F26C TurboLaserTurretNew
+7FD8F330 TurboLaserTurretDestroy
+7FD8F3BC TurboLaserTurretInit
+80096028 gIonCannonPivotKnown
+80096029 gSmallGunPivotKnown
+8009602C gDeathStarPivotKnown
+80096030 gDeathStar2PivotKnown
+80096033 gTurboLaserPivotKnown
+7FDF8138 gIonCannonPivot
+7FDF8144 gSmallGunPivot
+7FDF8150 gDeathStarPivots
+7FDF8174 gDeathStar2Pivots
+7FDF8198 gTurboLaserPivot
+7FCF87B4 TurretTurning           # nothing; the classes play their sound with it
+7FCF87B8 TurretUpdate            # turns heading and pitch to the target, swings while it is stunned
+7FCF8F98 TurretUpdateAsleep
+7FCF8FF0 TurretX44
+7FCF8FF8 TurretSceneCue          # 0xFFFF: it shoots although it is asleep
+7FCF9024 TurretPlaceMuzzle
+7FCF914C TurretDraw
+7FCF9214 TurretFire
+7FCF9218 TurretStunned
+7FCF925C TurretRecover
+7FCF9260 PlanesMeet              # Cramer's rule
+7FCF9484 TurretFindPivot         # the common point of the planes between a bone's places
+7FCF9664 TurretDamage
+7FCF9774 TurretRuin              # the model with "dest" behind its name
+7FCF9864 TurretWreck
+7FCF98B4 TurretHitSound
+7FCF98D8 TurretDeathSound
+7FCF9908 TurretHitEffect         # sparks, a small explosion, sometimes debris
+7FCF9B7C TurretBlowUp            # explosions and debris
+7FCF9CE4 TurretDelete
+7FCF9D68 IonCannonDelete
+7FCF9E20 IonCannonTurning
+7FCF9E54 IonCannonDraw
+7FCF9F28 IonCannonUpdate         # the barrels come back after a shot
+7FCFA138 IonCannonFire           # one barrel after the other
+7FCFA278 IonCannonDeathSound
+7FCFA2A8 IonCannonWreck          # a fire and its sound
+7FCFA398 SmallGunDelete
+7FCFA42C SmallGunUpdate
+7FCFA634 SmallGunFire
+7FCFA74C SmallGunDeathSound
+7FCFA77C DeathStarTurretGetPoint
+7FCFA7DC DeathStarTurretTurning
+7FCFA810 DeathStarTurretDelete
+7FCFA8A4 DeathStarTurretUpdate
+7FCFAAB0 DeathStarTurretFire
+7FCFABF0 DeathStarTurretWreck
+7FCFAC9C DeathStarTurretDeathSound
+7FCFACCC DeathStar2TurretGetPoint
+7FCFAD2C DeathStar2TurretTurning
+7FCFAD60 DeathStar2TurretDelete
+7FCFADF4 DeathStar2TurretUpdate
+7FCFB000 DeathStar2TurretFire
+7FCFB140 DeathStar2TurretWreck
+7FCFB1A8 DeathStar2TurretDeathSound
+7FCFB1D8 TurboLaserTurretDelete
+7FCFB26C TurboLaserTurretTurning
+7FCFB2A0 TurboLaserTurretUpdate
+7FCFB4B0 TurboLaserTurretFire
+7FCFB5C0 TurboLaserTurretDeathSound
+7FCFB5FC DeathStar2TurretFindPoint
+7FCFB604 DeathStarTurretFindPoint
+8005D1B0 kIonRecoilAnims         # by variant and barrel
+8005D1F0 kIonBarrels             # bones
+8005D230 kDeathStarTurretPoints  # bones, by variant
+8005D23C kDeathStar2TurretPoints
+80099E68 kSmallGunRecoilAnims    # by variant
+80099E70 kSmallGunBarrels
+80099E80 kTurboLaserRecoilAnims
+80099E84 kTurboLaserBarrels
+7FDCEAB0 kDeathStarTurrets       # models, bones and anims by variant
+7FDCEB88 kDeathStar2Turrets
+7FCF5990 NewLoopSound::NewLoopSound      # a LoopSound that is a member; expanded where fewer constructors are around it

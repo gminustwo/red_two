@@ -1,0 +1,9 @@
+# How the player's craft goes down, 7FC3DDE4 to 7FC3F938
+7FC3DDE4 CraftStartFall              # table +0x2B0: the forces of a craft that falls
+7FC3E03C CraftRandomSpot             # (craft, Vec3 own, Vec3 out) table +0x254: a random spot on its hull
+7FC3E18C CraftExplode                # (craft, RayHit or null) table +0x2BC
+7FC3E528 CraftDestroy                # (craft, HitInfo or null) table +0x2B4
+7FC3EF00 VecScale                    # (out, v, scale) Engine/Vec.hpp's, which the compiler expands everywhere else
+7FC3EF1C CraftFallStep               # table +0x2C0: a frame of a craft that is destroyed
+7FC3F538 CraftDie                    # table +0x2B8: the end of it; the manager gives him the next one
+7FC3F644 CraftChargeShield           # table +0x2C4

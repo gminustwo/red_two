@@ -1,0 +1,114 @@
+# The Prisons of the Maw. The class names are in the game's type information: OBJmawBase (table 7FDD1F44), OBJmawTrainEngine
+# (7FDD1E9C, its lights 7FDD1F04), OBJmawGunTower (7FDD1DEC), OBJmawShieldGen (7FDD1D24, its lights 7FDD1DA0),
+# OBJmawShieldCore (7FDD1CD0), OBJmawGunSphere (7FDD1C30). MawBaseMakeLights gives an OBJmawBase the lights that go with
+# its model.
+# MawShieldCoreUpdate, MawShieldCoreDraw, MawShieldPanelHit and MawShieldCollide are in config/symbols.txt
+7FCF5990 NewFireSound::NewFireSound  # the constructor of a LoopSound; one copy with the engines
+7FD013DC MawLandingGroups        # model gfxbase02biglanding
+7FD013F0 MawLandingBones
+7FD01434 MawRailGroups           # gfxmawrail01 to 03
+7FD01448 MawRail1Bones
+7FD01458 MawRail2Bones
+7FD01468 MawRail3Bones
+7FD01478 MawRail4Groups          # gfxmawrail04 and gfxMawRailHub
+7FD0148C MawRail4Bones
+7FD014A0 MawRailHubBones
+7FD014B4 MawDishArrayGroups      # gfxMawDisharraytop
+7FD014C8 MawDishArrayBones
+7FD014E4 MawRefineryGroups       # gfxRefinerytop
+7FD014F8 MawRefineryBones
+7FD0150C MawBaseUpdateFire       # (base, seconds) the flame on the refinery comes and goes
+7FD0178C MawBaseDelete
+7FD01810 MawBaseInit             # (base, level object)
+7FD018F0 MawBaseUpdate
+7FD01940 MawBasePlace
+7FD01990 MawBaseDraw
+7FD01A70 MawBaseDamage           # only hits of the kinds 2 and 4 hurt it
+7FD01B2C MawBaseWreck            # and up to five more objects of the level with it
+7FD01E3C MawBaseDeathSound
+7FD01E6C MawTrainGroups
+7FD01E80 MawTrainBones
+7FD01E90 MawTrainDelete
+7FD01F0C MawTrainUpdate
+7FD01F98 MawTrainDraw
+7FD02050 MawTrainDamage
+7FD02104 MawTrainWreck
+7FD02180 MawTrainHitEffect
+7FD02398 MawTrainHitSound
+7FD023BC MawTrainDeathSound
+7FD023E8 MawGunTowerDelete
+7FD0247C MawGunTowerUpdate
+7FD024D8 MawGunTowerDamage
+7FD02594 MawGunTowerFire
+7FD02698 MawGunTowerDeathSound
+7FD026C8 MawGunTowerTurning
+7FD026FC MawShieldGenGroups
+7FD02710 MawShieldGenBones
+7FD02724 MawShieldGenDelete
+7FD027B0 MawShieldGenUpdate
+7FD027D8 MawShieldGenDraw
+7FD028A8 MawShieldGenDrawBeams   # to up to three others; each beam is drawn by one of the two
+7FD02A18 MawShieldGenStunned
+7FD02A48 MawShieldCoreDelete
+7FD031DC MawShieldCollideBall    # the same without the radius
+7FD031FC MawGunSphereNew
+7FD032C0 MawGunSphereDelete
+7FD03354 MawGunSphereDeathSound
+7FD03384 MawGunSphereTurning
+7FD033B8 MawGunSphereUpdate
+7FD03414 MawGunSphereFire
+7FD03518 MawTrainLightBones      # these four are in the lights' tables: from the lights to the object they are a part of
+7FD03520 MawTrainLightGroups
+7FD03528 MawShieldGenLightBones
+7FD03530 MawShieldGenLightGroups
+80096054 gMawShieldCores
+7FDD15E0 kLanding
+7FDD17F0 kLandingRowBones
+7FDD185C kLandingFirstBones
+7FDD1874 kLandingLastBones
+7FDD1898 kRailGroups
+800946C8 kRail1Bones
+800946D0 kRail2Bones
+800946D8 kRail3Bones
+7FDD18C8 kRail4Groups
+7FDD18F8 kRail4Bones
+7FDD1908 kRailHubBones
+7FDD1918 kDishArrayGroups
+800946E0 kDishArrayFirstBones
+7FDD1978 kDishArrayBones
+7FDD19A8 kRefineryGroups
+7FDD1A08 kRefineryBones
+7FDD1AD0 kTrainGroups
+800946E4 kTrainBones
+7FDD1B14 kGeneratorGroups
+7FDD1B44 kGeneratorBones
+7FDD1B5C kBeamBones
+8005D418 kGunTowerBarrels
+8005D428 kGunSphereBarrels
+7FD9219C MawBaseMakeLights
+7FD92464 MawBaseNew
+7FD924F0 MawBaseDestroy
+7FD92574 MawTrainNew
+7FD92600 MawTrainDestroy
+7FD9267C MawTrainInit
+7FD927E4 MawGunTowerLoad
+7FD927F4 MawGunTowerNew
+7FD928B8 MawGunTowerDestroy
+7FD92904 MawGunTowerInit
+7FD92A0C MawShieldGenNew
+7FD92AA4 MawShieldGenDestroy
+7FD92AFC MawShieldGenLoad
+7FD92B10 MawShieldGenRing        # goes on around a ring of generators
+7FD92DF4 MawShieldGensLink       # which beam goes where, and the force fields
+7FD93424 MawShieldGenInit
+7FD935F4 MawShieldCoreNew
+7FD9364C MawShieldCoreDestroy
+7FD93724 MawShieldCoreInit       # (core, a ring of generators, how many)
+7FD93B00 MawGunSphereLoad
+7FD93B10 MawGunSphereDestroy
+7FD93B5C MawGunSphereInit
+80096058 gMawGunSpherePivotKnown
+7FDF81DC gMawGunSpherePivot
+80096050 gMawGunTowerPivotKnown
+80096051 gMawShieldGensLinked
+7FDF81D0 gMawGunTowerPivot

@@ -1,0 +1,11 @@
+# The game's string functions, in one source file. "NoCase" ones take a-z for A-Z
+7FC25C8C StrLength               # (text)
+7FC25CB0 StrCopy                 # (to, from) -> to
+7FC25CD0 StrCompare              # (a, b) -> -1, 0, 1
+7FC25D28 StrCompareNoCase        # (a, b) -> -1, 0, 1
+7FC25DEC StrCompareNoCaseN       # (a, b, count) the same for at most count characters
+7FC25EDC StrAppend               # (to, from) -> to
+7FC25F14 StrFindChar             # (text, c) -> the first or null
+7FC25F3C StrFindLastChar         # (text, c) -> the last or null; "" makes it look one byte in front
+7FC25F98 StrCopyN                # (to, from, count) fills up with zeros, like strncpy
+7FC25FD0 StrFindNoCase           # (text, part) -> where part is in text or null

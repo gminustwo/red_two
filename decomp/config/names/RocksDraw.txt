@@ -1,0 +1,16 @@
+7FC9CBA4 RocksDraw           # (camera)
+7FC9CBE4 RockFieldDraw
+7FC9D508 RocksDelete
+7FC9D538 RockFieldDelete     # the destructor
+7FC9D620 RockFieldClear
+7FC9D694 RockFieldFree
+7FC9D6F8 RocksTraceThin      # these two are given to RaysAddGround
+7FC9D71C RocksTrace
+7FC9D7F0 RockNodeTrace       # calls itself for the parts of the node
+7FC9DC54 RocksHit            # called for hits, from 7FCEE9F0's list
+7FC9DC88 RockFieldHit        # "Need more asteroids!"
+7FC9E404 RocksRemove         # these three: only scripts call them
+7FC9E470 RocksReplace
+7FC9E4AC RockFieldReplace
+7FC9E604 RocksRestore
+7FC9E630 RockFieldRestore

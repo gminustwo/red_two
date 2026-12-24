@@ -1,0 +1,17 @@
+# The inside of the player's craft, PLAYERcockpit in the game's type information: the pilot's head and how it moves
+7FC2E3FC CockpitHeadPosition         # (cockpit, out) inside the craft
+7FC2E428 CockpitUpdate               # table +0x0C
+7FC2E4F4 CockpitDraw                 # +0x14: (cockpit, pass)
+7FC2E620 CockpitAnglesOf                    # (direction, out pitch, out yaw) degrees
+7FC2E760 CockpitTurnHead             # +0x68
+7FC2EA94 CockpitSwayHead
+7FC2EEAC CockpitUpdateShake          # +0x80
+7FC2EFDC CockpitShakeFromHit         # +0x84: (cockpit, damage)
+7FC2F0A0 CockpitShake                # +0x78: (cockpit, seconds, rates, size)
+7FC2F148 CockpitStaticInit           # made by the compiler
+80095E28 gSwaySpeed
+# BonePose moves the parts of a model that nothing else moves
+7FC999FC BonePose::BonePose
+7FC999FC BonePose::__ct
+7FC999FC BonePose
+7FC999FC _ZN8BonePoseC2EPvj

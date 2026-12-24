@@ -1,0 +1,36 @@
+# The player's wingmen. AiWingmanMove is the game's name for what moves them, the others are ours. Its table: 7FDCD804
+7FCE6E30 WingmanMoveInit         # (move, object, xe0, mode)
+7FCE6E7C WingmanMoveSetMode      # not out of a retreat
+7FCE6F30 WingmanMoveSetModeLater
+7FCE6F5C WingmanSetState         # (move, state)
+7FCE7054 WingmanMoveUpdate       # (move, seconds)
+7FCE70D4 WingmanMoveDelete
+7FCE7118 WingmanMoveWobbleOff    # (move, place)
+7FCE7144 WingmanMoveWobbleOn     # (move, place, turn, pitch)
+7FCE73B8 WingmanMoveX24
+7FCE73C8 WingmanMovePause        # (move, pause, leave) counts WObject::mPaused
+7FCE741C WingmenOpen             # from AiLevelOpen
+7FCE7444 WingmanFormation        # mode 1: next to the player's craft; the modes are a table at 7FDCD190
+7FCE7BBC WingmanTurn             # mode 2
+7FCE7D2C WingmanAttack           # mode 3
+7FCE8274 WingmanRetreat          # mode 4: far away along x
+7FCE8370 WingmenInit
+7FCE83E8 WingmenAdd              # from LevelObjectSpawn
+7FCE86D4 WingmenRemove           # (wingmen, id)
+7FCE8710 WingmenFormUp           # these three from OrdersUpdate
+7FCE8750 WingmenRetreat
+7FCE877C WingmenAttack           # (wingmen, kind)
+7FCE8848 WingmenSetMode          # (wingmen, mode)
+7FCE88C8 WingmenUpdate           # from the frame loops
+7FCE8E1C WingmenUpdateState      # who covers the player, and when
+7FCE900C WingmenIsFollowed       # looks 100 units behind the player for objects of kind 0x30
+7FCE90BC WingmenEndWide
+7FCE90D8 WingmenStartWide        # from OBJcraftSelect
+7FCE90E8 WingmenReplace
+7FCE913C WingmenReplaceOne       # (wingmen, number of a level object, which)
+7FCE9248 WingmenSetPaused
+7FCE9250 WingmenAim              # (wingmen, object, muzzle)
+7FCE931C WingmenEndRetreat       # from LevelLoad
+7FCE9328 WingmenHas              # (wingmen, id)
+7FCE9350 WingmenHit              # (wingmen, object, hit)
+7FDF80B0 gWingmen

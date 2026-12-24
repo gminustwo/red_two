@@ -1,0 +1,12 @@
+80009B9C ResetInit
+80009BB8 ResetVideoReady
+80009BC4 ResetReadPad            # START, X and B held for half a second
+80009C70 ResetUpdate
+80009D04 ResetConsole
+# Data
+80095D08 gResetWanted
+80095D09 gResetPressed
+80095D0A gResetVideoReady
+80095D0C gResetAllowed
+80095D10 gResetHeld
+80095D14 gResetHeldSince

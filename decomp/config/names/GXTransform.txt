@@ -1,0 +1,7 @@
+# The graphics library's display lists and matrices; the functions the game calls are in include/Sdk/GX.hpp by their addresses
+800376F0 GXSendMatrix4x3                # 12 numbers
+80037724 GXSendMatrix3x3                # the left 9 numbers of a 3x4 matrix
+80037758 GXSendMatrix4x2                # the first two rows
+8008FED8 gGxListFifo
+8008FEFC gGxListSaved
+800966C8 gGxListOldFifo

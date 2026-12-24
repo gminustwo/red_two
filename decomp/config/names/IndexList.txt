@@ -1,0 +1,7 @@
+# Numbers handed out from a fixed range, with a list of those in use
+7FC0870C IndexListNew            # (count) allocates; all numbers free, in order
+7FC088FC IndexListDelete         # frees it
+7FC0891C IndexListTake           # -> a number, 0xFFFF when all are in use; it goes to the end of the list
+7FC089F8 IndexListGive           # (list, number)
+7FC08AF0 IndexListFirst          # the oldest in use
+7FC08AF8 IndexListNext           # (list, number) -> the one taken after it, or 0xFFFF

@@ -1,0 +1,6 @@
+80044594 CARDGetFat                     # the good copy of the map of blocks
+8004459C CardFatWritten                 # from now on the other copy is the one to change
+80044670 CardFatErased                  # writes it
+80044738 CARDAllocBlocks                # a chain for a new file
+80044850 CARDFreeChain
+800448EC CARDUpdateFat                  # makes its sums, erases and writes it

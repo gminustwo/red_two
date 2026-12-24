@@ -1,0 +1,8 @@
+# What a craft whirls up when it flies low
+7FC85664 CraftWakeFind           # the corner nearest to the ground
+7FC85B0C CraftWakeSpray          # (place, from, way, length, strength, on water)
+7FC8644C CraftWakeOpen           # for the level
+7FC86624 CraftWakeClose
+7FDC9BF0 gWakePull               # what the spray's particles are pulled by, a guess
+7FDC9BFC gWakeMark               # the mark's corners
+7FDF40C0 gCraftWake

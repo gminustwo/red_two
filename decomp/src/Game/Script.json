@@ -1,0 +1,3 @@
+{
+ "flags": ["-ffp-contract=off", "-fno-delete-null-pointer-checks"]
+}

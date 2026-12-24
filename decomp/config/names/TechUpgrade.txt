@@ -1,0 +1,9 @@
+# OBJtechUpgrade (the name is in the game's type information), table 7FDCE00C
+7FD8CD90 ObjTechUpgradeNew
+7FD8CDF4 ObjTechUpgradeDestroy
+7FD8CE48 ObjTechUpgradeInit
+7FCEE578 ObjTechUpgradeDelete
+7FCEE5EC ObjTechUpgradeUpdate
+7FCEE810 ObjTechUpgradeTake      # ScriptActions' award of an upgrade starts it
+7FCEE81C ObjTechUpgradeDraw
+800941B0 gTechUpgradeSparks

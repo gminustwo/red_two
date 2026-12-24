@@ -1,0 +1,10 @@
+# Tables of the missions' looks and needs, indexed by gGame.mMission and mMissionPart
+7FC07C7C MissionPhase            # mission * 4 + part
+7FC07C98 MissionAmbient          # the ambient light's color now, on its way between two (fn_7FCC9158)
+7FC07E54 MissionSuns             # (directions out, colors out) -> 1 or 2 lights; the angles become directions
+7FC08418 MissionTerrainDistance  # the view distance; two missions have parts of their own
+7FC084CC MissionGetTerrain       # 0x1C bytes for TerrainSetup; two parts are changed
+7FC085BC MissionColorKeys        # the part's list of times and colors, for fn_7FCC9158 and fn_7FCC9324
+7FC085EC MissionFogOn            # (scale of the distances) GXSetFog with the part's fog
+7FC08668 MissionFogOff           # GXSetFog of type 0
+7FC086BC MissionSetHangar        # the level and place where the next mission's craft is picked

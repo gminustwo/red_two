@@ -1,0 +1,15 @@
+# The craft on the briefing room's screen.
+7FD86C78 BriefingCraftLoad
+7FD86D00 BriefingCraftUnload
+7FD86D64 BriefingCraftIconDraw   # (icon, x, y, alpha)
+7FD871A0 BriefingCraft::BriefingCraft    # (this, usable, offered)
+7FD871A0 BriefingCraft::__ct
+7FD871A0 BriefingCraft
+7FD87444 BriefingCraftDelete     # (craft, how): the destructor
+7FD87520 BriefingCraftDraw
+7FD87694 BriefingCraftUpdateAll  # the texts and how bright they are
+7FD87840 BriefingCraftDrawAll
+7FD87880 BriefingCraftDeleteAll
+7FDE77F8 gBriefingCraftModels    # their names
+7FE1EB70 gBriefingCraftWires     # the models
+80096448 gBriefingCraft          # the newest one

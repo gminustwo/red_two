@@ -1,0 +1,3 @@
+# The pixels that materials name by their numbers (src/Engine/ImageBanks.cpp)
+7FE0B948 gImageBanks
+7FE0C348 gImagesWanted

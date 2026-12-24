@@ -1,0 +1,21 @@
+7FE0B108 gTevSwapSet             # one byte for each color stage: its texture's channels are swapped (GXSetTevSwapMode)
+7FE0B118 gTevAlphaConstSet       # the same for a constant alpha (GXSetTevKAlphaSel)
+7FE0B128 gTevColorOpSet          # for GXSetTevColorOp
+7FE0B138 gTevAlphaOpSet          # for GXSetTevAlphaOp
+7FD3573C MaterialKind1           # a color; the functions of the table at 7FDD96A0, by a material's mKind
+7FD357E8 MaterialKind2           # a texture
+7FD35A3C MaterialKind3           # one that shines by itself in places
+7FD35C10 MaterialKind4           # a color with highlights
+7FD35FBC MaterialKind5           # a texture with highlights
+7FD365B4 MaterialKind6           # its alpha tells how strong they are
+7FD36B3C MaterialKind7           # shines by itself, with highlights
+7FD35DA8 MaterialKind9           # 9 to 11: 4 to 6 with the environment map
+7FD36224 MaterialKind10
+7FD36868 MaterialKind11
+7FDD96A0 kMaterialSetups         # the table
+7FDD89D8 kKindShiny              # what a kind becomes with a highlight
+7FDD8A60 kKindDetail0            # and for each bit of fn_7FD34F94's detail
+7FDD8AE8 kKindDetail2
+7FDD8B70 kKindDetail3
+7FDD8BF8 kKindDetail4
+7FDD8C80 kKindDetail5

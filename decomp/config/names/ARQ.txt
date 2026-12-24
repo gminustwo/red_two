@@ -1,0 +1,14 @@
+# The queue of copies to and from the sound memory, by its public interface
+80041194 ARQServeLow                    # a piece of the first request of low priority
+80041294 ARQNoCallback
+80041298 ARQInterrupt
+80096838 gArqHigh
+8009683C gArqHighLast
+80096840 gArqLow
+80096844 gArqLowLast
+80096848 gArqHighRuns
+8009684C gArqLowRuns
+80096850 gArqHighCallback
+80096854 gArqLowCallback
+80096858 gArqChunk
+8009685C gArqInitialized

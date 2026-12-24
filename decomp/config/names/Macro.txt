@@ -1,0 +1,29 @@
+# MusyX's sound macros: the interpreter and its queue (src/Musyx/Macro.cpp). Names are ours.
+80017508 MacroSelectSource
+8001763C MacroPortamento
+80017758 MacroGet                    # (voice, is a controller, index): 0-15 the voice's own, 16-31 shared
+800177BC MacroGet16
+80017824 MacroSet
+80017888 MacroArithmetic
+800179B8 MacroSendMessage
+80017BEC MacroSetKeyGroup
+80017CC0 MacroRun                    # at most 32 commands of one voice
+80019174 MacroHandle
+800192BC MacroSampleEnded
+8001936C MacroKeyOff
+80019460 MacroSetPedal
+8001956C MacroAddTimed
+80019610 MacroRemoveTimed
+800196EC MacroActivate
+800197F4 MacroDeactivate
+800198F0 MacroStart
+80019C00 MacrosInit
+80062354 kEnvelopeTimes              # [129] by a controller's value
+80062558 kAuxAFlags                  # [4] bits of SynthVoice::mFlags
+80062578 kAuxADirty
+80062588 kAuxBFlags
+800625A8 kAuxBDirty
+80096500 sCommandCount
+80096504 sFirstActive
+80096508 sFirstTimed
+80096518 sCommand

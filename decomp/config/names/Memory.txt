@@ -1,0 +1,4 @@
+80007364 MemCopy
+800073F0 MemSet
+80007450 MemClear
+800074B4 MemCompare

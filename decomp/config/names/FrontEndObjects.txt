@@ -1,0 +1,22 @@
+7FD797C4 FrontEndModelSetUp         # OBJfrontend
+7FD79838 FrontEndModelDestroy
+7FD79890 FrontEndModelDelete
+7FD798F4 FrontEndModelUpdate
+7FD798F8 FrontEndModelDraw
+7FD79A1C FrontEndMedalSetUp         # OBJfrontendMedal
+7FD79AAC FrontEndMedalUpdate
+7FD79CE4 FrontEndMedalDraw
+7FD79E50 FrontEndPageSetUp          # OBJfrontendFlashy
+7FD7A078 FrontEndPageUpdate
+7FD7A14C FrontEndPageDraw
+7FD7A40C FrontEndSymbolSetUp        # OBJfrontendRebelSymbolMenu
+7FD7A4C8 FrontEndSymbolUpdate
+7FD7A6AC FrontEndSymbolDraw
+7FD7A85C FrontEndSymbolMoveTo
+7FD7A928 FrontEndHelmetSetUp        # OBJfrontendHelmet
+7FD7A9D4 FrontEndHelmetUpdate
+7FD7AB14 FrontEndHelmetDraw
+7FD7AC34 FrontEndHelmetDelete
+7FD7ACA8 FrontEndSymbolDelete
+7FD7AD1C FrontEndPageDelete
+7FD7AD90 FrontEndMedalDelete

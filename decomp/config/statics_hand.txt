@@ -1,0 +1,31 @@
+# Variables without a name in config/, found by reading the game's code (config/statics.txt is made by tools/statics.py).
+# address, file, function (or -), variable; once:<address>: the game sets it the first time the function runs, and this
+# byte says that it has; registers: the game has it in registers only.
+80095D40 Game/Overlay.cpp OverlayStickDown wait once:80095D44
+80095D48 Game/Overlay.cpp OverlayStickRight wait once:80095D4C
+80095D50 Game/Overlay.cpp OverlayStickUp wait once:80095D54
+80095D58 Game/Overlay.cpp OverlayStickLeft wait once:80095D5C
+80095F24 Game/TuneMenu.cpp TuneStickDown wait once:80095F28
+80095F2C Game/TuneMenu.cpp TuneStickUp wait once:80095F30
+80095F34 Game/TuneMenu.cpp TuneStickLeft wait once:80095F38
+80095F3C Game/TuneMenu.cpp TuneStickRight wait once:80095F40
+80095FF8 Game/PauseMenu.cpp fn_7FCDB818 wait once:80095FFC
+80096000 Game/PauseMenu.cpp fn_7FCDB910 wait once:80096004
+80096008 Game/PauseMenu.cpp fn_7FCDBA2C wait once:8009600C
+80096010 Game/PauseMenu.cpp fn_7FCDBBDC wait once:80096014
+7FDBE28C Game/Cockpit.cpp SwayLimit limit
+80095E2C Game/Cockpit.cpp SwayLimit limit!set
+00000000 Engine/HeightTerrain.cpp - sPlanes registers
+7FDD34EC Game/ObjCapitalShips.cpp - kTankerGlow0
+7FDD3510 Game/ObjCapitalShips.cpp - kTankerGlow1
+7FDD3534 Game/ObjCapitalShips.cpp - kTankerGlow2
+7FE1E5A0 Game/Briefing.cpp - sText
+7FE1E430 Game/Briefing.cpp - sLightNow
+80082848 Musyx/SoundData.cpp DataSample sKey
+800964D8 Musyx/SoundData.cpp DataSample sFound
+800964DC Musyx/SoundData.cpp DataSample sHeader
+80082868 Musyx/SoundData.cpp DataLayer sKey
+800964F8 Musyx/SoundData.cpp DataLayer sFound
+80082874 Musyx/SoundData.cpp DataSound sKey
+80063308 Musyx/DspCtrl.cpp - gDspPitchCycles
+7FDD4240 Game/ObjStarDestroyer.cpp - kMorePartFlags

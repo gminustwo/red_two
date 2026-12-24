@@ -1,0 +1,8 @@
+# Reads the disc's table of files in place of the console's own loader, for a program that came through a debugger
+8003B904 DVDLoaderRead
+8003B9DC DVDLoadFileTable
+800905B8 gDvdLoaderHeader
+800905F8 gDvdLoaderBlock
+80096780 gDvdLoaderStep
+80096784 gDvdHeader
+80096788 gDvdLoaderDiscID

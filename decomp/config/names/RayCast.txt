@@ -1,0 +1,48 @@
+7FDF4C00 gRayShapes                  # the object id for the ground and the shape around the object hit last
+7FDF4F9C gLastHitShape               # the shape hit last
+7FDF5168 gRays                       # the ground tests and the tree of objects
+7FCABC78 StaticModelRay              # (from, way, model, flags, part, out, length)
+7FCABF08 StaticModelSphereRay        # the same with a radius
+7FCAC1D0 RayAround                   # the sphere or turned box of an object
+7FCAC4EC SphereRayAround             # the same with a radius
+7FCAC880 RayThroughItems             # the objects of one node of the tree
+7FCACB4C RayThroughNode              # those and the children's
+7FCACD0C RayCast                     # what fn_7FCACF5C, fn_7FCACF80 and fn_7FCACFA4 call
+7FCA73F4 RaysInit                    # makes the tree
+7FCA7474 RaysShutdown
+7FCA74B4 RaysAddGround               # (ray test, ball test)
+7FCA74E8 RaysRemoveGround
+7FCA7584 RaysHideGrounds             # Scene.cpp, around something
+7FCA75A0 RaysShowGrounds
+7FCA75B4 RaysSetGround               # the object id for hits on the ground
+7FCA75C0 RaysSetBounds
+7FCA75F8 RaysAddObject               # -> its item of the tree
+7FCA7650 RaysRemoveObject
+7FCA7684 RaysMoveObject
+7FCA76F0 LineDistance
+7FCA7798 SphereHasPoint
+7FCA77FC BoxHasPoint
+7FCA7878 TurnedBoxHasPoint
+7FCA7980 SphereRayBoxEdges           # the edges and corners of a box
+7FCA8114 SphereRayBox                # by its corners
+7FCA8518 SphereRayTouchesBox         # the same, only whether
+7FCA8734 SphereRayTurnedBox          # by axes, middle and half its size
+7FCA8BD0 RayBox
+7FCA8E24 RayNearBox                  # not both ends beyond the same side
+7FCA8EAC RayTurnedBox
+7FCA912C RayPlane
+7FCA91FC RaySphere
+7FCA9340 RaySphereHit                # the same, fills a RayHit
+7FCA9454 SphereRaySphereHit
+7FCA956C SphereRayPlane
+7FCA9770 PolygonAxes
+7FCA9848 PolygonHasPoint             # also sets a bit for each edge the point is beyond
+7FCA9A44 SphereRayEdges              # the edges and corners of a polygon
+7FCAA094 RayShapes                   # the boxes and spheres of a node, with or without a radius
+7FCAA3C0 SphereRayPolygons
+7FCAA750 SphereRayNode               # a node of the tree of shapes of a model and its children
+7FCAAB08 SphereRayModel              # an object's model
+7FCAB100 RayPolygons
+7FCAB3F0 RayNode
+7FCAB680 RayModel
+8005CF78 kChildCorners               # which half along each axis a child has

@@ -1,0 +1,39 @@
+# OBJsky (the name is in the game's type information), table 7FDCDF70
+7FCEB264 SkySpriteDraw
+7FCEB468 SkyFogDraw
+7FCEB9EC SkyCloudDraw
+7FCEBB58 SkyDelete
+7FCEBBBC SkyTurn
+7FCEBF18 SkyUpdate
+7FCEC230 SkyDraw
+7FCED2BC SkyMoonDelete
+7FCED2FC SkyMoonInit
+7FCED348 SkyMoonDraw
+7FCED448 SkyCloudsDelete
+7FCED518 SkyCloudStart
+7FCED724 SkyCloudsUpdate
+7FCEDB5C SkyCloudsDraw
+7FCEE550 SkyStaticInit
+7FDF80D8 gSkyLight               # shines up on the clouds
+7FDF8118 gSkySunPos
+8009601C gSkyTime
+7FDCDB40 gSkyDown                # SkyStaticInit sets it
+80094168 gSkyLightColor
+80092DB0 gSkyCloudColor
+80092DB4 gSkyCloudAmbient
+8005D158 kSkyFarCloudSpeeds
+8005D164 kSkyLayerHeights
+8005D184 kSkyHorizonSpeeds
+80099AC0 kSkyLayerFar
+80099AC4 kSkyLayerFixed
+7FD8BC44 SkyDestroy
+7FD8BED4 SkyInit
+7FD8C8FC SkyOpen
+7FD8C9B0 SkyCloudsInit
+80096018 gSkyId
+80099AC8 kSkyLayerTextures
+# the constructor of FogPuffs as Sky.cpp sees it
+7FC86EC0 SkyPuffs::SkyPuffs
+7FC86EC0 SkyPuffs::__ct
+7FC86EC0 SkyPuffs
+7FC86EC0 _ZN8SkyPuffsC2Ev

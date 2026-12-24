@@ -1,0 +1,16 @@
+# MusyX's MIDI controllers (src/Musyx/MidiCtrl.cpp). Names are ours.
+80061700 kFirstControls              # [134] what each controller starts with
+80061788 kResetControls              # [134] the same for a reset in a song; 0xFF: stays as it is
+80063548 kStudioDirtyA               # [4] bits of sStudioDirty for each input of effect A
+80063558 kStudioDirtyB
+80085D30 sLastKeys                   # [8 songs][16 channels]
+80085DB0 sSoundLastKeys              # [64 voices]
+80085DF0 sControls                   # [8][16][134]
+8008A0F0 sSoundControls              # [64][134]
+8008C270 sGlides
+8008C2F0 sSoundGlides
+8008C330 sStudioDirty
+8008C530 sDefaults
+8008C5B0 sSoundDefaults
+800765C4 gStudioInputsB              # [4 studios][4]
+80076804 gStudioInputsA

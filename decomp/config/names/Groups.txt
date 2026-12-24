@@ -1,0 +1,8 @@
+# The sound system's groups; gGroups by how sndPushGroup fills it.
+800841B0 gGroups                     # [128]
+80096538 gGroupCount
+8001C854 GroupsInit                 # no groups yet
+8001C860 GroupItem                  # (number, pool, kind, remove): one item and what it needs
+8001CAC4 GroupAddItems               # (list of numbers and ranges, data, kind, remove)
+8001CB60 GroupRemoveItems            # the same from the last to the first
+8001CF00 GroupPlaySong               # what sndSeqPlayEx does; (group, song, data, para, from the library itself, studio)

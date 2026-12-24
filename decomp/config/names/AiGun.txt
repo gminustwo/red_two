@@ -1,0 +1,21 @@
+# The guns of AI objects, and what finds their targets
+7FCDD730 AiSeekerInit            # (seeker, object, bone, level object, which of its two sights)
+7FCDD940 AiSeekerNewSide
+7FCDD99C AiSeekerAddKind
+7FCDDA10 AiSeekerAddTarget
+7FCDDA74 AiSeekerSetSight        # (seeker, 0 to 9)
+7FCDE350 AiSeekerClear
+7FCDE37C AiSeekerForget
+7FCDE398 AiSeekerUpdate
+7FCDE71C AiSeekerNear
+7FCDE7CC AiSeekersReset
+7FCDE7FC AiSeekerPoint
+7FCDE874 AiGunInit
+7FCDEB50 AiGunUpdate
+7FCDEE80 AiGunUpdateAsleep
+7FCDEF58 AiGunShoot
+7FCDF0A8 AiGunOrder
+7FCDF0E8 AiGunAim
+7FCDF270 AiGunsReset
+7FDF8068 gSeekerTurns            # how many seekers look in each of 8 frames
+7FDF8078 gGunTurns               # and guns

@@ -1,0 +1,76 @@
+# The console's OS library from the mutexes on, named after its public interface; names no header of it shows are ours.
+8002C710 OSUnlockAllMutex               # gives back what a finished thread still holds
+8002C780 RebootRun                      # assembly: jumps into what was loaded
+8002C7C0 RebootDiscReady
+8002C7CC OSReboot                       # loads the disc's loader again and starts it
+8002C97C OSRegisterResetFunction        # sorted by priority
+8002CA00 ResetRun                       # assembly, one cache line at a time
+8002CA70 OSDoHotReset
+8002CAB8 OSResetSystem
+8002CC70 ResetButtonInterrupt
+8002CD64 OSGetResetButtonState
+8002CF58 SramWritten                    # the end of a transfer to the clock's chip
+8002CFB8 SramWrite
+8002D0D0 OSInitSram
+8002D204 OSLockSram                     # the console's settings, with interrupts off
+8002D260 OSLockSramEx                   # the second half of them
+8002D2BC SramUnlock
+8002D5C4 OSUnlockSram
+8002D5E8 OSUnlockSramEx
+8002D60C OSSyncSram
+8002D61C OSGetSoundMode
+8002D69C OSGetProgressiveMode
+8002E140 OSSystemCallVector             # copied to 0x80000C00
+8002E15C OSSystemCallVectorEnd
+8002E160 OSInitSystemCall
+8002E1C4 OSInitThreads
+8002E2EC OSInitThreadQueue
+8002E2FC OSGetCurrentThread
+8002E308 OSDisableScheduler
+8002E348 OSEnableScheduler
+8002E388 UnsetRun
+8002E3F0 OSGetEffectivePriority
+8002E42C SetEffectivePriority
+8002E5EC SelectThread
+8002E7EC OSReschedule
+8002E81C OSYieldThread
+8002E858 OSCreateThread
+8002E978 OSExitThread
+8002EA5C OSCancelThread
+8002EC18 OSResumeThread
+8002EEA0 OSSuspendThread
+8002F010 OSSleepThread
+8002F0FC OSWakeupThread
+8002F200 OSGetTime
+8002F220 OSGetSystemTime                # with what the clock was set by
+8002F284 DaysToDate
+8002F420 OSTicksToCalendarTime
+8002F624 InitializeUART                 # the debugger's console, over EXI
+8002F66C ReadUARTN
+8002F674 WriteUARTN
+8002F874 ExitProcess
+8002F894 DBInit
+8002F8BC DBExceptionDestinationAux
+8002F904 DBExceptionDestination
+8002F914 DBIsExceptionMarked
+8002F930 DBPrintf                       # prints nothing
+# Data
+80096630 gRebootDiscReady
+80096638 gResetFunctions
+80096640 gResetButtonCallback
+80096644 gResetButtonDown
+80096648 gResetButtonState
+80096650 gResetButtonHeldUp
+80096658 gResetButtonHeldDown
+80096660 gRunBits
+80096664 gRunHint
+80096668 gSchedulerOff
+80096670 gUartReady
+80096678 gDB
+8009667C gDBVerbose
+8008EDE0 gRebootHeader
+8008EE00 gSram
+8008EF78 gRunQueues
+8008F078 gIdleThread
+8008F388 gFirstThread
+8008F698 gIdleContext

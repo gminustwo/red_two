@@ -1,0 +1,50 @@
+# The AT-ST, OBJatst: src/Game/Atst.cpp
+7FD14908 AtstDelete            # OBJatst's destructor (type 80094F1C)
+7FD1498C AtstOnModelPart       # callback of ModelSetCallback after it lost its head
+7FD149AC AtstModelPart
+7FD149F4 AtstOnAnimEvent       # AnimEventFn
+7FD14A24 AtstAnimEvent
+7FD14A60 AtstOnAnimCue         # AnimCueFn
+7FD14A88 AtstAnimCue
+7FD14ACC AtstDraw
+7FD14B90 AtstFire              # AiGunFire
+7FD14C90 AtstHitSound
+7FD14CB4 AtstDeathSound
+7FD14CE4 AtstFoot
+7FD14F24 AtstXa4
+7FD14F28 AtstXa8
+7FD14F2C AtstFindPoint
+7FD14F48 AtstGetPoint
+7FD14FE0 AtstDestroyed         # as the AT-AT's: false, it goes away
+7FD1505C AtstHitEffect
+7FD15274 AtstDamage
+7FD15954 AtstFall
+7FD15A20 AtstAim
+7FD160A4 AtstStateWalk
+7FD162D8 AtstStateStand
+7FD16460 AtstStateGo
+7FD165D0 AtstUpdate
+7FD167A0 AtstUpdateAsleep
+7FD167F0 AtstX44
+7FD167F8 AtstSceneCue
+7FD16824 AtstOnGoEvent
+7FD16850 AtstGoEvent
+7FD16998 AtstGo
+7FD16A68 AtstWaitIsOver
+7FD16CFC AtstWait              # called by path events of kEventWalk
+7FD16E20 AtstOnStopEvent
+7FD16E4C AtstStopEvent
+7FD16EA8 AtstHitsUpdate
+7FD16EF4 AtstHitsForget
+7FD16F0C AtstHitsInit
+7FD16F28 AtstFeetClear
+7FDF8230 gAtstAnims            # filled from kAtstAnimNames
+8005DB48 kAtstAnimNames        # atstAIwlk, atstAIstpIn, atstAIstpOutA, ...
+8009A60C kAtstFootBones
+8009A660 kAtstBurnColor        # Color; black, 200 of 255
+7FD99484 AtstLoad                # the animations, once for all of them
+7FD99520 AtstUnload
+7FD9954C AtstNew
+7FD995E8 AtstDestroy
+7FD9968C AtstInit                # (atst, record)
+80096098 gAtstAnimSet

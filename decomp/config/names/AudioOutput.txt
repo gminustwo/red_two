@@ -1,0 +1,22 @@
+# The sound output (Sdk/AI.cpp), by its public interface
+80041624 AISetStreamPlayState
+800416FC AIGetStreamPlayState
+8004170C AISetDSPSampleRate
+800417EC AIGetDSPSampleRate
+80041800 AISetStreamSampleRate
+800418D4 AIGetStreamSampleRate
+80041900 AIGetStreamVolLeft
+8004192C AIGetStreamVolRight
+80041AA0 AIStreamInterrupt
+80041B1C AIDmaInterrupt
+80041BAC AICallOnStack                  # calls a function on the stack that AIInit was given
+80096860 gAiStreamCallback
+80096864 gAiDmaCallback
+80096868 gAiCallbackStack
+8009686C gAiOldStack
+80096870 gAiInitialized
+80096878 gAiTicks32
+80096880 gAiTicks48
+80096888 gAiShortWait
+80096890 gAiLongWait
+80096898 gAiTolerance

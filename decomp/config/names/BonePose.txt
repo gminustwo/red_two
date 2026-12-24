@@ -1,0 +1,2 @@
+7FC99A48 BonePoseInit            # (pose, user, model, anim); better names for the others: BonePoseDelete 7FC99A08,
+# BonePoseSetAnim 7FC99A74, BonePoseSetFloat 7FC99AC0 and BonePoseApply 7FC99AE8

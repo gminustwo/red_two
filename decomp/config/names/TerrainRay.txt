@@ -1,0 +1,14 @@
+# Rays against the tiles of gTileTerrain: two of the three tests of the ground in gRays
+7FCB54DC TerrainClipRay          # cuts a ray in the grid down to the box around the patch, false if it misses
+7FCB5660 TerrainClipSphereRay    # the same with a radius
+7FCB582C RayBoxSide              # a ray against a box; fills the hit's part and normal
+7FCB59C0 TerrainRayTile          # one tile: its model, then its towers
+7FCB6364 ClipSlab                # one axis of a box; expanded in the functions around it
+7FCB6460 TerrainRayPatch         # walks the tiles under the ray
+7FCB6840 TerrainRay              # in gRays.mGroundRays
+7FCB6AE8 TerrainSphereRayTile
+7FCB7118 TerrainSphereRayPatch   # collects the tiles in reach by distance, then tests them
+7FCB760C TerrainSphereRay        # in gRays.mGroundSphereRays
+7FDF5790 gRayTiles
+80095F80 gNumRayTiles
+80095F84 gHitTurn                # the matrix of the tile or tower that was hit

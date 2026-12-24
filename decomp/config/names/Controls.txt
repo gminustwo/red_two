@@ -1,0 +1,13 @@
+# The first controller as the game sees it (Red Two's notes on 0x7FDE97E0: held +34, pressed +32)
+# Data
+7FDE97E0 gControls               # axes, buttons, and the table that renames the buttons
+# Functions
+7FC07730 ControlsRead            # copies PadGet(0), both Y turned over, buttons through the table
+7FC07938 ControlsStick           # (x or 0, y or 0) -> true
+7FC0796C ControlsAxisValue       # (out, 0-7) -> true
+7FC079F8 ControlsSetAxis         # (0-7, value) -> the old value
+7FC07A84 ControlsHeldOf          # (out, mask) the held ones of these buttons
+7FC07AA8 ControlsHeld            # (mask)
+7FC07ACC ControlsPressed         # (mask) new in this frame
+7FC07AF0 ControlsInit            # every button for itself, everything else cleared
+7FC07C0C ControlsTick            # once a frame (fn_7FC03BC4): ControlsRead, then what DemoClearControls does with it

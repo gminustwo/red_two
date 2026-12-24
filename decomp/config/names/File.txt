@@ -1,0 +1,12 @@
+# Files on the disc, C-like, over the SDK's DVD functions
+7FC237B8 FileErrorKind           # (drive status) -> 1 to 5, the message to show, 0 for none
+7FC2380C FileInit                # once; main and ResourceInit call it
+7FC23898 FileOpen                # (name, mode) takes one of 16 files
+7FC23958 FileClose
+7FC239A0 FileSize                # (file)
+7FC239A8 FileSeek                # (file, offset, from) keeps inside the file -> 1
+7FC23A44 FileReadDone            # the SDK's callback: keeps the status and gives the lock back
+7FC23A9C FileReadAligned         # (to, size, file) waits for the read; paged memory page by page -> size or 0
+7FC23C54 FileRead                # (to, size, count, file) -> count or 0; anything unaligned goes through a buffer
+# Data
+7FDEE290 gFiles                  # the 16 files, the buffer of 32 KB, the lock, the last status

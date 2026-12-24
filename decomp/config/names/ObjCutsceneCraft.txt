@@ -1,0 +1,18 @@
+# A ship of a cutscene, OBJcutsceneCraft (its table: 7FDE2054).
+7FD67C88 ObjCutsceneCraftNew
+7FD67D10 ObjCutsceneCraftDelete
+7FD67D74 ObjCutsceneCraftFire
+7FD67EFC ObjCutsceneCraftUpdate
+7FD67F00 ObjCutsceneCraftUpdateAsleep
+7FD67FC4 ObjCutsceneCraftDraw
+7FD68114 ObjCutsceneCraftDrawPilots
+7FD681EC ObjCutsceneCraftDamage
+7FD681F4 ObjCutsceneCraftX44
+7FD681FC ObjCutsceneCraftSceneCue
+7FD68398 ObjCutsceneCraftSetDetailed
+7FD684F4 ObjCutsceneCraftPoseDetailed
+7FD68590 ObjCutsceneCraftCallback
+7FD685B0 ObjCutsceneCraftDrawPart
+7FD9D768 ObjCutsceneCraftDestroy
+7FD9D848 ObjCutsceneCraftInit
+80060B4C kSceneEngineSounds

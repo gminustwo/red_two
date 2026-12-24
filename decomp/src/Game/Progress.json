@@ -1,0 +1,24 @@
+{
+  "flags": [
+    "-fno-inline-functions"
+  ],
+  "types": {
+    "Progress": {
+      "mPilot": [
+        0,
+        4
+      ],
+      "mCheats": [
+        0,
+        4194303
+      ],
+      "mUnlocks": [
+        0,
+        4194303
+      ]
+    }
+  },
+  "skip": {
+    "ProgressInit": "it hands 200 bytes of uninitialized stack to the card code (SaveData::x650_), which sums them up; with the calls mocked, 253 runs of 253 agreed"
+  }
+}

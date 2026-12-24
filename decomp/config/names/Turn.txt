@@ -1,0 +1,6 @@
+# A direction that turns towards another one, in a given time or at a given speed
+7FC0A1F4 TurnStart               # (turn, from, to, seconds, curve)
+7FC0A2E8 TurnStartAtSpeed        # (turn, from, to, degrees a second)
+7FC0A3B4 TurnSetSpeed
+7FC0A3C4 TurnUpdate              # (turn, seconds)
+7FC0A614 TurnSetTo

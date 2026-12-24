@@ -1,0 +1,18 @@
+{
+ "flags": [
+  "-ffp-contract=off",
+  "-fno-delete-null-pointer-checks"
+ ],
+ "types": {
+  "ScriptAward": {
+   "mUpgrade": [
+    0,
+    11
+   ]
+  }
+ },
+ "lists": {
+  "fn_7FC96C0C": 1,
+  "fn_7FC96B84": 1
+ }
+}

@@ -1,0 +1,14 @@
+# The cutscene player's beginning and end (SceneStart and SceneEnd are in symbols.txt; its update follows at 0x7FD53498)
+7FD52870 SceneInit               # clears the state and finds the level's list of scenes (object kind 0xA6)
+7FD52A2C SceneClose              # clears the state
+7FD52DFC SceneFinished           # what a scene calls at its end by default: clears the game object's +0x21B and stops the scene
+7FD52E34 SceneRunScript          # (scene, before) the level's script from before or after it
+7FD52EC4 SceneExists             # (scene) whether the level has a name for it
+7FD52F04 SceneBegin              # (scene, function for the end or 0) stops the current one, runs the script before, SceneStart
+7FD52FD4 SceneStop               # SceneEnd, the script after, and the scene counts as seen
+7FD53070 SceneStartOfMission     # (function) runs the scene script of "player_StartPosition" -> whether a scene plays
+7FD5310C SceneBeginNext          # (function) begins the scene that was set by SceneSetNext -> whether there was one
+7FD5335C SceneSetNext            # (scene) called by a script action (fn_7FC95144)
+7FD5336C SceneCue                # (object or 0, ?, cue, value, bone, time, track) one action of a track; the result is what the track keeps
+# Data
+7FE1C370 gScene                  # the scene player's state

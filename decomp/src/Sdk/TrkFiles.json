@@ -1,0 +1,2 @@
+{"compiler": "1.1p1", "mwcc": ["-bool", "off", "-sdata", "0", "-sdata2", "0"],
+ "args": {"TrkAccessFile": {"1": [0, 2], "5": [0, 1], "6": [0, 1]}}}

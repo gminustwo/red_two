@@ -1,0 +1,4 @@
+# Models with bones: drawing, and the matrices of their meshes. fn_7FD25E08 is ModelDraw's part in the renderer.
+7FD268B4 ModelBodySphere
+7FE04418 gLateItems               # meshes that fade between two levels of detail, drawn last
+7FE05418 gLatePieces

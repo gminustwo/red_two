@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-inline", "auto", "-bool", "off"],
+  "flags": ["-fno-inline-functions", "-fwrapv", "-ffp-contract=on"],
+  "quantizers": {"5": 458759, "6": 1023687940}
+}

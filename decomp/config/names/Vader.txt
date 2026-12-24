@@ -1,0 +1,39 @@
+# Vader's craft, like the TIE in Tie.txt: PLAYERconfigEntryVader, PLAYERcockpitVader, PLAYERcraftVader... in the game's type
+# information. "table" is the craft's table of virtual functions at 7FDC6BF8. VaderData's names are in CraftData.txt.
+7FC631DC VaderLoadData               # speeds, turning, "vader"
+7FC6340C VaderCockpitInit            # cockpit's table +0x54
+7FC63430 VaderCockpitReset           # +0x5C
+7FC634D4 VaderCockpitSetCraft        # +0x60: dynamic_cast to PLAYERcraftVader
+7FC635CC VaderCreate                 # new, then the table's +0xD8; called by CraftCreate for class 9
+7FC636FC VaderStartSound             # table +0x100
+7FC63778 VaderStopSound              # +0x104
+7FC637AC VaderReset                  # +0x10C
+7FC637CC VaderResetInput             # +0xE4: clears the lasers' button in the mask of those that go on
+7FC63804 VaderMakeCockpit            # +0xE8
+7FC63898 VaderSetEngines             # +0x260
+7FC638D8 VaderView1                  # one camera view each
+7FC63948 VaderView2
+7FC639C0 VaderView3
+7FC63A38 VaderUpdate                 # +0x0C
+7FC63A74 VaderGuns                   # the lasers' table +0x08: (lasers, inside) -> two bones
+# Weapons
+7FDC7160 kVaderTubes                 # bones of the craft, then of the cockpit
+7FC63B10 VaderMissileMuzzle          # (missiles, out, craft, stay) -> bone; the tubes take turns
+7FC63BF0 VaderWeaponsInit            # (craft, slot, link); weapons' table +0x08
+7FC63C64 VaderWeaponsReset           # +0x2C
+7FC63CD4 VaderWeaponsClose           # +0x0C
+7FC63D20 VaderWeaponsUnlock          # +0x24
+7FC63D64 VaderWeaponsLock            # +0x28
+7FC63DA8 VaderWeaponsDisable         # +0x34
+7FC63E14 VaderWeaponsEnable          # +0x38
+7FC63E80 VaderLaserCharge            # +0x58
+7FC63E88 VaderFillAmmo               # +0x10
+7FC63E94 VaderSetAmmo                # +0x14
+7FC63E9C VaderGetAmmo                # +0x18
+7FC63EA4 VaderSetSlot                # +0x1C
+7FC63EC8 VaderGetSlot                # +0x20
+7FC63EEC VaderTargets                # +0x5C
+7FC63F10 VaderForgetTargets          # +0x60
+7FC63F34 VaderDrawMarks              # +0x50
+7FC63F94 VaderWeaponsUpdate          # +0x30
+7FC64110 VaderMissileSound           # 0x51 from the cockpit, 0x50 from outside

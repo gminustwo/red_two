@@ -1,0 +1,27 @@
+# The commands' way from the processor to the graphics chip. The functions that GX.hpp declares keep their numbers there
+80030FEC GXCommandInterrupt
+80031194 GXInitFifoPtrs
+800314B8 GXSaveCpuFifo
+80031810 GXFifoReadEnable
+80031838 GXFifoReadDisable
+8003185C GXFifoLink
+800318A0 GXWriteGatherInterruptEnable
+800318EC GXInterruptStatusReset
+80031938 GXCleanGPFifo
+800317CC GXFifoInit
+80096690 gGxThread              # it waits while there is too much
+80096694 gGxLinked
+80096698 gGxThreadWaits
+8009669C gGxBreakCallback
+800966A0 gGxOverflows
+800966A4 gGxBreakpoint
+800966A8 gGxGpFifo
+800966AC gGxCpuFifo
+80096680 gGxPi
+80096684 gGxCp
+80096688 gGxPe
+8009668C gGxMi
+8003000C GXDefaultTexRegion
+80030088 GXDefaultTlutRegion
+8008F960 gGxDataMemory
+8008FE54 gGxFirstFifo

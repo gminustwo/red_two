@@ -1,0 +1,36 @@
+# MusyX's voices: numbers, priorities, allocation. Names are ours.
+800828A0 sIds
+800830A0 sLastOfChannel
+80083120 sLastOfSound
+80083160 sNodes
+80083260 sFirstOfPriority
+80083360 sPriorities
+80083760 sFreeVoices
+80096520 sNextId
+80096524 sFirstId
+80096528 sFreeId
+8009652C sFirstPriority
+8009652E sMusicVoices
+8009652F sSoundVoices
+80096530 sLastFree
+80096531 sFirstFree
+80019C68 SynthIdsInit
+80019D60 SynthIdFind
+80019D94 SynthIdsRemove
+8001A0E8 SynthIdMakeFirst
+8001A0FC SynthIdNew
+8001A1F8 SynthIdVoice
+8001A248 SynthVoiceNoPriority
+8001A328 SynthVoiceSetPriority
+8001A4B8 SynthVoiceAllocate
+8001A900 SynthVoiceFree
+8001A9E4 SynthVoicesInit
+8001AD14 SynthVoiceLock             # for a stream
+8001ADFC SynthVoiceUnlock
+8001AE7C SynthVoiceKill
+8001AF1C SynthVoiceKillId
+8001B02C SynthVoicesKillMacros      # (list of macros and ranges)
+8001B27C SynthVoiceIsLast
+8001B2F8 SynthVoiceSetLast
+8001B354 SynthVoiceResetLast
+8001B3D0 SynthVoiceLastInit

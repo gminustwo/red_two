@@ -1,0 +1,4 @@
+# All the weapons: loading them, and what a hit is. src/Game/Weapons.cpp
+7FC6D5D0 WeaponsLoad
+7FC6D5FC WeaponsDrop
+7FC6D624 HitClear                # (HitInfo) nobody's, no damage

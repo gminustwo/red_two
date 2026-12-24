@@ -1,0 +1,12 @@
+# The disc library's files by name; the functions the game calls are in include/Sdk/DVD.hpp by their addresses
+80038AF8 DVDFsInit
+80038B30 DVDConvertPathToEntrynum
+80038EFC DVDEntryToPath                 # DVDConvertEntrynumToPath's work, one folder up at a time
+8003905C DVDGetCurrentDir
+800391E0 DVDFileReadDone
+80096718 gDvdBootInfo
+8009671C gDvdEntries
+80096720 gDvdEntryNames
+80096724 gDvdEntryCount
+80096728 gDvdCurrentDir
+8009672C gDvdLongNames

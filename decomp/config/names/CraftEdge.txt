@@ -1,0 +1,23 @@
+# The base craft at the edge of the level; the offsets are those of its table at 7FDBE500 (Game/CraftEdge)
+7FC40344 CraftCeiling                # +1AC
+7FC40354 CraftOutOfBounds            # +1B4
+7FC406C0 CraftTurnBackHeight         # +1A0
+7FC41064 CraftTurnBackPos            # +1A4: a guess, nothing calls it
+7FC4114C CraftTurnBackDone           # +1A8
+7FC4117C CraftTurnBackStep           # +1BC
+7FC414B4 CraftPitchShare             # +1B0
+7FC4167C CraftKeepHeight             # +1C0
+# Game/CraftLevel
+7FC419C8 CraftLevelsPitch            # +1C4: "Auto Pitch Active" is printed when it is true
+7FC41BBC CraftLevelsBank             # +1C8: "Auto Roll Active"
+7FC41E24 CraftLevelPitchSpeed        # +1CC
+7FC41E50 CraftLevelBankSpeed         # +1D0
+7FC41E68 CraftAutoLevel              # +1D4
+7FC41FA4 CraftGoHome                 # +1D8
+7FC425C8 CraftGroundShare            # +134
+7FC42628 CraftFollowGround           # +1DC
+7FC42A64 CraftKeepOffGround          # +1E0
+7FC42D24 CraftKeepInHeight           # +1E4
+7FC430E8 CraftGoStep                 # +200
+7FC43428 CraftHoldStep               # +204
+7FC43534 CraftTurnStep               # +208

@@ -1,0 +1,8 @@
+# The corners of the ground made of heights around the camera, kept from frame to frame
+7FDF6240 gHeightSquares
+7FCC7390 HeightCornerMake        # height, normal and shadow of one corner
+7FCC89A0 HeightSquareMove        # two strips: the new columns, then the new rows without them
+7FCC8CA4 HeightSquaresMove
+7FCC8F08 HeightSquaresLoad       # called while the terrain is set up (7FD8A5D8)
+7FCC907C HeightSquaresForget
+7FCC9104 HeightSquaresFree

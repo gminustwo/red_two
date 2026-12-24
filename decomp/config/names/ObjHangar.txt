@@ -1,0 +1,12 @@
+# The hangar as an object, OBJhangar in the game's type information. Its table: 7FDDF140
+7FD5EF5C HangarNew
+7FD5EFB4 HangarDestroy
+7FD5F00C HangarDelete
+7FD5F070 HangarInit
+7FD5F160 HangarUpdateObject        # the A button at a craft: into it, or a sound if it can't be flown
+7FD5F200 HangarDrawObject
+7FD5F278 HangarCallback
+7FD5F298 HangarHidePart            # moves material 0 away
+7FD5F2E0 HangarSetNear             # from the craft
+7FD5F350 HangarX44                 # true
+800955B0 gHangarPilot              # an id

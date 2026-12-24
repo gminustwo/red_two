@@ -1,0 +1,15 @@
+# The ship that others fly: the game's OBJcloudCar, table 7FDD533C
+7FD0EDE8 ObjCloudCarUpdate
+7FD0EE40 ObjCloudCarDraw
+7FD0EF5C ObjCloudCarUpdateAsleep
+7FD0EFD0 ObjCloudCarSceneCue
+7FD0F054 ObjCloudCarFire                     # nothing
+7FD0F058 ObjCloudCarGlowStart
+7FD0F084 ObjCloudCarGlowBones
+7FD0F09C ObjCloudCarFlamesBones
+7FD0F0B4 ObjCloudCarFlamesStart
+7FD0F0EC ObjCloudCarDelete
+7FD98480 ObjCloudCarNew             # these come from the same file, but the linker put them elsewhere
+7FD98580 ObjCloudCarInit            # (object, level object)
+7FD985AC ObjCloudCarSetUp           # (object, model info, level object)
+7FD98768 ObjCloudCarDestroy         # +0x50 of its table

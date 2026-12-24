@@ -1,0 +1,21 @@
+# Things of cutscenes: OBJcutsceneGenericObj (its table: 7FDE20CC) and OBJcutsceneMine (7FDE2148).
+7FD685E0 ObjCutsceneGenericDelete
+7FD68644 ObjCutsceneGenericUpdate
+7FD68648 ObjCutsceneGenericDraw
+7FD686BC ObjCutsceneGenericSetModel
+7FD68718 ObjCutsceneGenericUpdateAsleep
+7FD68760 ObjCutsceneGenericX44
+7FD68768 ObjCutsceneGenericSceneCue
+7FD68770 ObjCutsceneMineDelete
+7FD687D4 ObjCutsceneMineUpdate
+7FD687F8 ObjCutsceneMineDraw
+7FD68860 ObjCutsceneMineDamage
+7FD68868 ObjCutsceneMineUpdateAsleep
+7FD68894 ObjCutsceneMineX44
+7FD6889C ObjCutsceneMineSceneCue
+7FD9E098 ObjCutsceneGenericNew
+7FD9E0F0 ObjCutsceneGenericDestroy
+7FD9E158 ObjCutsceneGenericInit
+7FD9E1B4 ObjCutsceneMineNew
+7FD9E20C ObjCutsceneMineDestroy
+7FD9E264 ObjCutsceneMineInit

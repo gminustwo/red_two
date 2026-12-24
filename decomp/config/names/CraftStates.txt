@@ -1,0 +1,20 @@
+# The end of the base craft's file; all of these are in its table at 7FDBE500
+7FC35B30 CraftSendOver               # +1E8
+7FC35B60 CraftSendTo                 # +1EC (craft, object, place)
+7FC35CE4 fn_7FC35CE4                 # a dot product, not in the table
+7FC35D04 CraftHold                   # +1F0: state 5
+7FC35D4C CraftIsSent                 # +1F4
+7FC35D74 CraftSendOnto               # +1F8 (craft, object, place): state 3
+7FC35F84 CraftSetGoTo                # +1FC
+7FC35FB4 CraftFree                   # +20C
+7FC3602C CraftNumForces              # +21C
+7FC36044 fn_7FC36044                 # +25C: whether a hit's kind is 1 to 4
+7FC3606C CraftGetEngine              # +268
+7FC3608C CraftNoWingPosition         # +2C8, and so on for craft without moving wings
+7FC36094 CraftNoWingsClosed          # +2D0
+7FC3609C CraftNoWingsMoving          # +2D4
+7FC360B4 CraftNoPoseModel            # +2E0
+7FC360B8 CraftGetTurret              # +2F4
+7FC360C8 CraftNoViewPos              # +2FC
+7FC360D0 CraftNoViewTarget           # +300
+7FC360D8 CraftGetX484                # +308

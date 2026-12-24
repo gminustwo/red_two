@@ -1,0 +1,18 @@
+# The Falcon that others fly, OBJfalcon in the game's type information. Its table: 7FDD3208
+7FD07080 ObjFalconUpdate
+7FD070D8 ObjFalconDraw
+7FD07208 ObjFalconDrawPilot
+7FD072C4 ObjFalconUpdateAsleep
+7FD07360 ObjFalconSceneCue
+7FD073E4 ObjFalconPoseDetailed   # nothing
+7FD073E8 ObjFalconSetDetailed    # another model with a pilot, for scenes
+7FD07470 ObjFalconDrawCallback
+7FD074A0 ObjFalconFire
+7FD07580 ObjFalconGlowStart
+7FD075AC ObjFalconGlowBones
+7FD075C4 ObjFalconFlamesBones
+7FD075DC ObjFalconFlamesStart
+7FD07614 ObjFalconDelete
+7FD952FC ObjFalconNew             # these come from the same file, but the linker put them elsewhere
+7FD953FC ObjFalconSetUp           # (object, model info, level object)
+7FD955DC ObjFalconDestroy         # +0x50 of its table

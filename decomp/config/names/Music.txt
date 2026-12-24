@@ -1,0 +1,34 @@
+# The music (Game/Music.cpp).
+7FD4C14C MusicTrackPlay         # (track, group, song, volume, fade out, fade in, least seconds)
+7FD4C364 MusicTrackStop         # (track, fade, now)
+7FD4C48C MusicHighestBelow      # (player, track number) the track that is heard after that one
+7FD4C514 MusicTrackPause        # (track, fade)
+7FD4C58C MusicTrackResume       # (track, fade)
+7FD4C61C MusicTrackSong         # (track, &group, &song) what it plays once its requests are done
+7FD4C6FC MusicTrackAsk          # puts a song into the track's list of requests
+7FD4C740 MusicTrackDoRequests
+7FD4C8AC MusicTrackWaits
+7FD4C8D8 MusicTrackUpdate
+7FD4CAB0 MusicInit
+7FD4CBF0 MusicStopAll
+7FD4CDC4 MusicKeep              # the next MusicStopAll leaves the menus' music alone
+7FD4CDD8 MusicUpdate
+7FD4CE78 MusicPlay              # (group, song, volume, fade out, least) the menus' and the hangar's music
+7FD4CF3C MusicPlayPause         # the pause menu's
+7FD4CF94 MusicStopMission
+7FD4CFDC MusicStop
+7FD4D028 MusicStopEvent
+7FD4D078 MusicStopPause
+7FD4D0C0 MusicTime              # seconds the menus' song has played
+7FD4D0E8 MusicPlays
+7FD4D144 MusicPlayScene
+7FD4D1F4 MusicStopScene
+7FD4D240 MusicSongName          # (number, &group, &song) from the table of the scripts' songs
+7FD4D264 MusicScriptMission
+7FD4D2D8 MusicScriptEvent
+7FD4D33C MusicScriptPlay
+7FD4D454 MusicScriptStop
+7FDDBBC8 gScriptSongs
+7FE1A348 gMusic
+8009628A gMusicOff
+8009628B gMusicAsked

@@ -1,0 +1,5 @@
+# Sounds that go on (Game/LoopSound.cpp).
+7FD4E230 TurnSound::TurnSound
+7FD4E230 _ZN9TurnSoundC2Ev              # as clang does, in tools/check.py
+7FD4E230 TurnSound::__ct
+7FD4E230 TurnSound

@@ -1,0 +1,10 @@
+# Things in the hangar that come and go with its craft. The class name, OBJhangarDecoration, is in the game's type information (table 7FDE00C0).
+7FD61BA0 HangarDecorationNew
+7FD61BF8 HangarDecorationDestroy
+7FD61C50 HangarDecorationDelete
+7FD61CB4 HangarDecorationFitsCraft    # whether the craft it depends on is there, or isn't
+7FD61DF8 HangarDecorationFitsUsable   # whether that craft may be flown, or may not
+7FD61F28 HangarDecorationInit
+7FD61FA4 HangarDecorationUpdate       # its first update deletes it when it doesn't fit
+7FD62010 HangarDecorationDraw
+7FD62078 HangarDecorationX44

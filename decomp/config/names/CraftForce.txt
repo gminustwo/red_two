@@ -1,0 +1,3 @@
+# Forces on the player's craft
+7FC37E5C ForceReset
+7FC37F08 ForceApply                  # (force, craft, move, rotation, seconds, craft data +0x7C, which it never reads)

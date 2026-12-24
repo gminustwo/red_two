@@ -1,0 +1,2 @@
+# The view volume over the terrain's grid (TerrainHull and TerrainRows are in symbols.txt)
+7FC92758 TerrainPlanes           # (5 points, column, row of the camera's cell, counts, heights, slopes): the view's planes as heights over the grid

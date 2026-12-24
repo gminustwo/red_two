@@ -1,0 +1,6 @@
+# How the water of a mission looks (src/Engine/WaterLook.cpp)
+7FD416C8 WaterLookLoad            # (waveHeight, waveSpeed)
+7FD41D14 WaterLookFree
+7FD41D60 WaterLookSet             # sets the graphics chip up for it
+7FD42924 WaterLookSetShine
+7FD429FC WaterLookLoadTextures

@@ -1,0 +1,22 @@
+# A net of particles and springs. The name in the game's type information: PHYSICScloth.
+7FC2664C Cloth::Cloth
+7FC2664C Cloth::__ct
+7FC2664C Cloth
+7FC2664C _ZN5ClothC2Ej
+7FC2674C ClothSetSize                # (cloth, Vec3) x particles in a row, y rows
+7FC26768 ClothDefaults
+7FC267A8 ClothSetStart               # copies the places to the particles and to where ClothReset takes them from
+7FC26820 PhysicsListResize           # a growing list's method: (list, capacity, keep what is in it)
+7FC269C4 ClothMakeSprings            # (cloth, stretch, shear, bend, rest) between neighbors of a net closed to a tube
+7FC27528 ClothAddSprings             # the same from three lists of pairs
+7FC2792C ClothSetGravity
+7FC279F8 ClothSetDrag
+7FC27AB0 ClothSetMass
+7FC27B94 ClothHold                   # (cloth, count, particles) mass 0
+7FC27C30 ClothPrepare
+7FC27C54 ClothStep
+7FC27C78 ClothReset
+7FC27CD0 ClothSetBone                # (cloth, particle, bone); that these are bones is a guess
+7FC27D70 ClothFindBone               # -> the particle or -1
+7FC27DBC ClothMove                   # adds to all places
+7FC27E10 ClothTransform              # back through the matrix of its placement, then through this one

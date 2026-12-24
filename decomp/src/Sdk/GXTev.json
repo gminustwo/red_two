@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-inline", "auto"],
+  "flags": ["-fno-inline-functions", "-fno-delete-null-pointer-checks", "-fwrapv"],
+  "args": {"fn_80036AEC": {"4": [0, 1, 2, 3, 4, 5, 6, 7, 8, 255]}}
+}

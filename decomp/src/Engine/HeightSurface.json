@@ -1,0 +1,1 @@
+{"mwcc": ["-opt", "nopeephole", "-inline", "auto"], "flags": ["-finline-hint-functions", "-ffp-contract=off", "-fwrapv"]}

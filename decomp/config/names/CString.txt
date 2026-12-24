@@ -1,0 +1,2 @@
+80095C68 gStringTop           # 0x80808080
+80095C6C gStringLess          # 0xFEFEFEFF, minus 1 from each byte

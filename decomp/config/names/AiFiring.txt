@@ -1,0 +1,17 @@
+# Objects that move and fire, and those of them with wings: AiGenericMovingFiringObject, AiGenericMovingFiringObjectWithWings
+7FCE0448 AiFiringInit            # (object, class, model, level object, how it fires, anims)
+7FCE050C AiFiringStunned
+7FCE0550 AiFiringUpdate
+7FCE064C AiFiringSceneCue        # cue 0xFFFF: fire at once
+7FCE06A4 AiWingedInit            # (object, class, model, level object, how it fires, model info, part of the anim)
+7FCE07AC AiWingedAddPart
+7FCE0804 AiWingedOpen            # (object, now)
+7FCE08D0 AiWingedOpened          # nothing
+7FCE08D4 AiWingedClose
+7FCE09A0 AiWingedClosed          # nothing
+7FCE09A4 AiWingedUpdate
+7FCE0B90 AiWingedDestroy
+7FCE4C5C AiWingedDelete          # the destructor
+7FCE4CF0 AiFiringDelete
+80093FD4 gTypeAiMoving           # "AiGenericMovingObject"
+80093FE4 gTypeAiHover            # "AiGenericHoverModule"

@@ -1,0 +1,57 @@
+# The camera of the player's craft: which of its views is in use, the blend from one to the next, and the views for
+# special moments. The constants from 80096CD8 to 80096D40 are this file's.
+7FC1506C CameraView::CameraView      # empty; called for every CameraView on the stack
+7FC1506C CameraView::__ct
+7FC1506C _ZN10CameraViewC2Ev
+7FC1506C _ZN10CameraViewC1Ev
+7FC15070 CameraView::~CameraView
+7FC15070 CameraView::__dt
+7FC15070 _ZN10CameraViewD2Ev
+7FC15070 _ZN10CameraViewD1Ev
+7FC19374 CameraSetView               # (camera, view, seconds, smooth, where from, turn from): all views begin here
+7FC19594 CameraDropView              # (camera, 0 or 1); without the new one, the old one goes on
+7FC19638 CameraUpdate
+7FC199A8 fn_7FC199A8                 # compares and does nothing with the results
+7FC19A04 CameraStartBlend
+7FC19A30 CameraBlend
+7FC1A0C8 CameraEndBlend
+7FC1A0F0 CameraPick
+7FC1A140 CameraNext
+7FC1A1A0 CameraToggleCockpit         # called by CraftSetPaused
+7FC1A2F8 CameraSteer                 # (camera, stick x, y) through kNextView
+7FDBC578 kNextView
+7FC1A490 CameraFillView              # the craft's own views, by CameraView's mMode
+7FC1A670 CameraStartView
+7FC1A75C CameraAdjust
+7FC1A904 CameraWatch                 # view 11
+7FC1AB34 VecSub                      # this file's own copy, written out after its first caller
+7FC1AB58 CameraWatchMore
+7FC1ACAC CameraWatchEnd
+7FC1AD24 CameraPauseView             # view 13
+7FC1AE20 CameraPauseViewEnd
+7FC1AEC8 CameraFlyIn                 # view 14
+7FC1B138 CameraFlyInUpdate
+7FC1B230 CameraFlyInEnd
+7FC1B328 CameraEdge                  # view 16: CraftAtEdge ends it
+7FC1B614 CameraEdgeUpdate
+7FC1B734 CameraEdgeEnd
+7FC1B7BC CameraFindSpot
+7FC1BC7C CameraDeath                 # called by CraftDestroy
+7FC1C2F4 CameraDeathUpdate
+7FC1C398 CameraKiller                # view 15: around another object for five seconds; the name is a guess
+7FC1C4FC CameraKillerUpdate
+7FC1C588 CameraKillerEnd
+7FC1C634 CameraScript                # view 17: called by ScriptRun; the object gets 10000 damage after a second
+7FC1CB30 CameraScriptUpdate
+7FC1CC0C CameraScriptEnd
+7FC1CC4C CameraCreate                # called by LevelLoad, MenuLoad
+7FC1CD48 CameraDestroy
+7FC1CDF8 CameraFrame                 # called by every frame loop
+7FC1CE38 CameraNow
+7FC1CE54 CameraNowForChange          # the same code
+7FC1CE70 CameraGetFovY
+7FC1CE90 CameraSetFovY
+7FC1CEA4 CameraGetAspect
+7FC1CEC4 CameraSetAspect
+7FC1CED8 CameraGet
+7FC1CF04 CameraPut

@@ -1,0 +1,8 @@
+# Matrix, sphere and easing helpers at the end of the math code
+7FC91A78 MtxMulVec4              # (out, 4x4, vector of 4), read from the code
+7FC91B7C MtxMulPoint             # (out of 4, 4x4, point): the reticle and the HUD project with it
+7FC91C60 MtxMulUnscaled          # (out, a, b) rotation parts multiplied and divided by the length of b's first column
+7FC91E4C MtxRemoveScale          # (out, m) divided by the length of m's first column, translation kept
+7FC91F54 BoundingSphere          # (center out, points, count) -> radius: Ritter's algorithm
+7FC923B8 SphereOverlap           # (a, b, radius of a, radius of b) -> 0 apart .. 1 one inside the other
+7FC92468 EaseInOut               # quadratic ease in and out of 0..1

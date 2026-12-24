@@ -1,0 +1,5 @@
+# The files of a model: offsets become pointers when they are loaded
+7FD27EDC ModelGeometryFix        # (file, where to put its address)
+7FD281F4 ModelShapeNodeFix       # recursive: three levels
+7FD282A8 ModelCollisionFix
+7FD283F0 ModelSkeletonFix        # also its code, which gets out of the caches; -> the size of a pose

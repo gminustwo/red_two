@@ -1,0 +1,44 @@
+# Where the player picks a craft (AllMissionsMedal, MissionMedal and CraftMask are in symbols.txt)
+7FCB7824 HangarLoad              # fonts, texts and pictures
+7FCB7CD0 HangarChoice            # the craft picked, -1 for none
+7FCB7CD8 HangarTell              # speaks about the craft the pilot stands at
+7FCB7ED8 HangarSoundsStart
+7FCB8290 HangarSoundsStop
+7FCB83E0 HangarOpen              # (hangar 0 to 3, MissionHangar::x04_, x08_, x0c_)
+7FCB8730 HangarClose
+7FCB8824 HangarSceneDone         # callback of the scene in which the pilot gets in
+7FCB8844 HangarUpdate            # (dt, camera) true when it is over
+7FCB8B9C HangarDraw              # (camera, before the world is drawn)
+7FCB90AC HangarNear              # the pilot has come to a craft or left it
+7FCB9268 HangarChoose
+7FCB9284 HangarPlaces            # starting places that differ from the level's
+7FCB98A0 HangarOldMask           # looks like an earlier HangarMask; for the front end, a guess
+7FCB99C4 HangarMask              # the craft that may be flown in a mission
+7FCBA144 HangarUsable
+7FCBA150 HangarOffered
+80095F88 gHangarWeapons
+80095F8C gHangar
+80095F90 gHangarChoice
+80095F94 gHangarCodes
+7FDCAAE8 gHangarWeaponTexts
+7FDCABC8 gHangarWeapons0
+7FDCAC00 gHangarWeapons20
+80099060 kHelpPicture
+8005CFF8 kMissileNames
+7FDCAC48 gHangar19Sounds
+7FDCAC88 gHangar20Sounds
+7FDCACC8 gHangar18Sounds
+7FDCAD08 gHangar21Sounds
+7FDCAD48 gLinesAWing
+7FDCAD58 gLinesXWing
+7FDCAD64 gLinesYWing
+7FDCAD74 gLinesSnowspeeder
+7FDCAD80 gLinesFalcon
+7FDCAD90 gLinesBWing
+7FDCAD9C gLinesVader
+7FDCADA8 gLinesSlave
+7FDCADB4 gLinesNsf
+80093D3C gLinesShuttle
+80093D44 gLinesTie
+7FDCADC0 gHangarLines
+7FDCAEDC gHangarPoses

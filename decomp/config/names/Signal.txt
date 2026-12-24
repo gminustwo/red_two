@@ -1,0 +1,1 @@
+80092BD8 gSignalHandlers      # six, for the signals from 1 on

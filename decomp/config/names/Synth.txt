@@ -1,0 +1,61 @@
+# What the parts of MusyX share (include/Musyx/Synth.hpp)
+80075CF0 gSynthInfo
+80096498 gSynthVoice
+800964A8 gSynthRealTime
+80096470 gSndActive
+80096494 gSynthSurround
+80096495 gSynthMono
+# src/Musyx/Synth.cpp
+8000E2B8 SynthSetTempo
+8000E300 SynthVoiceTicks
+8000E334 SynthStartPortamento
+8000E3E0 SynthGlide                  # voices that sound go on to another key
+8000E5D8 SynthStartLayer
+8000E9C4 SynthStartKeymap
+8000EC08 SynthStart                  # a macro, a keymap or a layer
+8000EDD4 SynthUpdateSlow             # pitch, panning; job 0
+8000F5A0 SynthUpdateFast             # volume; job 1
+8000FC38 SynthUpdateKey              # pedal, start and release of the sample; job 2
+8000FDC8 SynthAddJob
+8000FF18 SynthStartJobs
+8000FF7C SynthUpdateNow
+8000FFC0 SynthKeyChanged
+8000FFE8 SynthRunJobs
+8001007C SynthFaderDone
+800100E8 SynthHandle                 # every 5 ms / 5
+80010400 SynthMostVoices
+80010434 SynthStartFX
+80010638 SynthSetControl
+80010720 SynthSetControl14
+80010808 SynthCopyControls
+8001088C SynthKeyOff
+80010918 SynthVolume
+80010D28 SynthFadesOut
+80010D7C SynthPauseVolume
+800113B4 SynthSetGroupKind
+800113DC SynthHandleMessage          # from the hardware part
+8001149C SynthInit
+80075930 gSynthTicks
+80075B70 gSynthJobs
+80075F04 gSynthFaders
+80076504 gSynthTrackVolume
+80076544 gSynthAuxAUser
+80076554 gSynthAuxACallback
+80076564 gSynthAuxBUser
+80076574 gSynthAuxBCallback
+80076584 gSynthVariables
+80096471 gSynthJobStep
+80096474 gSynthItdDefault
+8009647C gSynthAuxBMidiSet
+80096480 gSynthAuxBMidi
+80096484 gSynthAuxAMidiSet
+80096488 gSynthAuxAMidi
+8009648C gSynthPausesActive          # a bit for each fader
+80096490 gSynthFadersActive
+80096494 gSynthSurround
+80096495 gSynthMono
+8009649C gSynthMessageCallback      # void (id, message): macros tell the game
+800121F0 SynthStartStudio
+8001229C SynthStopStudio
+8001238C SynthAddStudioInput
+800123AC SynthRemoveStudioInput
