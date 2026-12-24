@@ -59,6 +59,7 @@ hle     StatsTick
 hle     PlayerCreate
 hle     CraftManagerClose
 hle     CraftSetup
+hle     CraftShutdown
 hle     CraftDraw
 hle     HudCraftSymbols
 hle     HudCraftSymbolsDrop
