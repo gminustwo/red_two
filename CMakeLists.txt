@@ -104,7 +104,46 @@ target_link_libraries(disc_compare PRIVATE zstd::libzstd)
 # --- generated code ---------------------------------------------------------------------
 # gen/<ID>/: one release's code (namespace rt::<ID>); gen/regions.cpp lists the releases built in.
 set(GEN_DIR "${CMAKE_BINARY_DIR}/gen")
-set(R2_DECOMP "" CACHE PATH "a decompilation of the USA release to build its functions from, or a folder with what tools/decomp.py made of it on another machine (empty: recompiled ones)")
+# The USA release's functions come from the decompiled source in decomp/ (tools/decomp.py), if there is a Python and a recent
+# clang that knows PowerPC to turn it into the port's code; what it lacks is recompiled, as the other releases are.
+set(R2_DECOMP "auto" CACHE STRING "auto: decomp/ if this machine can; OFF: only recompiled code; or a folder: another decompilation, or what tools/decomp.py made on another machine")
+set(_r2_decomp "${R2_DECOMP}")
+if(R2_DECOMP STREQUAL "auto")
+    set(_r2_decomp "${CMAKE_SOURCE_DIR}/decomp")
+endif()
+if(_r2_decomp AND NOT EXISTS "${_r2_decomp}/decomp.h")
+    find_package(Python3 COMPONENTS Interpreter)
+    set(R2_DECOMP_PYTHON "${Python3_EXECUTABLE}" CACHE FILEPATH "the Python that runs tools/decomp.py")
+    set(R2_DECOMP_CLANG "" CACHE FILEPATH "a clang++ that knows PowerPC, for tools/decomp.py (empty: looked for)")
+    find_program(_r2_clangxx clang++)
+    mark_as_advanced(_r2_clangxx)
+    set(_r2_decomp_clang "")
+    file(WRITE "${CMAKE_BINARY_DIR}/decomp_probe.cpp" "int f(int a) { return a; }\n")
+    foreach(_c "${R2_DECOMP_CLANG}" "${_r2_clangxx}" C:/msys64/ucrt64/bin/clang++.exe C:/msys64/clang64/bin/clang++.exe
+            /opt/homebrew/opt/llvm/bin/clang++ /usr/local/opt/llvm/bin/clang++)
+        if(_c AND EXISTS "${_c}")
+            # (the options decomp/ is compiled with, and older clangs lack)
+            execute_process(COMMAND "${_c}" --target=powerpc-none-eabi -mcpu=750 -mllvm -opt-disable=function-attrs
+                    -S -o "${CMAKE_BINARY_DIR}/decomp_probe.s" "${CMAKE_BINARY_DIR}/decomp_probe.cpp"
+                RESULT_VARIABLE _failed OUTPUT_QUIET ERROR_QUIET)
+            if(NOT _failed)
+                set(_r2_decomp_clang "${_c}")
+                break()
+            endif()
+        endif()
+    endforeach()
+    if(NOT R2_DECOMP_PYTHON OR NOT _r2_decomp_clang)
+        set(_why "decomp/ needs Python 3 and a recent clang++ that knows PowerPC (R2_DECOMP_PYTHON, R2_DECOMP_CLANG)")
+        if(NOT R2_DECOMP STREQUAL "auto")
+            message(FATAL_ERROR "${_why}")
+        endif()
+        message(STATUS "${_why}: the USA release is recompiled too")
+        set(_r2_decomp "")
+    endif()
+endif()
+if(_r2_decomp)
+    message(STATUS "The USA release's game code: ${_r2_decomp}")
+endif()
 if(R2_HOST_RECOMP)
     set(_r2_recomp "${R2_HOST_RECOMP}")
     set(_r2_recomp_dep "${R2_HOST_RECOMP}")
@@ -154,9 +193,8 @@ foreach(_id ${R2_REGIONS})
         COMMENT "Recompiling main.dol (${_id})"
         VERBATIM)
     list(APPEND GEN_SOURCES ${_src})
-    # The USA release's functions from a decompilation (a folder outside this repository) instead of
-    # recompiled ones: tools/decomp.py
-    if(R2_DECOMP AND _id STREQUAL "GSWE64")
+    # The USA release's functions from the decompilation instead of recompiled ones: tools/decomp.py
+    if(_r2_decomp AND _id STREQUAL "GSWE64")
         set(_dsrc "${_dir}/decomp_data.cpp")
         foreach(i RANGE 47)
             if(i LESS 10)
@@ -165,30 +203,23 @@ foreach(_id ${R2_REGIONS})
                 list(APPEND _dsrc "${_dir}/decomp_${i}.cpp")
             endif()
         endforeach()
-        if(EXISTS "${R2_DECOMP}/decomp.h")
+        if(EXISTS "${_r2_decomp}/decomp.h")
             # made already (its decomp*.cpp, decomp.h and interface.txt): only for the same interface
-            string(REPLACE "${_dir}/" "${R2_DECOMP}/" _dgot "${_dsrc}")
-            list(APPEND _dgot "${R2_DECOMP}/decomp.h")
+            string(REPLACE "${_dir}/" "${_r2_decomp}/" _dgot "${_dsrc}")
+            list(APPEND _dgot "${_r2_decomp}/decomp.h")
             add_custom_command(
                 OUTPUT ${_dsrc} "${_dir}/decomp.h"
-                COMMAND "${CMAKE_COMMAND}" -E compare_files --ignore-eol "${R2_DECOMP}/interface.txt" "${_dir}/interface.txt"
+                COMMAND "${CMAKE_COMMAND}" -E compare_files --ignore-eol "${_r2_decomp}/interface.txt" "${_dir}/interface.txt"
                 COMMAND "${CMAKE_COMMAND}" -E copy ${_dgot} "${_dir}"
-                DEPENDS "${_dir}/funcs.h" ${_dgot} "${R2_DECOMP}/interface.txt"
+                DEPENDS "${_dir}/funcs.h" ${_dgot} "${_r2_decomp}/interface.txt"
                 COMMENT "Taking the functions made from the decompilation"
                 VERBATIM)
         else()
-            find_package(Python3 REQUIRED COMPONENTS Interpreter)
-            set(R2_DECOMP_PYTHON "${Python3_EXECUTABLE}" CACHE FILEPATH "the Python that runs tools/decomp.py (with capstone)")
-            set(R2_DECOMP_CLANG "" CACHE FILEPATH "a clang++ that knows PowerPC, for tools/decomp.py")
-            set(_dargs "")
-            if(R2_DECOMP_CLANG)
-                set(_dargs --clang "${R2_DECOMP_CLANG}")
-            endif()
-            file(GLOB_RECURSE _ddeps CONFIGURE_DEPENDS "${R2_DECOMP}/src/*" "${R2_DECOMP}/include/*" "${R2_DECOMP}/config/*")
+            file(GLOB_RECURSE _ddeps CONFIGURE_DEPENDS "${_r2_decomp}/src/*" "${_r2_decomp}/include/*" "${_r2_decomp}/config/*" "${_r2_decomp}/tools/*.py")
             add_custom_command(
                 OUTPUT ${_dsrc} "${_dir}/decomp.h"
-                COMMAND "${R2_DECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/decomp.py" "${R2_DECOMP}" "${_dir}"
-                    --keep "${CMAKE_SOURCE_DIR}/config/GSWE64/decomp_keep.txt" ${_dargs} ${R2_DECOMP_ARGS}
+                COMMAND "${R2_DECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/decomp.py" "${_r2_decomp}" "${_dir}"
+                    --keep "${CMAKE_SOURCE_DIR}/config/GSWE64/decomp_keep.txt" --clang "${_r2_decomp_clang}" ${R2_DECOMP_ARGS}
                 DEPENDS "${_dir}/funcs.h" tools/decomp.py ${_ddeps}
                 COMMENT "Building the game's functions from the decompilation"
                 VERBATIM)
@@ -280,7 +311,7 @@ endif()
 if(R2_DEBUG_STORES)
     list(APPEND _r2_mem_defs R2_STORE_WATCH=1)
 endif()
-if(R2_DECOMP)
+if(_r2_decomp)
     list(APPEND _r2_mem_defs R2_DECOMP=1)
 endif()
 target_compile_definitions(r2game PUBLIC ${_r2_mem_defs})

@@ -2,12 +2,16 @@
 
     decomp.py <decompilation> <gen dir of the release> [--files N] [--keep FILE] [--only FILE] [--clang CLANG]
 
-The decompilation is a separate folder (never part of this repository) with src/, include/, config/ and build/report.json.
-clang turns its C++ into LLVM's intermediate code for the console's processor; this program writes that as C++ functions
-with the recompiled ones' interface (`void f_XXXXXXXX(Ctx&)`): the same guest memory, stack and registers at calls, so
-hooks, save states, interrupts and functions that stay recompiled work with them unchanged.
+The decompilation is this repository's decomp/ (or another folder like it: src/, include/, config/, tools/). clang turns its
+C++ into LLVM's intermediate code for the console's processor; this program writes that as C++ functions with the
+recompiled ones' interface (`void f_XXXXXXXX(Ctx&)`): the same guest memory, stack and registers at calls, so hooks, save
+states, interrupts and functions that stay recompiled work with them unchanged.
+
+Needs Python 3.8 and a clang with the PowerPC target, with its c++filt.
 
 Reads  <gen>/interface.txt (r2recomp): which registers the recompiled code hands to each function and reads after it.
+       <gen>/main.dol (r2recomp): the game's program, from your disc.
+       config/grades.json of the decompilation: how each function did in its checker; only those that passed are used.
        config/statics*.txt and accepted.txt of the decompilation: where variables without a name are, functions read by hand.
 Writes <gen>/decomp_NN.cpp, <gen>/decomp.h (the functions replaced) and <gen>/decomp.txt (the ones kept, with the reason).
 """
@@ -18,6 +22,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -330,7 +335,8 @@ class Names:
                         self.once[unit, fn, var] = int(q[0].partition(':')[2], 16)
         except FileNotFoundError:
             pass
-        self.filt = os.path.join(os.path.dirname(clang), 'c++filt.exe' if os.name == 'nt' else 'c++filt')
+        self.filt = next((p for d in (os.path.dirname(shutil.which(clang) or clang), None) for n in ('c++filt', 'llvm-cxxfilt')
+                          for p in [shutil.which(n, path=d)] if p), None) or sys.exit('no c++filt or llvm-cxxfilt next to ' + clang)
 
     def learn(self, symbols):
         new = sorted(s for s in set(symbols) if s not in self.memo)
@@ -1316,11 +1322,13 @@ def main():
     ap.add_argument('--jobs', type=int, default=10)
     a = ap.parse_args()
     root = os.path.abspath(a.decomp)
+    if os.path.exists(os.path.join(a.gen, 'main.dol')):
+        os.environ.setdefault('RS2_DOL', os.path.abspath(os.path.join(a.gen, 'main.dol')))
     global DATA
     if a.test:
         DATA = 0x7E800000 + 0x400000 - DATA_MAX     # at the end of the test engine's room for our code
     names = Names(root, a.clang)
-    from check import FLAGS
+    from cxx import FLAGS
 
     # 1. compile
     out = os.path.join(a.gen, 'decomp_ir')
@@ -1383,7 +1391,7 @@ def main():
     if a.only:
         with open(a.only) as f:
             only = {int(x, 16) for x in f.read().split()}
-    with open(os.path.join(root, 'build', 'report.json')) as f:
+    with open(os.path.join(root, 'config', 'grades.json'), encoding='utf-8') as f:
         report = json.load(f)
     us = {u: Unit(u, t, names, ctl) for u, t in zip(units, texts)}
     names.learn([s for u in us.values() for s in u.symbols()])
