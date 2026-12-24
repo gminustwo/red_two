@@ -20,7 +20,7 @@ start it and choose your disc image (`.iso`, `.gcm`, `.ciso`, `.rvz` or `.wia`, 
 launcher's disc page: type or paste its path, pick it in the file dialog, or find it in the
 built-in browser (controller-friendly). Red Two remembers it; one next to the program is also
 found by itself.
-Since 1.6.1 the downloads run the USA disc's game code almost entirely from a decompilation (C++ written from
+Since 1.7.0 the downloads run the USA disc's game code almost entirely from a decompilation (C++ written from
 the game's code, not part of this repository), the other discs' from the recompiler.
 Or build Red Two yourself (below): the build recompiles the game from your disc. The Windows zip
 is portable (everything of yours stays in its `user` folder) and brings the Visual C++ runtime
