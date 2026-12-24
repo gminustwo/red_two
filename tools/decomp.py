@@ -1,6 +1,6 @@
 """Builds the game's functions from a decompilation instead of from its machine code.
 
-    decomp.py <decompilation> <gen dir of the release> [--files N] [--without FILE] [--clang CLANG]
+    decomp.py <decompilation> <gen dir of the release> [--files N] [--keep FILE] [--only FILE] [--clang CLANG]
 
 The decompilation is a separate folder (never part of this repository) with src/, include/, config/ and build/report.json.
 clang turns its C++ into LLVM's intermediate code for the console's processor; this program writes that as C++ functions
@@ -8,6 +8,7 @@ with the recompiled ones' interface (`void f_XXXXXXXX(Ctx&)`): the same guest me
 hooks, save states, interrupts and functions that stay recompiled work with them unchanged.
 
 Reads  <gen>/interface.txt (r2recomp): which registers the recompiled code hands to each function and reads after it.
+       config/statics*.txt and accepted.txt of the decompilation: where variables without a name are, functions read by hand.
 Writes <gen>/decomp_NN.cpp, <gen>/decomp.h (the functions replaced) and <gen>/decomp.txt (the ones kept, with the reason).
 """
 import argparse
@@ -311,6 +312,24 @@ class Names:
                         self.guessed.add(int(at, 16))
         except FileNotFoundError:
             pass
+        # Those found by reading the game's code. After the name: once:<address> for a static that the game sets the first
+        # time its function runs (the address of the byte that says so), registers for one the game keeps in registers.
+        self.once, self.registers = {}, set()
+        try:
+            with open(os.path.join(root, 'config', 'statics_hand.txt'), encoding='utf-8') as f:
+                for ln in f:
+                    at, unit, fn, var, *q = ln.partition('#')[0].split() or [''] * 4
+                    if not at:
+                        continue
+                    if q == ['registers']:
+                        self.registers.add((unit, var))
+                        continue
+                    self.statics[unit, fn, var] = int(at, 16)
+                    self.guessed.discard(int(at, 16))
+                    if q:
+                        self.once[unit, fn, var] = int(q[0].partition(':')[2], 16)
+        except FileNotFoundError:
+            pass
         self.filt = os.path.join(os.path.dirname(clang), 'c++filt.exe' if os.name == 'nt' else 'c++filt')
 
     def learn(self, symbols):
@@ -352,6 +371,8 @@ class Fn:
         self.frame, self.area, self.calls, self.slots = 0, 0, False, 0
         self.careful = unit.careful
         self.needs = set()      # functions of the unit called natively
+        self.sites = None
+        self.save = None        # where a function with a variable number of arguments keeps the registers it got
 
     # -- values
     def name(self, v):
@@ -514,7 +535,7 @@ class Fn:
         return o
 
     def call(self, dst, s):
-        s = re.sub(r'^(?:tail |musttail |notail )?call ', '', s)
+        s = re.sub(r'/\*.*?\*/ ?', '', re.sub(r'^(?:tail |musttail |notail )?call ', '', s))
         m = re.search(r'(?:@|%)' + NAME + r'\(|asm ', s)
         if 'asm ' in s:
             a = re.search(r'asm (?:sideeffect )?"(mftbu?) \$0"', s)
@@ -565,7 +586,7 @@ class Fn:
             if g is not None and (a is None or self.u.native(a)) and not g['variadic']:
                 self.needs.add(n)
                 x = f'{self.u.symbol(n)}(c{"".join(", " + v for _, v in vals)})'
-                self.out.append(f'c.lr = {self.u.here(self.f):#x}u;')
+                self.out.append(f'c.lr = {self.after(a):#x}u;')
                 if dst and ret != 'void':
                     self.set(dst, ret, x)
                 else:
@@ -583,7 +604,7 @@ class Fn:
         else:
             go = f'callPtr(c, {self.val(callee, "ptr")});'
         self.out += self.pass_args(vals, variadic)
-        self.out.append(f'c.lr = {self.u.here(self.f):#x}u; {go}')
+        self.out.append(f'c.lr = {self.after(a if callee[0] == "@" else None):#x}u; {go}')
         if dst and ret != 'void':
             if ret in ('float', 'double'):
                 self.set(dst, ret, f'{ret}(c.f[1])')
@@ -591,6 +612,34 @@ class Fn:
                 self.set(dst, ret, '(u64(c.r[3]) << 32 | c.r[4])')
             else:
                 self.set(dst, ret, wrap('c.r[3]', ret) if ret != 'ptr' else 'c.r[3]')
+
+    def after(self, a):
+        """The address a call of the function at a returns to in the game (None: a call through a pointer): some hooks tell
+        callers apart by it. Where our code has fewer or more such calls than the game, the first one's."""
+        at, g = self.u.names.at(self.f['name']), self.u.names.game
+        if at is None:
+            return self.u.here(self.f)
+        if self.sites is None:
+            self.sites, self.mine = {}, collections.Counter()
+            for i in range(at, at + g.size[at], 4):
+                w = g.word(i)
+                if w >> 26 == 18 and w & 1:
+                    to = i + (w & 0x3FFFFFC) - ((w & 0x2000000) << 1)
+                    self.sites.setdefault(to & 0xFFFFFFFF, []).append(i + 4)
+                elif w >> 26 == 19 and w & 1:
+                    self.sites.setdefault(None, []).append(i + 4)
+            self.ours = collections.Counter()
+            for ln in self.f['body']:
+                if re.search(r'(?:^|= |\s)(?:tail |musttail |notail )?call ', ln):
+                    m = re.search(r'(@|%)(' + NAME + r')\(', ln)
+                    if m and not m[2].startswith('llvm.'):
+                        n = m[2].strip('"')
+                        self.ours[self.u.names.at(self.u.m.alias.get(n, n)) if m[1] == '@' else None] += 1
+        there = self.sites.get(a)
+        if not there:
+            return self.u.here(self.f)
+        k, self.mine[a] = self.mine[a], self.mine[a] + 1
+        return there[k if self.ours[a] == len(there) and k < len(there) else 0]
 
     def reserve(self, n, align):
         """Room in the function's frame: an expression for its address"""
@@ -600,6 +649,8 @@ class Fn:
 
     def intrinsic(self, dst, ret, n, args):
         base = n.split('.')[0]
+        if base == 'va_end':
+            return
         v = [self.val(x, t) if t != 'metadata' else '' for t, x, _ in args] if base not in ('lifetime', 'assume', 'fake', 'experimental') else []
         t = args[0][0] if args else ret
         if base in ('lifetime', 'assume', 'fake', 'experimental'):
@@ -639,6 +690,23 @@ class Fn:
             self.set(dst, t, f'{ctype(t)}(__builtin_elementwise_add_sat({ctype(t)}({v[0]}), {ctype(t)}({v[1]})))')
         elif n.startswith('usub.sat'):
             self.set(dst, t, f'({v[0]} > {v[1]} ? {wrap(f"{v[0]} - {v[1]}", t)} : 0)')
+        elif base == 'is' and n.startswith('is.fpclass'):
+            bits, sign, zero = ('fbits', 0x80000000, '0u') if t == 'float' else ('dbits', 1 << 63, '0ull')
+            is_ = {0x40: f'{bits}({v[0]}) == {zero}', 0x20: f'{bits}({v[0]}) == {sign:#x}u', 0x60: f'{v[0]} == 0',
+                   3: f'{v[0]} != {v[0]}'}.get(self.const(args[1][1], 'i32'))
+            if not is_:
+                raise Skip('intrinsic ' + n)
+            self.set(dst, 'i1', is_)
+        elif base == 'frameaddress' and v[0] in ('0', '0u'):
+            self.set(dst, 'ptr', 'c.r[1]')
+        elif base == 'va_start':
+            g, f, off = self.named
+            _, a = self.place(args[0][1])
+            self.out.append(f'stD8(m, {a}, {g}u); stD8(m, u32({a} + 1u), {f}u); stD32(m, u32({a} + 4u), VARARGS + {off}u); stD32(m, u32({a} + 8u), {self.save});')
+        elif base == 'va_end':
+            return
+        elif base == 'va_copy':
+            self.out.append(f'copyTo<12>(m, {v[0]}, {v[1]});')
         elif n == 'ppc.frsqrte':
             self.set(dst, 'double', f'frsqrte({v[0]})')
         elif n == 'ppc.fres':
@@ -752,7 +820,7 @@ class Fn:
         elif moves:
             o += [f'const {ctype(t)} t{i}_ = {x};' for i, (p, t, x) in enumerate(moves)]
             o += [f'{self.name(p)} = t{i}_;' for i, (p, t, x) in enumerate(moves)]
-        if self.order[dst] <= self.order[src]:
+        if self.order[dst] <= self.order[src] and self.u.names.at(self.f['name']) not in self.u.ctl.quiet:
             o.append(f'poll(c, {self.u.here(self.f):#x}u);')
             self.calls = True
         o.append(f'goto {self.label(dst)};')
@@ -879,8 +947,6 @@ class Fn:
 
     def translate(self):
         f, self.big = self.f, 0
-        if f['variadic']:
-            raise Skip('takes a variable number of arguments')
         params = []
         for i, (t, n, rest) in enumerate(f['params']):
             ctype(t)
@@ -905,6 +971,28 @@ class Fn:
                 else:
                     cur[1].append(s)
         self.order = {b: i for i, (b, _) in enumerate(blocks)}
+        first_do = []
+        if f['variadic']:
+            g, fl, off = 0, 0, 8
+            for t, _, _ in f['params']:
+                if t in ('float', 'double'):
+                    fl += 1
+                elif t == 'i64' or g >= 8 or fl >= 8:
+                    raise Skip('takes a variable number of arguments after odd ones')
+                else:
+                    g += 1
+            self.named, self.save = (g, fl, off), f'u32({self.reserve(96, 8)})'
+            first_do += [f'for (u32 i = 0; i < 8; i++) stD32(m, u32({self.save} + i * 4), c.r[3 + i]);',
+                         f'if (c.cr[1] & 2) for (u32 i = 0; i < 8; i++) stD64(m, u32({self.save} + 32 + i * 8), dbits(c.f[1 + i]));']
+        for n in sorted(set(re.findall(r'@(' + NAME + r')', '\n'.join(f['body'])))):
+            n = n.strip('"')
+            once = self.u.once(n)
+            if once:
+                g, at = self.u.m.globals[n], self.u.address(n)
+                self.block, self.out = '', []
+                self.store(g['type'], take_value(g['init'])[0], str(at))
+                k = self.place(str(once))[0]
+                first_do.append(f'if (!ld{k}8(m, {once:#x}u)) {{ st{k}8(m, {once:#x}u, 1); {" ".join(self.out)} }}')
         self.phis = {}
         for b, code in blocks:
             for ln in code:
@@ -938,11 +1026,15 @@ class Fn:
                 by.setdefault(ctype(t), []).append(self.name(v))
         o += [f'{t} {", ".join(x + " = {}" for x in vs)};' for t, vs in by.items()]
         leave = f'c.r[1] = sp + {size}u' if size else '(void)0'
+        for r, i in self.u.ctl.shown.get(self.u.names.at(f['name']), ()):     # a hook looks at a register of its caller's
+            o.append(f'const u32 r{r}_ = c.r[{r}]; c.r[{r}] = {params[i][1]};')
+            leave += f'; c.r[{r}] = r{r}_'
+        o += [ln.replace('LOCALS', f'{8 + room}u') for ln in first_do]
         used = set(re.findall(r'goto (B_\w+);', '\n'.join('\n'.join(x) for _, x in text)))
         for b, code in text:
             if self.label(b) in used:
                 o.append(self.label(b) + ':;')
-            o += [ln.replace('LOCALS', f'{8 + room}u').replace('LEAVE', leave) for ln in code]
+            o += [ln.replace('LOCALS', f'{8 + room}u').replace('LEAVE', leave).replace('VARARGS', f'sp + {size}u') for ln in code]
         ret = 'void' if f['ret'] == 'void' else ctype(f['ret'])
         sig = f'static {ret} {self.u.symbol(f["name"])}(Ctx& __restrict c{"".join(f", {ctype(t)} {n}" for t, n in params)})'
         return sig, sig + ' {\n    u8* const m = g_base; (void)m;\n' + ''.join(f'    {x}\n' for x in o) + '}\n'
@@ -994,8 +1086,8 @@ class Fn:
 
 
 def special(game, at):
-    """Instructions that C++ has no words for (the locked cache's transfers, quantizers, interrupts, page tables). The
-    decompilation has them in blocks only the game's compiler sees, so clang would leave them out without a word."""
+    """Instructions that C++ has no words for (the locked cache's transfers, quantizers, interrupts, page tables). Where the
+    decompilation has them in blocks only the game's compiler sees, clang leaves them out without a word."""
     out = set()
     for i in range(0, game.size[at], 4):
         w = game.word(at + i)
@@ -1009,14 +1101,36 @@ def special(game, at):
             out.add('dcbz_l')
         elif op == 19 and x == 50:
             out.add('rfi')
-    return ', '.join(sorted(out))
+    return out
+
+
+def special_ours(unit, n, seen=None):
+    """The same in our function: by itself, or by a small function of the library it calls for it."""
+    seen = set() if seen is None else seen
+    out, g = set(), unit.names.game
+    if n in seen or n not in unit.m.fns:
+        return out
+    seen.add(n)
+    text = '\n'.join(unit.m.fns[n]['body'])
+    out |= {f'{a} {b}' for a, b in re.findall(r'@llvm\.ppc\.(m[ft]spr)\.i32\(i32 (?:noundef )?(\d+)', text)}
+    out |= set(re.findall(r'@llvm\.ppc\.(m[ft]msr)\b', text))
+    if '@_Z5tlbiePKv(' in text:
+        out.add('tlbie')
+    for x in set(re.findall(r'@(' + NAME + r')\(', text)):
+        x = unit.m.alias.get(x.strip('"'), x.strip('"'))
+        a = unit.names.at(x)
+        if a is None:
+            out |= special_ours(unit, x, seen)
+        elif g.size.get(a, 999) <= 40:
+            out |= special(g, a)
+    return out
 
 
 # ---- one unit --------------------------------------------------------------------------------------------------------
 class Unit:
     def __init__(self, name, text, names, ctl):
         self.name, self.m, self.names, self.ctl = name, Module(text), names, ctl
-        self.known, self.double, self.right = ctl.known, ctl.double, {}
+        self.known, self.double, self.right, self.keys = ctl.known, ctl.double, {}, {}
         self.careful = name.startswith(('Sdk/', 'Musyx/', 'System/'))
         self.tag = 'u' + hashlib.md5(name.encode()).hexdigest()[:6]
 
@@ -1025,7 +1139,9 @@ class Unit:
 
     def native(self, a):
         """Whether a call inside the unit may go straight to our function: no hook, and it isn't kept recompiled."""
-        return not self.ctl.test and a not in self.ctl.hooked and self.ctl.owner.get(a) == self.name
+        if self.ctl.test and not any(u == self.name for u, _ in self.names.registers):
+            return False        # (the tests let the game's own run, but those know nothing of a variable it has in registers)
+        return a not in self.ctl.hooked and self.ctl.owner.get(a) == self.name
 
     def symbol(self, n):
         a = self.names.at(n)
@@ -1043,6 +1159,8 @@ class Unit:
                 has.add((at + i + (w & 0x3FFFFFC) - ((w & 0x2000000) << 1)) & 0xFFFFFFFF)
         ours = {self.names.at(self.m.alias.get(x, x)) for ln in f['body'] for x in re.findall(r'@(' + NAME + r')\(', ln)}
         left = has - ours - set(g.helpers)
+        if len(left) != 1:      # the game's own operators, by name
+            left = {a for a in left if g.name(a) == ('MemNew' if n == '_Znwm' else '__dl')}
         return left.pop() if len(left) == 1 else None
 
     def here(self, f):
@@ -1062,8 +1180,16 @@ class Unit:
         g = self.m.globals.get(n)
         if g is None:
             raise Skip('no address for ' + n)
+        if (self.name, re.sub(r'^_ZL\d+', '', n)) in self.names.registers:
+            users = [self.names.at(f) for f, x in self.m.fns.items() if re.search(r'@' + re.escape(n) + r'(?![\w.$])', '\n'.join(x['body']))]
+            left = [x for x in users if x is not None and self.ctl.owner.get(x) != self.name]
+            if left:
+                raise Skip(f'the game hands {n} over in registers, and {left[0]:08X} stays recompiled')
+            return self.ctl.data.place(self, n, g, True)
         a = self.static(n)
         if a is not None:
+            if self.once(n):
+                return a
             if not g['external'] and n not in self.right:
                 try:
                     b = self.ctl.data.pack(self, g['type'], g['init'])
@@ -1081,16 +1207,24 @@ class Unit:
             raise Skip('variable the game does not have: ' + n)
         return self.ctl.data.place(self, n, g)
 
+    def key(self, n):
+        """(file, function or -, variable)"""
+        if n not in self.keys:
+            m = re.fullmatch(r'_Z(?:GV)?ZL?(?:N?)(.*)E(\d+)(\w+?)', n)
+            if m:       # (the byte that says whether a static of a function has its value yet)
+                fn = self.names.plain(self.names.demangle(re.sub(r'^_Z(GV)?Z', '_Z', n.rsplit('E', 1)[0])))
+                self.keys[n] = self.name, fn, m[3][:int(m[2])] + ('!set' if n.startswith('_ZGV') else '')
+            else:
+                m = re.fullmatch(r'_ZL(\d+)(\w+)', n)
+                self.keys[n] = self.name, '-', m[2][:int(m[1])] if m else n
+        return self.keys[n]
+
     def static(self, n):
         """Where the game keeps a variable that has no name there."""
-        m = re.fullmatch(r'_ZZL?(?:N?)(.*)E(\d+)(\w+?)', n)
-        if m:
-            fn = self.names.plain(self.names.demangle(n.rsplit('E', 1)[0].replace('_ZZ', '_Z', 1)))
-            size = int(m[2])
-            return self.names.statics.get((self.name, fn, m[3][:size]))
-        m = re.fullmatch(r'_ZL(\d+)(\w+)', n)
-        var = m[2][:int(m[1])] if m else n
-        return self.names.statics.get((self.name, '-', var))
+        return self.names.statics.get(self.key(n))
+
+    def once(self, n):
+        return self.names.once.get(self.key(n)) if n in self.m.globals else None
 
 
 class Data:
@@ -1099,11 +1233,11 @@ class Data:
     def __init__(self):
         self.at, self.bytes, self.same, self.busy = {}, bytearray(), {}, []
 
-    def place(self, unit, n, g):
+    def place(self, unit, n, g, own=False):
         key = (unit.name, n)
         if key not in self.at:
             b = self.pack(unit, g['type'], g['init'])
-            k = (bytes(b), g['align'])
+            k = key if own else (bytes(b), g['align'])
             if k not in self.same:
                 while len(self.bytes) % max(g['align'], 4):
                     self.bytes.append(0)
@@ -1214,6 +1348,7 @@ def main():
     ctl = Control()
     ctl.test = bool(a.test)
     ctl.data, ctl.owner, ctl.hooked, ctl.known, ctl.double, ctl.iface, ctl.reads = Data(), {}, set(), set(), set(), {}, []
+    ctl.quiet, ctl.shown = set(), {}
     kept = {}
     with open(os.path.join(a.gen, 'interface.txt')) as f:
         for ln in f:
@@ -1228,6 +1363,8 @@ def main():
                 ctl.hooked.add(at)
             if 's' in w[1]:
                 ctl.double.add(at)
+            if 'n' in w[1]:
+                ctl.quiet.add(at)
             if 'k' in w[1]:
                 kept[at] = 'the hook list names a place in it'
     starts = sorted(ctl.known)
@@ -1237,6 +1374,10 @@ def main():
             ln, _, why = ln.partition('#')
             if ln.strip():
                 x = int(ln.split()[0], 16)
+                shows = re.findall(r'r(\d+)=(\d+)', ln)      # it goes, but shows a hook a parameter in this register
+                if shows:
+                    ctl.shown[starts[bisect.bisect_right(starts, x) - 1]] = [(int(r), int(i)) for r, i in shows]
+                    continue
                 kept[starts[bisect.bisect_right(starts, x) - 1]] = why.strip() or note
     only = None
     if a.only:
@@ -1266,6 +1407,12 @@ def main():
                 if at not in best or k < best[at][0]:
                     best[at] = (k, u)
             grade.setdefault(at, set()).add(g)
+    path = os.path.join(root, 'config', 'accepted.txt')      # reached only in part by the checker, but read against the game's code
+    for ln in open(path, encoding='utf-8') if os.path.exists(path) else ():
+        at = int(ln.split()[0], 16) if ln[:1] not in '#\r\n' else 0
+        for u, rows in report.items():
+            if at not in best and any(row[0] == at for row in rows):
+                best[at] = (len(GOOD), u)
     where = {}
     for u, unit in us.items():
         mine = [names.at(n) for n in unit.m.fns if names.at(n)]
@@ -1277,8 +1424,8 @@ def main():
     for at, places in sorted(where.items()):
         if at not in ctl.known:
             kept[at] = 'the recompiler does not know it'
-        elif special(names.game, at):
-            kept[at] = 'the processor itself: ' + special(names.game, at)
+        elif special(names.game, at) - set().union(*(special_ours(us[u], n) for u, n in places)):
+            kept[at] = 'the processor itself: ' + ', '.join(sorted(special(names.game, at) - set().union(*(special_ours(us[u], n) for u, n in places))))
         elif at in ctl.double:
             kept[at] = 'returns twice'
         elif at not in best:

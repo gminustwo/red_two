@@ -823,7 +823,7 @@ bool Emitter::write(const std::string& outDir, int files) {
         if (!writeFile(outDir + "/funcs.h", h)) return false;
     }
     // what the functions hand to each other, for tools/decomp.py: address, kind (h hooked, s returns
-    // twice, k a hook names a place inside), the registers read from the caller (GPRs, FPRs)
+    // twice, k a hook names a place inside, n no interrupts in its loop), the registers read from the caller (GPRs, FPRs)
     {
         std::string t;
         for (auto* f : list) {
@@ -831,9 +831,9 @@ bool Emitter::write(const std::string& outDir, int files) {
             std::string kind = "-";
             if (cfg_.hooks.count(f->entry)) kind += 'h';
             if (cfg_.saveCtx.count(f->entry)) kind += 's';
-            for (auto* places : {&cfg_.idleLoops, &cfg_.noPollLoops, &cfg_.extraEntries})
+            for (auto& [places, k] : {std::pair{&cfg_.idleLoops, 'k'}, std::pair{&cfg_.noPollLoops, 'n'}, std::pair{&cfg_.extraEntries, 'k'}})
                 for (u32 a : *places)
-                    if (std::binary_search(f->insns.begin(), f->insns.end(), a)) kind += 'k';
+                    if (std::binary_search(f->insns.begin(), f->insns.end(), a)) kind += k;
             const RegSet in = fi.in - fi.inWeak;
             t += fmt("%08X %s %08X %08X\n", f->entry, kind.c_str(), in.g, in.f);
             // and what each function reads after a call: > callee, GPRs, FPRs
