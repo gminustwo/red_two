@@ -73,6 +73,7 @@
 7FD02BE8 7FD03234 # code 7FD02BE8+0 -> 7FD03234+0 (unique, same); MawShieldCoreDraw
 7FD02CC0 7FD0330C # code 7FD02CC0+0 -> 7FD0330C+0 (unique, same); MawShieldPanelHit
 7FD02EC0 7FD0350C # code 7FD02EC0+0 -> 7FD0350C+0 (unique, same); MawShieldCollide
+7FD29584 7FD29BF4 # code 7FD29584+0 -> 7FD29BF4+0 (order-diff, aligned 0.99); FrustumSet
 7FD345CC 7FD34CA0 # code 7FD345CC+0 -> 7FD34CA0+0 (unique, same); DitherStrength
 7FD3E418 7FD3EAEC # code 7FD3E418+0 -> 7FD3EAEC+0 (unique, same); coop_menu.cpp hle_game.cpp
 7FD3E9B8 7FD3F08C # code 7FD3E9B8+0 -> 7FD3F08C+0 (unique, same); hle_game.cpp
