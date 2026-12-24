@@ -78,6 +78,8 @@ hle     SceneSkipAllowed
 hle     CameraSetup
 # Widescreen: CameraSetup's horizontal fov stops at 90 degrees (the cockpit's terrain at 2.13:1)
 hle     CameraHFovAtan
+# Widescreen: the planes that single pieces (a walker's feet) are checked against, in letterboxed cutscenes
+hle     FrustumSet
 # Widescreen: HUD cameras (the radar globe) build projections from the aspect their objects
 # copied when the mission started; after a resize that one is stale
 hle     MTXPerspective

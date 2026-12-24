@@ -628,6 +628,8 @@ void hle_MTXPerspective(Ctx& c) {
     ORIG(MTXPerspective)(c);
 }
 
+static bool letterboxed(u32 lines) { return lines && lines < 408; }
+
 void hle_CameraSetup(Ctx& c) {
     double aspect = c.f[1];
     const double fov = c.f[2];
@@ -671,7 +673,7 @@ void hle_CameraSetup(Ctx& c) {
     const bool widened = std::abs(aspect - display) < 0.002;
     const u32 lines = viXfbLines();
     const double k = widened ? 1.0 : display * 0.75;
-    const double v = !widened && lines && lines < 408 ? 480.0 / lines : 1.0, r = k / v;
+    const double v = !widened && letterboxed(lines) ? 480.0 / lines : 1.0, r = k / v;
     static const double sceneMargin = [] {
         const char* e = getenv("R2_CULL_MARGIN");
         return e ? std::clamp(atof(e), 1.0, 20.0) : kSceneMargin;
@@ -731,6 +733,37 @@ void hle_CameraSetup(Ctx& c) {
     c.r[4] = view + 0xA4;
     c.r[5] = view + 0xE4;
     dispatch(c, GA(0x7FC14B8Cu));
+}
+
+// FrustumSet (0x7FD29584; frustum r3, projection r4, near f1, far f2). Besides the camera's volume,
+// which decides on whole objects, the game keeps the view as planes in the camera's own space for
+// what it checks piece by piece: each mesh of a model (FrustumSeesMesh), lights, laser bolts,
+// shadows and terrain tiles. It makes them from the camera's aspect and fov, which in a letterboxed
+// frame stay the game's own (above) while Aurora opens the picture: the walkers in Hoth's opening
+// lost the feet that were below the original frame (issue #114; cinematic bars off, at 16:9; on
+// displays wider than 2.105 the pieces past the sides). So the planes are opened as the picture is.
+// Full frames need nothing: their projection is the widened one already.
+// R2_PART_MARGIN=<f> opens them f times more, for tests (0: the game's own planes).
+void hle_FrustumSet(Ctx& c) {
+    static const double margin = [] {
+        const char* e = getenv("R2_PART_MARGIN");
+        return envFlag("R2_GAME_CULLING") ? 0.0 : e ? std::clamp(atof(e), 0.0, 20.0) : 1.0;
+    }();
+    const double display = s_displayAspect.load(std::memory_order_relaxed);
+    const u32 lines = viXfbLines(), atX = c.r[4], atY = c.r[4] + 20;  // [0][0] and [1][1]
+    const u32 x = rd32(atX), y = rd32(atY);
+    const double scaleX = s2d(x), scaleY = s2d(y);
+    if (margin == 0.0 || display < 4.0 / 3.0 + 0.01 || !letterboxed(lines) || !(scaleX > 0.0 && scaleY > 0.0) ||
+        std::abs(scaleY / scaleX - display) < 0.002) {
+        ORIG(FrustumSet)(c);
+        return;
+    }
+    const double r = display * 0.75 / (480.0 / lines);
+    wr32(atX, d2s(scaleX / (std::max(1.0, r) * margin)));
+    wr32(atY, d2s(scaleY / (std::max(1.0, 1.0 / r) * margin)));
+    ORIG(FrustumSet)(c);
+    wr32(atX, x);
+    wr32(atY, y);
 }
 
 // The terrain's span array. TerrainSetup (0x7FD89210) allocates it at a mission's start with
