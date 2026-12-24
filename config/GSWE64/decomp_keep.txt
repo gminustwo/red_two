@@ -1,0 +1,12 @@
+# Functions that stay recompiled when the game is built from a decompilation (tools/decomp.py).
+# Any address in the function  # why
+#
+# hle_HeapAlloc and hle_HeapFree tell the terrain's tables apart by the exact place they are called from
+7FD893E8  # a hook looks for this return address (terrain span array, tile records and places)
+7FD8A3C8  # the same (heightmap rows)
+7FD8A308  # the same (heightmap rows)
+7FD8AA58  # the same (visible-tile list)
+7FC14894  # the same (tile queue)
+7FC03BDC  # hle_GameFrameDelta: the boot screen's call
+7FD71568  # hle_MovieUpdate: the documentary screen's call; it also reads that function's r31
+7FD712A4  # hle_MovieEndDraw: the same screen

@@ -1307,6 +1307,11 @@ int main(int argc, char** argv) {
     diagStart();  // stall reports and perf lines in the log (profiler.cpp)
     s_t0Tb = tbNow();
     if (!memInit()) fatal("could not reserve the guest address space");
+#ifdef R2_DECOMP
+    if (g_decompDataSize > kDecompDataSize) fatal("the decompilation's constants do not fit");
+    memcpy(g_base + kDecompData, g_decompData, g_decompDataSize);
+    logf("session", "game code: %u functions from the decompilation, the rest recompiled", g_decompFunctions);
+#endif
     // The disc: --disc, else the one chosen in the launcher before (setting disc_path), else the
     // usual places (findDisc: next to the program, the user folder, ...). None, or one that is not
     // Rogue Leader (USA, revision 0): the launcher (gfx::init) asks for it before anything boots.
