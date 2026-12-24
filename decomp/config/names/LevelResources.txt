@@ -1,0 +1,8 @@
+7FC21F58 LevelLoadKind  # the resources a kind needs, once
+7FC22374 LevelUnloadKinds
+7FC224F0 LevelGroupInit  # a level object that makes one of five others at a time
+7FC225CC LevelGroupSpawn  # (group, which or -1 for a random one)
+7FC22784 LevelFindAnimation  # (model's name, size): the resource with _an behind the name
+7FC227D0 LevelResetKinds
+7FC22804 LevelUnloadAllKinds
+7FDEE270 gKindsLoaded

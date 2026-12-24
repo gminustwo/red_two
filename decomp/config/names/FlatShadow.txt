@@ -1,0 +1,11 @@
+# The ground under a shadow; shadows laid on a level floor as a square with a texture (src/Engine/ShadowGround.cpp, FlatShadow.cpp)
+7FD3D15C ShadowFindGround
+7FD3D2F8 ShadowOnGround          # gives it to the renderer's list of pictures on the ground
+7FD3D3D8 FlatShadowSetMatrix
+7FD3D488 FlatShadowInSight       # two opposite corners on the floor; the sphere around them
+7FD3D674 FlatShadowsStart
+7FD3D838 FlatShadowDraw          # one quad at a height
+7FD3DB08 FlatShadowNew
+7FD3DBDC FlatShadowDelete
+7FD3DC1C FlatShadowRender
+7FD3DE28 FlatShadowSetMaterial

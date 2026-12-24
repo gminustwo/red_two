@@ -1,0 +1,31 @@
+# The graphics library's own functions and variables behind GXInit. Those that GX.hpp declares keep their numbers there
+80095B60 gGx                    # GXInit sets everything through it
+80031CFC GXSendVertexSpecs      # counts of colors, normals and texture coordinates to 0x1008
+8003218C GXSendVertexParts      # commands 0x50 and 0x60
+8003269C GXSendVertexFormats    # commands 0x70, 0x80, 0x90
+80032ED4 GXTokenInterrupt       # handler 18
+80032FA0 GXDrawDoneInterrupt    # handler 19
+800966B0 gGxTokenCallback
+800966B4 gGxDrawDoneCallback
+800966B8 gGxDrawDone
+800966BC gGxDrawDoneQueue
+8003320C GXSendEmptyVertices    # only zeros
+80033438 GXSendGenMode
+800349AC GXTileShifts           # 8 by 8, 8 by 4 or 4 by 4 pixels
+80034B6C GXCountTiles
+80035974 GXSendTexSize
+80035A40 GXSendTexSizes
+800361D4 GXSendIndirectMask     # the textures that only move others
+80095B68 sColorSizes
+80095B6C sTexCoordSizes
+80095B70 sPositionSizes
+80095B78 sTexMode0Ids
+80095B80 sTexMode1Ids
+80095B88 sTexImage0Ids
+80095B90 sTexImage1Ids
+80095B98 sTexImage2Ids
+80095BA0 sTexImage3Ids
+80095BA8 sTexTlutIds
+80095BB0 sMinFilterBits
+80066B58 sColorSource
+80066B80 sPixelKinds

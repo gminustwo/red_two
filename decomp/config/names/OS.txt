@@ -1,0 +1,110 @@
+# The console's OS library, named after its public interface. Names of functions that no header of it shows are ours.
+80027BA0 PPCMfmsr
+80027BA8 PPCMtmsr
+80027BB0 PPCMfhid0
+80027BB8 PPCMfl2cr
+80027BC0 PPCMtl2cr
+80027BC8 PPCMtdec                       # the decrementer: an exception when it goes below 0
+80027BEC PPCMfhid2
+80027BF4 PPCMthid2
+80027BFC PPCMfwpar
+80027C08 PPCMtwpar
+80027C10 OSGetConsoleType
+80027C38 OSInit                         # called by __start
+80027F14 OSInitExceptions               # copies the vectors and sets every handler to the default
+80028194 OSDebugIntegrator              # copied to 0x80000060 for a debugger
+800281B8 OSDebugJump                    # one bla into it
+800281BC OSSetExceptionHandler          # returns the old one
+800281D8 OSGetExceptionHandler
+800281EC OSExceptionVector              # copied to each vector
+80028244 OSExceptionVectorDebug         # inside it: replaced by OSDebugJump with a debugger
+80028254 OSExceptionVectorNumber        # inside it: li r3,number
+80028284 OSExceptionVectorEnd
+80028288 OSDefaultExceptionHandler
+800282DC OSInitPairedSingles            # HID2: paired singles and the locked cache's queue
+80028314 OSGetDIConfig                  # the drive's configuration byte
+80028328 OSInitAlarm
+80028374 OSCreateAlarm
+80028380 AlarmInsert                    # sorts one into the queue by time
+800285D0 OSSetAlarm
+80028638 OSSetAbsAlarm
+8002869C OSCancelAlarm
+800287B8 AlarmExpire                    # the decrementer ran out: calls the first alarm's handler
+800289C8 AlarmDecrementerException      # saves registers, goes on in AlarmExpire
+80028A14 CellInsert                     # sorts a block into a heap's free list, joining neighbors
+800290A4 OSInitAudioSystem              # starts the sound chip with a small program
+80029238 OSStopAudioSystem
+80029310 DCEnable
+80029354 DCFlushRange
+800293BC DCFlushRangeNoSync
+800293EC DCStoreRangeNoSync
+8002941C DCZeroRange
+80029484 ICFlashInvalidate
+80029494 ICEnable
+800294A8 LCSetUp                        # LCEnable without the interrupts
+800295AC LCDisable
+800295D4 LCLoadBlocks
+800295F8 LCStoreBlocks
+8002961C LCStoreData
+800296C8 LCQueueWait
+800296E0 L2GlobalInvalidate
+80029778 CacheMachineCheck              # the error handler for a failed locked cache transfer
+800298D8 OSInitCache
+800299CC OSLoadFpuRegisters
+80029AF0 OSSaveFpuRegisters
+8002A168 OSSwitchFpuContext             # handler of the FPU-unavailable exception
+8002A1EC OSInitContexts
+8002A2B4 OSPanic
+8002A3E0 OSSetErrorHandler
+8002A3FC OSUnhandledException
+8002A570 EXIUpdateInterruptMask
+8002A664 EXIImm
+8002A8C0 EXIImmEx
+8002A960 EXIDma
+8002AA4C EXISync
+8002AC54 EXIClearInterrupts
+8002AC9C EXISetExiCallback
+8002AD18 EXIProbe
+8002AE80 EXIProbeEx
+8002AEE0 EXIAttach
+8002AFC4 EXIDetach
+8002B080 EXISelect
+8002B1AC EXIDeselect
+8002B2BC EXIDeviceInterrupt
+8002B33C EXITransferInterrupt
+8002B530 EXIDetachInterrupt
+8002B5DC EXIInit
+8002B6E0 EXILock
+8002B7D4 EXIUnlock
+8002B8B0 EXIGetState
+8002B8C8 EXIGetID
+8002BB9C OSGetFontEncode
+8002BC40 OSSetInterruptHandler          # returns the old one
+8002BC5C OSGetInterruptHandler
+8002BC70 OSInitInterrupts
+8002BCE4 InterruptApplyMask             # writes one device's part of the mask, returns what is left to do
+8002BF94 OSMaskInterrupts               # both return the old mask
+8002C01C OSUnmaskInterrupts
+8002C0A4 InterruptDispatch
+8002C3C8 InterruptException             # saves registers, goes on in InterruptDispatch
+8002BC04 OSDisableInterruptsEnd         # inside it: from here on they are off
+8002C414 OSInitModules
+8002C630 OSJamMessage                   # to the front of the queue
+# Data
+80065CF8 gDspHello                      # a program for the sound chip
+800965F8 gOSBootInfo
+800965FC gOSDebugInfo
+80096600 gOSInitialized
+80096604 gOSExceptionHandlers
+80096608 gAlarmQueue
+80096610 gHeapDescriptors
+80096614 gNumHeapDescriptors
+80096618 gHeapArenaStart
+8009661C gHeapArenaEnd
+80096620 gArenaHi
+80096628 gInterruptHandlers
+80095B38 gCurrentHeap
+80095B40 gArenaLo
+80095B50 gFontEncode
+8008ECE0 gOSErrorHandlers
+8008ED20 gExi

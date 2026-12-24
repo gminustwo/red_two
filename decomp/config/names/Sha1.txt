@@ -1,0 +1,4 @@
+# SHA-1 by Steve Reid (public domain); PasscodeHash has its name from symbols.txt
+7FD7D514 Sha1Transform
+7FD7EE84 Sha1Update
+7FD7EF6C Sha1Final

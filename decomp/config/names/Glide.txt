@@ -1,0 +1,17 @@
+# A value that moves to another one in a given time, along one of nine curves
+7FC09C7C GlideUpdate             # (glide, seconds) -> the new value
+7FC09C7C fn_7FC09C7C
+7FC09E30 GlideStart              # (glide, from, to, seconds, curve, own function for curve 9)
+7FC09E30 fn_7FC09E30
+7FC09F18 GlideSetCurve
+7FC09FD8 CurveSquares
+7FC0A010 CurveRoot
+7FC0A030 CurveSquare
+7FC0A038 CurveSineIn
+7FC0A074 CurveCosine
+7FC0A0B8 CurveSine
+7FC0A0F0 CurveHalfSines
+7FC0A150 CurveLinear
+7FC0A154 GlideJump               # (glide, 0 to 1): there at once
+7FC0A194 GlideTimeLeft           # -> seconds
+7FC0A1BC GlideWay                # -> how much of the way is behind it

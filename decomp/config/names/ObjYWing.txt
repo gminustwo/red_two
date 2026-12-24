@@ -1,0 +1,21 @@
+# The Y-wing that others fly, OBJyWing in the game's type information. Its table: 7FDD2B38
+7FD05FC0 ObjYWingUpdate
+7FD06084 ObjYWingDraw
+7FD06230 ObjYWingDrawPilot
+7FD062EC ObjYWingUpdateAsleep
+7FD06388 ObjYWingSceneCue
+7FD0647C ObjYWingPoseDetailed    # nothing; the X-wing and the B-wing move the wings of theirs
+7FD06480 ObjYWingSetDetailed     # another model with a pilot, for scenes
+7FD0652C ObjYWingDrawCallback
+7FD0655C ObjYWingFireIon
+7FD065F0 ObjYWingFire
+7FD066E4 ObjYWingDropBomb         # called by WingmenUpdate
+7FD06790 ObjYWingGlowStart       # (glow, object, which bones)
+7FD067BC ObjYWingGlowBones
+7FD067D4 ObjYWingFlamesBones
+7FD067EC ObjYWingFlamesStart
+7FD06824 ObjYWingDelete
+7FD94BD4 ObjYWingNew             # these come from the same file, but the linker put them elsewhere
+7FD94CD4 ObjYWingInit            # (object, level object)
+7FD94D00 ObjYWingSetUp           # (object, model info, level object)
+7FD94EE8 ObjYWingDestroy         # +0x50 of its table

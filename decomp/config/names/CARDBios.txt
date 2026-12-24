@@ -1,0 +1,27 @@
+# The console's memory card library. Its public functions are in MemoryCard.txt; the other names are ours.
+800907E0 gCards                         # one CARDControl for each slot
+800909F0 gCardAnyDisk                   # stands for the disc when all files may be opened
+800968A0 gCardDisk                      # the disc whose files may be opened
+800671E8 gCardReset                     # unmounts both cards
+80041DE8 CARDDefaultCallback            # does nothing
+80041DEC CARDSyncCallback               # wakes the thread in CARDSync
+80041E20 CARDPulledOut
+80041EEC CARDExiInterrupt               # the card has erased or written: checks its status, tries again
+80042004 CardTransferred                # the end of a transfer by DMA
+800420AC CARDBusFree                    # somebody else has let go of the bus
+80042130 CARDReadId
+8004223C CARDEnableInterrupt
+800422FC CARDReadStatus
+800423EC CARDClearStatus
+80042498 CardTooLate                    # the alarm set for erasing and writing
+8004253C CardRetry                      # sends the last command again
+80042768 CardUnlocked                   # goes on with a command that had to wait for the bus
+80042878 CardStart                      # takes the bus and sets the alarm
+80042A18 CARDReadSegment                # 512 bytes
+80042B50 CARDWritePage                  # 128 bytes
+80042C70 CARDEraseSector
+80042DDC CARDSetDisk
+80042DF8 CARDGetControl
+80042EA8 CARDPutControl
+80043018 CARDSync
+800430B0 CARDReset

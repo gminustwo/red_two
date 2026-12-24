@@ -1,0 +1,3 @@
+# The mission scripts' runner (ScriptRun and ScriptRunPerFrame are in symbols.txt)
+7FDF4680 gPerFrame               # up to 32 scripts that run once a frame: script, object, whether triggers stay enabled
+80095F04 gNumPerFrame            # how many; fn_7FC96B78 sets it to 0

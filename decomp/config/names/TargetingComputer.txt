@@ -1,0 +1,6 @@
+# The targeting computer, src/Game/TargetingComputer.cpp
+7FC6B3A4 ComputerStart           # sets where it looks to straight ahead
+7FC6B444 ComputerStop
+7FC6B450 ComputerUpdate          # moves its view by the C-stick, notes targets looked at for 1/8 s
+7FC6BC88 ComputerTargets         # (targeting, ids, count) copies the ids of the noted ones
+7FC6BCF8 ComputerForget

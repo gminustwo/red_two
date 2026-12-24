@@ -1,0 +1,8 @@
+# The time of day in a mission and the sun's direction
+7FDF62C0 gSun                    # from the level's "sun_0", or made from the mission's angles
+7FDF6304 gSunDirection
+80095FD8 gSunTime                # minutes
+80095FDC gSunPart
+80095FE0 gSunKey
+7FCC9680 SunFind
+7FCC981C SunNone                 # mission 11

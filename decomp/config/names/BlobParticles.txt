@@ -1,0 +1,25 @@
+# Small round blobs: the sparks of a fired torpedo and the puffs of the engines
+7FC79A88 BlobSparksDrawBegin     # (camera, texture)
+7FC79C60 BlobSparkDraw
+7FC79E8C BlobSparkMake           # the emitters' function
+7FC79FF0 BlobMove
+7FC7A014 BlobSparksOpen
+7FC7A0C0 BlobSparksClose
+7FC7A12C BlobSparksDraw          # (camera)
+7FC7A1C4 BlobSparksUpdate        # (seconds)
+7FC7A2A4 BlobSparksClear         # empty
+7FC7A2A8 BlobSparksEmit          # (place, owner, kind, seconds, amount, spread)
+7FC7A3E8 BlobPuffsOpen
+7FC7A434 BlobPuffsClose
+7FC7A464 BlobPuffsDrawBegin
+7FC7A634 BlobPuffsDraw           # (camera)
+7FC7A86C BlobPuffsUpdate         # (seconds)
+7FC7A93C BlobPuffsClear
+7FC7A9B0 BlobPuffMake            # the emitters' function
+7FC7AAB4 BlobPuffsEmit
+7FC7AD24 CraftPuffs
+7FDC94D0 kSparkColors
+7FDC9508 kPuffColors
+7FDF2688 gBlobTexture
+7FDF26A8 gSparks
+80095EA8 gPuffs

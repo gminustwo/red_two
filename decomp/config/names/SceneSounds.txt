@@ -1,0 +1,17 @@
+# The sounds, music and lines of cutscenes (7FD55594-7FD55D68). CUTeffect, CUTsoundObject and CUTcontEmitter are the game's classes
+7FD55594 SceneSoundDelete
+7FD555E0 SceneSoundLoopDelete
+7FD55654 SceneSoundLoopMove
+7FD5567C SceneSoundOnceDelete
+7FD556F0 SceneSoundOnceMove
+7FD556F4 SceneSoundUnlink
+7FD55754 SceneSoundFind          # (list, track, bone)
+7FD55788 SceneSoundsStop
+7FD558CC SceneLineCueRun         # a line for VoiceEnqueue
+7FD55900 SceneMusicCueRun
+7FD55970 SceneSoundCueRun        # (object, place, how, cue, model, bone, track): how 0 starts, 1 moves, 2 ends
+7FD55D38 SceneMusicStop
+7FD55D58 SceneSoundOnceGetKind
+7FD55D60 SceneSoundLoopGetKind
+# Data
+80096298 gSceneSounds            # the list, null outside of cutscenes

@@ -1,0 +1,14 @@
+# The mission's fog; see src/Game/Weather.cpp
+7FD2CC28 WeatherInit             # makes lbl_80096180
+7FD2CDA4 WeatherSetFog           # all of the fog at once
+7FD2CE58 WeatherSetFrom          # what fn_7FD2CF2C(0, seconds) moves to
+7FD2CE8C WeatherAddLayer         # the second, higher layer
+7FD2CF00 WeatherSetAbove
+7FD2CF6C WeatherSave             # the settings, for a while
+7FD2CFAC WeatherRestore
+7FD2CFEC WeatherUpdate           # each frame: where the camera is in it, the texture and the two matrices
+7FD2D34C WeatherAddStages        # the color stages that draw it
+7FD2D4E4 WeatherMakeTexture
+7FD2D5C4 WeatherTexel
+7FD2D660 WeatherMove
+7FD2D6D4 WeatherMatrix

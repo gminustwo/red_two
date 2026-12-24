@@ -1,0 +1,12 @@
+# The sound processor's tasks
+8003F758 DSPInterrupt                   # a mail from the sound processor: what the task that runs wants
+8003FB7C DSPSwitchTask                  # mails it which data to save and which program to go on with
+8003FD1C DSPBootTask                    # mails its first program to it
+8003FEA8 DSPInsertTask                  # into the list, by priority
+8003FF48 DSPRemoveTask
+80096808 gDspSwitchPending              # another task asked for its turn
+8009680C gDspSwitchTo
+80096810 gDspTemporaryTask
+80096814 gDspLastTask
+80096818 gDspFirstTask
+8009681C gDspTask                       # runs now

@@ -1,0 +1,5 @@
+{
+ "flags": ["-ffp-contract=off", "-mllvm", "-max-store-memcpy=32"],
+ "types": {"MissileTargeting": {"mNumLocks": [0, 4], "mMaxLocks": [0, 4], "mNumSeen": [0, 4]}},
+ "lists": {"TargetsFind": 1}
+}

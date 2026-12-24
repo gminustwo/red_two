@@ -1,0 +1,8 @@
+# The volume of the disc's audio track (Game/AudioFade.cpp).
+7FD508E4 StreamFadeUpdate
+80096270 gStreamFadeTime        # seconds for all of the way
+80096274 gStreamVolumeTo
+80096278 gStreamVolume
+8009627C gStreamFades
+800418E4 AISetStreamVolLeft
+80041910 AISetStreamVolRight

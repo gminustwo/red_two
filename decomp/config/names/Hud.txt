@@ -1,0 +1,15 @@
+# The heads-up display: the shield with the craft's wireframe, the second weapon with its bars, and the menu of orders
+7FDCB600 gShieldArea
+7FDCB610 gShieldPlaces
+7FDCB658 gShieldPanels
+7FDCB770 gCraftModels
+7FDCB9D8 gWeaponModels
+7FDCBC40 gWeaponArea
+7FDCBC50 gWeaponPlaces
+7FDCBC88 gWeaponPanels
+7FDCBDA0 gMenuArea
+7FDCBDB0 gMenuPlaces
+7FDCBE00 gMenuPanels
+7FDCBF18 gRadarPanels
+7FDCC050 gShieldSteps
+7FDCC118 gSymbolNames

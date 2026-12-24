@@ -1,0 +1,1 @@
+{"opt": "-O0", "flags": ["-fno-inline-functions"], "types": {"VoiceDir": {"mCount": [0, 3]}, "VoiceManager": {"mFirst": [0, 15], "mEnd": [0, 15]}}}

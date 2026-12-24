@@ -1,0 +1,16 @@
+# The briefing room itself. The class name OBJFurniture is the game's.
+7FD862CC FurnitureDestroy
+7FD8631C FurnitureDelete         # the destructor
+7FD86380 FurnitureUpdate
+7FD86428 FurnitureDraw
+7FD86590 FurnitureLoad           # finds the animation of the wall
+7FD865C0 FurnitureMakeAll
+7FD86BA8 FurnitureDeleteAll
+7FD86C08 FurnitureUpdateLight
+7FD86C2C FurnitureTimerStart
+7FD86C40 FurnitureTimerUpdate
+7FDE7674 NewObjFurniture::__vt
+7FE1EB50 gFurniture
+80096438 gFurnitureAnim
+8009643C gNumFurniture
+80096440 gFurnitureLight         # lights the table at first

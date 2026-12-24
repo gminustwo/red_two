@@ -1,0 +1,11 @@
+# Splashes and ripples on water: two models that grow and fade out
+7FC89864 WaterEffectsInit        # (splashes, ripples): how many there can be; from their models' names
+7FC89934 WaterEffectsClose
+7FC899C0 WaterEffectsClear
+7FC89AA0 WaterEffectsUpdate      # (seconds)
+7FC89BC4 WaterEffectsDraw        # (camera)
+7FC89D88 WaterSplashUpdate       # (effect, its number, seconds)
+7FC89F44 WaterRippleUpdate       # the same
+7FC8A100 WaterSplashAdd          # (place, object, size, size at the end, color, seconds, age, when it fades, delay)
+7FC8A300 WaterRippleAdd          # the same
+7FDF4138 gWaterEffects

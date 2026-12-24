@@ -1,0 +1,42 @@
+# The TIE fighter, like the A-wing in AWing.txt: PLAYERconfigEntryTie, PLAYERcockpitTie, PLAYERcraftTie... in the game's type
+# information. "table" is the craft's table of virtual functions at 7FDC629C. TieData's names are in CraftData.txt.
+7FC61BB8 TieLoadData                 # speeds, turning, "tie"
+7FC61E00 TieCockpitInit              # cockpit's table +0x54
+7FC61E24 TieCockpitReset             # +0x5C
+7FC61EC8 TieCockpitSetCraft          # +0x60: dynamic_cast to PLAYERcraftTie
+7FC61FC0 TieCreate                   # new, then the table's +0xD8; called by CraftCreate for class 8
+7FC620F0 TieStartSound               # table +0x100
+7FC6216C TieStopSound                # +0x104
+7FC621A0 TieReset                    # +0x10C
+7FC621C0 TieResetInput               # +0xE4: clears the lasers' button in the mask of those that go on
+7FC621F8 TieMakeCockpit              # +0xE8
+7FC6228C TieSetEngines               # +0x260
+7FC622CC TieView1                    # one camera view each
+7FC6233C TieView2
+7FC623B4 TieView3
+7FC6242C TieUpdate                   # +0x0C
+7FC62468 TieSoundStart               # (sound, craft, number): the second engine sound, also Vader's and the shuttle's
+7FC625B0 TieSoundUpdate              # (sound, craft, place): moves it along
+7FC626C4 TieGuns                     # the lasers' table +0x08: (lasers, inside) -> two bones
+# Weapons
+7FDC67F0 kTieTubes                   # bones of the craft, then of the cockpit
+7FC62748 IsVaderMission              # missions 16 and 17
+7FC62778 TieTypeLasersReset          # "TieType" is the game's word for the lasers that the TIE and Vader's craft share
+7FC627AC TieTypeAddShot              # (lasers, craft, shot, wait): puts two into the queue, 1/16 s apart
+7FC62800 TieTypeFire                 # (lasers, craft, inside, outside): the shots that are due; the two are sounds
+7FC62B8C TieMissileMuzzle            # (missiles, out, craft, stay) -> bone; the tubes take turns
+7FC62C6C TieWeaponsInit              # (craft, slot, link); weapons' table +0x08
+7FC62CE0 TieWeaponsReset             # +0x2C
+7FC62D54 TieWeaponsClose             # +0x0C
+7FC62DA0 TieWeaponsUnlock            # +0x24
+7FC62DE4 TieWeaponsLock              # +0x28
+7FC62E28 TieWeaponsDisable           # +0x34
+7FC62E94 TieWeaponsEnable            # +0x38
+7FC62F00 TieLaserCharge              # +0x58
+7FC62F08 TieSetSlot                  # +0x1C
+7FC62F2C TieGetSlot                  # +0x20
+7FC62F50 TieTargets                  # +0x5C
+7FC62F74 TieForgetTargets            # +0x60
+7FC62F98 TieDrawMarks                # +0x50
+7FC62FF8 TieWeaponsUpdate            # +0x30
+7FC63128 TieMissileSound             # none

@@ -1,0 +1,16 @@
+# The base craft's movement; all but the three marked ones are in its table at 7FDBE500
+7FC360FC CraftStep                   # +1C
+7FC361A4 CraftClearTurns             # +210
+7FC361D0 fn_7FC361D0                 # +214: nothing
+7FC361D4 CraftLimitTurn              # +218
+7FC363F0 CraftAddForce               # +220
+7FC36598 CraftDropForce              # +224
+7FC365E4 CraftDropForces             # +228
+7FC36644 CraftCountForces            # +22C
+7FC366EC CraftApplyForces            # +230
+7FC3684C CraftPitchAxis              # not in the table
+7FC36A2C CraftYawAxis                # not in the table
+7FC36CCC CraftSteepness              # not in the table
+7FC36D38 CraftFly                    # +240
+7FC37AD0 CraftLookAhead              # +244
+7FDEFBD0 lbl_7FDEFBD0               # the static Turn of CraftYawAxis, with the next two (the second: a guard)

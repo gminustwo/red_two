@@ -1,0 +1,35 @@
+# The class names are in the game's type information: OBJyavinTemple (table 7FDD8730), OBJyavinTempleDoor (7FDD8678),
+# OBJyavinRebelTurret (7FDD85A8), OBJyavinScoutTower (7FDD84F0).
+7FD239AC ObjTempleDelete
+7FD23A20 ObjTempleDoorDelete
+7FD23AB4 ObjTempleDoorUpdate           # opens while the flag of its record is set: sounds 0x190 and 0x191, two seconds
+7FD23D0C ObjTempleDoorWreck
+7FD23D84 ObjTempleDoorDeathSound       # 0x192
+7FD23DB0 RebelTurretDelete
+7FD23E44 RebelTurretUpdate
+7FD23EA0 RebelTurretFire               # bone 4, sound 0x18A, WeaponData 0x18
+7FD23F88 RebelTurretTurning            # 0x18C
+7FD23FBC RebelTurretDeathSound         # 0x18B
+7FD23FEC ScoutTowerDelete
+7FD24080 ScoutTowerUpdate
+7FD240DC ScoutTowerFire                # sound 0x18D
+7FD241D0 ScoutTowerTurning             # 0x18F
+7FD24204 ScoutTowerDeathSound          # 0x18E
+7FD9D078 ObjTempleNew
+7FD9D0DC ObjTempleDestroy
+7FD9D128 ObjTempleInit
+7FD9D180 ObjTempleDoorNew
+7FD9D1FC ObjTempleDoorDestroy
+7FD9D248 ObjTempleDoorInit
+7FD9D304 RebelTurretLoad
+7FD9D314 RebelTurretNew
+7FD9D3D8 RebelTurretDestroy
+7FD9D424 RebelTurretInit
+7FD9D534 ScoutTowerLoad
+7FD9D544 ScoutTowerNew
+7FD9D608 ScoutTowerDestroy
+7FD9D654 ScoutTowerInit
+800960F0 gRebelTurretPivotKnown
+800960F1 gScoutTowerPivotKnown
+7FDF8800 gRebelTurretPivot
+7FDF880C gScoutTowerPivot

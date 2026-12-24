@@ -1,0 +1,8 @@
+7FC1D050 SplineFindSegment      # (spline, length f1, place): the segment that length falls in; keeps it in the place
+7FC1D144 SplinePlaceAt          # (spline, length f1, place): the point and the directions there
+7FC1D8A8 SplinePoint            # (spline, length f1, place, out)
+7FC1DB7C SplineNearest          # (spline, place, to, out): the length of the nearest place on it
+7FC1DE6C SplineGetSegment
+7FC1DE84 SplineLoad             # finds the level's "spl"
+7FC1DEC8 SplineUnload
+80095DD0 gSplines

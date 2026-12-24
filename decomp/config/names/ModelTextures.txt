@@ -1,0 +1,2 @@
+# The textures of the materials of a model
+7FD2C3C8 ModelTexturesInit

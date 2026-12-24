@@ -1,0 +1,29 @@
+# The B-wing's weapons; the functions of the weapons' table go by the offsets in CraftHealthTable, at 7FDBFB0C.
+7FC4DA2C BWingFire                   # (lasers, LaserShot)
+7FC4E128 BWingMissileMuzzle          # (missiles, out, craft, stay) -> bone
+7FC4E208 BWingFireIons               # (missiles, craft): three shots as strong as the missiles' button was held long; "ion cannon" is a guess
+7FC4E490 BWingMissileSound
+7FC4E4F8 BWingWeaponsLoad            # +0x08
+7FC4E56C BWingWeaponsReset           # +0x2C
+7FC4E5E4 BWingWeaponsDrop            # +0x0C
+7FC4E630 BWingWeaponsUnlock          # +0x24
+7FC4E674 BWingWeaponsLock            # +0x28
+7FC4E6B8 BWingWeaponsDisable         # +0x34
+7FC4E724 BWingWeaponsEnable          # +0x38
+7FC4E790 BWingLaserCharge            # +0x4C
+7FC4E798 BWingSetMissiles            # +0x10
+7FC4E7A4 BWingSetMissilesLeft        # +0x14
+7FC4E7AC BWingMissilesLeft           # +0x18
+7FC4E7B4 BWingSetMissileSlot         # +0x1C
+7FC4E7D8 BWingMissileSlot            # +0x20
+7FC4E7FC BWingIonCharge              # +0x58: 0 to 1
+7FC4E828 BWingTargets                # +0x5C
+7FC4E84C BWingForgetTargets          # +0x60
+7FC4E870 BWingWeaponsDraw            # +0x50
+7FC4E8D0 BWingWeaponsUpdate          # +0x30
+7FC4E9BC BWingHoldStart              # +0x70
+7FC4E9F4 BWingHoldEnd                # +0x74
+7FC4EA38 BWingHold                   # +0x78: raises the sound's pitch
+7FDC0180 kBWingGuns
+7FDC0198 kBWingIonGuns
+7FDC01B0 kBWingTubes

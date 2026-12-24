@@ -1,0 +1,1 @@
+{"flags": ["-ffp-contract=off", "-fno-inline-functions", "-fcheck-new", "-mllvm", "-max-store-memcpy=32"], "expanded": ["operator new"]}

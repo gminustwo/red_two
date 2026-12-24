@@ -1,0 +1,4 @@
+# Matrices built in the locked cache and sent to main memory; MatrixQueueAdd is in MatrixSend.txt
+7FD26900 MatrixQueueBegin
+7FD26938 MatrixQueueEnd
+7FD26994 MatrixQueueSkin          # one for each bone of a skin, mixed by weights

@@ -1,0 +1,3 @@
+{"flags": ["-ffp-contract=off", "-finline-hint-functions", "-fwrapv"],
+ "types": {"Hud": {"mCraftKind": [0, 15], "mWeaponKind": [0, 15], "mPanelKind": [0, 13], "mMenuState": [0, 5],
+                   "mShield": [0, 1.5], "mPulse": [0, 1], "mHits": [0, 1], "mHitPlaces": [0, 255]}}}

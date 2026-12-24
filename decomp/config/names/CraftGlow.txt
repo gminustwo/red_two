@@ -1,0 +1,1 @@
+# The base classes of the craft's glow and flames, 7FC3DA7C to 7FC3DDE4; the classes' own effects call these by address

@@ -1,0 +1,64 @@
+# The AT-AT. OBJatat in the game's type information; its table is 7FDD5824, the lights' part of it 7FDD588C
+7FD1106C AtatDelete              # the destructor
+7FD110E8 AtatGlowBones
+7FD110F0 AtatGlowGroups
+7FD11104 AtatOnAnimEvent         # AnimEventFn
+7FD11134 AtatAnimEvent           # an animation is over
+7FD11278 AtatDraw
+7FD113AC AtatFire                # AiGun::mFire
+7FD114BC AtatHitSound
+7FD114E0 AtatDeathSound
+7FD11510 AtatX88                 # nothing
+7FD11514 AtatX8c                 # nothing
+7FD11518 AtatFindPoint           # what guns aim at: one of five bones
+7FD11630 AtatGetPoint
+7FD11690 AtatFindCablePoint      # one of eight bones of the legs; the tow cables' code calls it
+7FD1187C AtatGetCablePoint
+7FD118DC AtatTrip                # the cable has gone around it
+7FD11A08 AtatHold
+7FD11A44 AtatRelease
+7FD11A80 AtatWreck               # the death script, then it stays as a wreck with 200 health
+7FD11C00 AtatExplode             # as ObjectBlowUp
+7FD121E4 AtatDestroyed           # where the wreck lies, then AtatExplode
+7FD12418 AtatHitEffect           # sparks and a small explosion
+7FD1258C AtatDamage
+7FD1277C AtatFall                # the animations atatAIup, atatAIclps and atatAIside
+7FD129B0 AtatGo                  # atatAIout and atatAIin
+7FD12B38 AtatAim                 # the head follows AiGun's target
+7FD1318C AtatOnAnimCue           # AnimCueFn
+7FD131B4 AtatAnimCue
+7FD131F8 AtatFoot                # sound, footprint
+7FD13444 AtatLineLands
+7FD138C8 AtatPartsLand
+7FD13AFC AtatStateWalk
+7FD13CD8 AtatStateStop
+7FD13E18 AtatStateStart
+7FD13FF8 AtatStateFall
+7FD14230 AtatUpdate
+7FD1447C AtatUpdateAsleep
+7FD144CC AtatX44
+7FD144D4 AtatSceneCue
+7FD14500 AtatWait                # AiMoverEvent and the scripts call it
+7FD145CC AtatWaitIsOver
+7FD14860 AtatHitsUpdate
+7FD148AC AtatHitsForget
+7FD148C4 AtatHitsInit            # the constructor
+7FD148E0 AtatFeetClear
+7FD148F8 AtatLightsBones         # AtatGlowBones for the table of the lights' part
+7FD14900 AtatLightsGroups
+7FDF8218 gAtatAnims
+8005D848 kAtatAnimNames    # names of the animations; the first constant data of the file
+8005D860 kAtatAimBones     # bones guns aim at
+8005D874 kAtatCableBones   # bones a tow cable goes to
+8005D894 kAtatBox12        # corners of the wreck after falls 1 and 2
+8005D8AC kAtatBox0
+8005D8C4 kAtatFootBones
+8005D8D4 kAtatSpots2       # where a falling walker touches the ground, by mFall
+8005D9A4 kAtatSpots1
+8005DA74 kAtatSpots0
+7FD98DE4 AtatLoad                # the animations, once for all of them
+7FD98E80 AtatUnload
+7FD98EAC AtatNew
+7FD98F58 AtatDestroy
+7FD99030 AtatInit                # (atat, record)
+80096090 gAtatAnimSet

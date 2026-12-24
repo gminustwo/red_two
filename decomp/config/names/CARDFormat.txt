@@ -1,0 +1,2 @@
+800464A0 CardFormatStep                 # erases the system blocks, then writes them
+800465E4 CARDFormatAsync

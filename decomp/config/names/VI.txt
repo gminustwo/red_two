@@ -1,0 +1,24 @@
+# The picture's timing; the functions the game calls are in include/Sdk/OS.hpp by their addresses
+8003BB2C ViInterrupt
+8003BDC4 ViTimingOf
+8003BE2C ViStart                        # __VIInit
+8003C49C ViSetBuffers
+8003C770 ViSetLines
+8003D1AC ViIsFirstHalf                  # which half picture is being sent
+80066EA0 gViTimings
+80066FAC gViFilter
+80090628 gViNext                        # what is in the registers from the next picture on
+800906A0 gViFlushed                     # and waits for the interrupt
+80090718 gViPicture
+80096790 gViRetraces
+80096794 gViModeChanges
+80096798 gViIsFlushed
+8009679C gViQueue
+800967A4 gViBefore
+800967A8 gViAfter
+800967AC gViEncoder
+800967B0 gViMoveX                       # from the console's battery memory
+800967B2 gViMoveY
+800967B8 gViChanged                     # a bit for each register, the first one highest
+800967C0 gViFlushedChanged
+800967C8 gViHasBuffer

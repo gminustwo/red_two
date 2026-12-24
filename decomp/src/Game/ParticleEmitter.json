@@ -1,0 +1,2 @@
+{"flags": ["-finline-hint-functions", "-ffp-contract=off", "-fcheck-new"],
+ "types": {"ParticleEmitter": {"mShape": [0, 4]}}}

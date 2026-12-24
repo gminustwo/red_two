@@ -1,0 +1,38 @@
+# Particles and springs. The names in the game's type information: PHYSICSlargeVector, PHYSICSparticleSystem,
+# PHYSICSsymmetricMatrix, PHYSICSforceSpring.
+7FC2B79C SpringForceConstrain        # the table's +0x14: false or whether it changed something
+7FC2BB40 SpringForceX18              # the table's +0x18; what is left of it does nothing
+7FC2BBBC LargeVector::LargeVector
+7FC2BBBC LargeVector::__ct
+7FC2BBBC LargeVector
+7FC2BBBC _ZN11LargeVectorC2Ej
+7FC2BC70 LargeVectorClear
+7FC2BCA4 LargeVectorCopy             # operator=: (to, from) -> to
+7FC2BD38 LargeVectorSumScaled        # (out, a, b, scale, part)
+7FC2BEE4 LargeVectorDiffScaled       # (out, a, b, scale)
+7FC2BF78 LargeVectorAddScaled        # (out, a, b, scale) goes on if only one of the sizes is right, as the game does
+7FC2BFF4 ParticleSystem::ParticleSystem
+7FC2BFF4 ParticleSystem::__ct
+7FC2BFF4 ParticleSystem
+7FC2BFF4 _ZN14ParticleSystemC2Ej
+7FC2C4CC ParticleSystemPrepare       # sums up the forces' matrices, inverts them for the implicit method
+7FC2C65C ParticleSystemStep          # one of the next two
+7FC2C6A0 ParticleSystemConstrain     # runs over the forces' limits until none changes anything
+7FC2C78C ParticleSystemStepExplicit  # method 0
+7FC2C95C ParticleSystemSetStep       # another time step: the matrix is worked out again
+7FC2C9C8 ParticleSystemStepImplicit  # method 1
+7FC2CC20 ParticleSystemDropForces
+7FC2CCC4 ParticleSystemUpdateBounds  # center and box
+7FC2CEF0 ParticleSystemDropColliders
+7FC2CF94 ParticleSystemMove          # out = pos + speed * dt, unless something is in the way
+7FC2D25C SymmetricMatrix::SymmetricMatrix
+7FC2D25C SymmetricMatrix::__ct
+7FC2D25C SymmetricMatrix
+7FC2D25C _ZN15SymmetricMatrixC2Ej
+7FC2D31C SymmetricMatrixResize
+7FC2D390 SymmetricMatrixClear
+7FC2D3C4 SymmetricMatrixIdentity
+7FC2D43C SymmetricMatrixSub
+7FC2D494 SymmetricMatrixScale
+7FC2D4C8 SymmetricMatrixInvert       # Gauss and Jordan without a search for pivots, on a whole copy
+7FC2D70C SymmetricMatrixApply        # (m, in, out) out = m * in

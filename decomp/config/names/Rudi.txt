@@ -1,0 +1,31 @@
+# The hidden car: PLAYERconfigEntryRudi, PLAYERcockpitRudi, PLAYERcraftRudi in the game's type information. "table" is the
+# craft's table of virtual functions at 7FDC29AC.
+7FDC2740 kRudiEyes
+7FDC274C kRudiEngines
+7FC55E94 RudiLoadData            # speeds, turning, "rudi"
+7FC56074 RudiCockpitInit         # cockpit's table +0x54
+7FC56098 RudiCockpitReset        # +0x5C
+7FC561A0 RudiCockpitSetCraft     # +0x60: dynamic_cast to PLAYERcraftRudi
+7FC561E4 RudiCockpitPoseModel    # +0x70
+7FC56244 RudiCockpitUpdate       # +0x74
+7FC5636C RudiWingPosition        # table +0x2C8
+7FC56408 RudiCreate              # new, then the table's +0xD8; called by CraftCreate for class 14
+7FC56534 RudiSetEngines          # +0x260
+7FC5656C RudiEngineSound         # +0x100
+7FC565CC RudiReset               # +0x10C
+7FC56678 RudiMakeCockpit         # +0xE8
+7FC5670C RudiSetGlow             # +0x178
+7FC56778 RudiWingsMoving         # +0x2D4
+7FC567E8 RudiWingsClosed         # +0x2D0
+7FC56814 RudiWingsOpen           # +0x2CC
+7FC56840 RudiCheckWings          # +0x17C
+7FC56968 RudiPoseModel           # +0x2E0
+7FC569D0 RudiMoveWings           # opens or closes them; the class is PLAYERcraftRudi in the game's type information
+7FC56B1C RudiUpdateWings         # each frame: the wings, the steering and the swing
+7FC56F4C RudiCloseWings
+7FC56FD4 RudiSend                # (craft, r4, place): sends it to a place, in state 4
+7FC57258 RudiView1               # one camera view each
+7FC572C8 RudiView2
+7FC57340 RudiView3
+7FC573C0 RudiWingsOpening
+7FC57420 RudiWingsClosing

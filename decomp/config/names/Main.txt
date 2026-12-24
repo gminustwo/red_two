@@ -1,0 +1,6 @@
+80006ACC SysIsProgressive        # reads what SysSetProgressive kept
+80006AD4 SysSetProgressive       # tells the SDK (SRAM flag 0x80) and keeps it
+80006B18 SysInit                 # called by __start before main: disc, heap, static constructors
+8000AC14 SysGetConfig            # (what, out, size): memory layout, the game proper's entry, ...
+7FC236E8 LogPrintf               # printf to the debug output, between two calls that look like a lock
+8005C360 _ctors                  # named by the string that prints it

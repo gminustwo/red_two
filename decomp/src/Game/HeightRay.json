@@ -1,0 +1,8 @@
+{
+  "flags": ["-ffp-contract=off", "-mllvm", "-max-store-memcpy=32"],
+  "types": {"HeightTerrains": {"mCount": [1, 4]}},
+  "args": {
+    "HeightRayCell": {"9": [0, 3], "10": [0, 3]},
+    "HeightSphereRayEdges": {"3": [0, 7]}
+  }
+}

@@ -1,0 +1,6 @@
+# MusyX's layer between the synthesizer and the machine (src/Musyx/Hardware.cpp). Names are ours.
+80061810 kEarDelays                  # [128] samples for each place between left and right
+80095B20 sSrcTypes                   # [4]
+80095B28 sSrcCoefs                   # [4]
+800965A0 sMillisecond                # of the five that a turn makes
+800965A4 gSoundHooks

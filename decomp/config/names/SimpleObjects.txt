@@ -1,0 +1,51 @@
+# Objects that stand still. The class names are in the game's type information: OBJsimple, OBJsimpleAI, OBJdsObstacle,
+# OBJdsDeflectorTower, OBJdsExhaust. Their tables: 7FDCDAE4, 7FDCDA68, 7FDCDA0C, 7FDCD96C, 7FDCD8B4
+7FCE9514 ObjSimpleUpdate         # nothing
+7FCE9518 ObjSimpleDraw           # (object, pass)
+7FCE95E0 ObjSimplePlace          # the matrix, the update, its place among what rays hit
+7FCE9634 ObjSimpleX44
+7FCE963C ObjSimpleSceneCue
+7FCE9660 ObjSimpleDamage         # sound and sparks only
+7FCE96C0 ObjSimpleHitSound
+7FCE96E4 ObjSimpleHitEffect      # sparks, a small explosion, sometimes debris
+7FCE9958 ObjSimpleAiUpdate
+7FCE9978 ObjSimpleAiPlace
+7FCE99CC ObjSimpleAiX44
+7FCE99D4 ObjSimpleAiSceneCue
+7FCE99F8 ObjSimpleAiDraw
+7FCE9ACC ObjSimpleAiDamage
+7FCE9BC0 ObjSimpleAiRuin         # the model with "dest" or "dest02" behind its name
+7FCE9CE8 ObjSimpleAiWreck
+7FCE9D34 ObjSimpleAiHitSound
+7FCE9D58 ObjSimpleAiDeathSound
+7FCE9D88 ObjSimpleAiHitEffect
+7FCEA01C ObjSimpleAiDeathEffect  # explosions and debris
+7FCEA16C ObjSimpleDelete
+7FCEA1D0 ObjObstacleDelete
+7FCEA244 ObjSimpleAiDelete
+7FCEA2B8 ObjTowerDelete
+7FCEA33C ObjTowerDraw
+7FCEA434 ObjTowerWreck           # fire, shrapnel, two lights
+7FCEA678 ObjTowerDeathSound
+7FCEA6A4 ObjExhaustDelete
+7FCEA718 ObjExhaustGetPoint
+7FCEA74C ObjExhaustUpdate        # catches proton torpedoes (dynamic_cast to WPNProtonTorpedo) and leads them down
+7FCEABB8 ObjExhaustAddNear
+7FCEAD50 ObjExhaustRemoveNear
+7FCEAD98 ObjExhaustCatch
+7FCEAF38 ObjExhaustForget
+7FCEAF80 ObjExhaustHit
+7FCEB084 ObjExhaustMissed
+7FCEB194 ObjExhaustDraw
+7FCEB25C ObjExhaustFindPoint
+
+# Making and deleting them; the New and Init pairs are LevelObjectSpawn's, Destroy is +0x50 of the tables
+7FD8B694 ObjObstacleNew
+7FD8B6F8 ObjObstacleDestroy
+7FD8B784 ObjObstacleInit         # always true
+7FD8B878 ObjTowerNew
+7FD8B8F4 ObjTowerDestroy
+7FD8B974 ObjTowerInit
+7FD8B9F4 ObjExhaustNew
+7FD8BA58 ObjExhaustDestroy
+7FD8BAE4 ObjExhaustInit          # nothing near yet, and the three ranges

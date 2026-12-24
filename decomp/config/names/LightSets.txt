@@ -1,0 +1,5 @@
+# The sets of lights; see src/Engine/LightSets.cpp
+7FD2DFD8 LightSetFind            # by its mId; null if there is none
+7FE05E78 gLightSets
+7FE05FD8 gDefaultSunWay
+80096198 gNumLightSets

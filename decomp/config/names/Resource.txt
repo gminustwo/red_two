@@ -1,0 +1,19 @@
+# Resource files (archives). The gsys names are the game's own, from its messages
+7FC246F0 ResourceRegisterNow     # (alias) finds it in "resource.inf"'s list, opens the archive, reads its directory
+7FC248D8 _gsysLoadResource       # (name, flags, archive or -1) -> the resource
+7FC249D0 _gsysGetData            # (resource, start as 64 bits, length, to) -> length or 0
+7FC24AEC ResourceThread          # does the jobs of the calls that have a callback; _gsysUnregisterResource is inlined
+7FC24D48 ResourceInit            # (list of archives or null, its size) "resource.inf", the thread and its lock
+7FC24F64 gsysRegisterResource    # (alias, callback)
+7FC250A4 __gsysFindResource      # (archive, name, quiet) -> its entry
+7FC253D0 ResourceFindIn          # (archive in/out, name, quiet) looks in all 16 for -1
+7FC25470 ResourceFindLength      # (name, callback, packed, archive) the length without loading it
+7FC25588 gsysGetResourceLength   # (resource, packed)
+7FC255FC ResourceExists          # (name, archive) -> 0 no, 1 file, 2 directory
+7FC256C4 ResourceFindFirst       # (search, directory, archive) CraftMakeBuffers walks "plCraft" with it
+7FC257F8 ResourceFindNext        # (search)
+7FC2589C gsysLoadResource        # (name, callback, flags, archive)
+7FC259F0 gsysGetData             # (resource, start as 64 bits, length, to, callback)
+7FC25B50 gsysUnloadResource      # (resource, callback)
+# Data
+7FDEE7B8 gResources              # the list of archives, 16 open ones, 16 jobs, the lock

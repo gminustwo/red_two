@@ -1,0 +1,1 @@
+{"mwcc": ["-inline", "auto"], "flags": ["-ffp-contract=off", "-finline-hint-functions"], "types": {"TargetingScreen": {"mState": [0, 2]}}}

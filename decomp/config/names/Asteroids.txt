@@ -1,0 +1,11 @@
+# The small asteroids around the camera (7FC9FCB4 to 7FCA2DB8 is one source file)
+80095F68 gAsteroids
+7FCA10D0 AsteroidsUpdate         # (dt)
+7FCA10FC AsteroidsMove           # turns them, moves them, tests those in the middle cell for hits
+7FCA12CC AsteroidBounce          # (field, rock, dt): thrown back by what a ray along its speed finds
+7FCA1578 AsteroidsDraw           # (camera)
+7FCA15AC AsteroidsDrawField      # near ones as models, far ones as points ("Error! not enough points!")
+7FCA2094 AsteroidCellNumber      # (field, cell): 25 x + 5 y + z
+7FCA20C0 AsteroidsFollow         # (field, eye): shifts the cells
+7FCA2C78 AsteroidsFree
+7FCA2CA8 AsteroidsDestroy        # (field, kind) the destructor

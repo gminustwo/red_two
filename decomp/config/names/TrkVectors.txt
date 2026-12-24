@@ -1,0 +1,26 @@
+# 80003344 is no function but the start of a block that the debugger copies over the processor's vectors: a text, zeros up to
+# +0x100, there a jump to fn_80005278. TrkVectorNN00 is what lies at the block's +0xNN00.
+80003544 TrkVector0200           # machine check
+80003644 TrkVector0300           # data storage
+80003744 TrkVector0400           # instruction storage
+80003844 TrkVector0500           # external interrupt
+80003944 TrkVector0600           # alignment
+80003A44 TrkVector0700           # program
+80003B44 TrkVector0800           # floating point is off
+80003C44 TrkVector0900           # decrementer
+80003F44 TrkVector0C00           # system call
+80004044 TrkVector0D00           # trace
+80004144 TrkVector0E00
+80004244 TrkVector0F00           # a jump, and what belongs to 0xF20 behind it
+80004298 TrkVector0F00Far
+80004344 TrkVector1000           # misses in the table of translations: instructions
+80004444 TrkVector1100           # loads
+80004544 TrkVector1200           # stores
+80004644 TrkVector1300           # breakpoint on an address
+80004744 TrkVector1400
+80004944 TrkVector1600
+80004A44 TrkVector1700
+80004F44 TrkVector1C00
+80005044 TrkVector1D00
+80005144 TrkVector1E00
+80005244 TrkVector1F00

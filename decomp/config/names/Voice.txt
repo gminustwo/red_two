@@ -1,0 +1,23 @@
+# The voice lines: a queue of 16, two streams read from the disc in turn (VoiceUpdate, VoiceEnqueue, VoiceStop*, VoiceShutdown are in symbols.txt)
+7FD5150C VoicePlay               # (manager, line, volume, pan, category) takes a free stream and starts the first read -> its id or -1
+7FD517A8 VoiceStreamStop         # (manager, stream) volume 0, or freed as soon as the first read is done
+7FD5184C VoiceStreamsBusy        # (manager) whether a stream is in use; VoiceShutdown waits for it
+7FD518FC VoiceStreamFill         # (stream) reads the next half of the buffer, or lets the stream run out
+7FD51A90 VoiceStreamPlayed       # MusyX's callback of a stream (given to sndStreamAllocEx, 0x800131D0)
+7FD51C44 VoiceStreamRead         # the disc's callback: starts the sound after the first read, then hands over each half
+7FD51EF0 VoiceDirLoaded          # (directory, size) offsets to pointers, then allocates both streams and their buffers
+7FD5200C VoiceInit               # loads "audio/voiceDir"
+7FD521A4 VoiceFind               # (manager, id) -> the stream's index or -1
+7FD521EC VoiceStart              # (line, pan, category) VoicePlay at full volume if there is such a line
+7FD52388 VoicePlaying            # whether any line plays
+7FD52448 VoicePlayingCategory    # (category)
+7FD525FC VoiceBlockCategories    # (list, count) that VoiceEnqueue then drops; none lifts it
+7FD5273C VoiceUnqueueCategory    # (category) takes its lines out of the queue
+7FD527A4 VoiceClearQueue         # both indices to 0
+7FD527BC VoiceQueueEmpty
+7FD527DC VoiceQueuedCategory     # (category) whether a line of it waits
+# Data
+7FE1C1D8 gVoices                 # the two streams and their lock
+7FE1C2C4 gVoiceQueue             # the lines still to be played, right behind gVoices
+80096290 gVoiceDir               # "audio/voiceDir": the lines' places in the file, rates and decoder tables
+800954C0 gVoiceFileName          # points to the name VoicePlay opens

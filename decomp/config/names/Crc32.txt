@@ -1,0 +1,4 @@
+7FC98CB0 Crc32Init
+7FC98DC0 Crc32                   # (start, data, size)
+80095F10 sCrcReady
+7FDF4800 sCrcTable

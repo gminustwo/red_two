@@ -1,0 +1,27 @@
+# Data
+7FE1C4A0 gProgress               # progress and settings of all pilots, kept on the memory card
+# Functions (UpgradeLevel, SetUnlockFlag and SetCheatFlag are in symbols.txt)
+7FD57550 ProgressInit            # empties all five pilots, puts in the default high scores
+7FD5762C ProgressLoad            # asks for the card's data, ProgressLoaded takes it
+7FD57658 ProgressSave            # hands the data to the card code, starts it and clears mDirty
+7FD57694 ProgressWrite           # builds the SaveData and hands it to the card code
+7FD57744 ProgressLoaded          # the callback of ProgressLoad: from SaveData into Progress
+7FD577E0 ProgressResetSettings   # calls the three resets below
+7FD57824 ProgressResetOptions    # switches all six options on
+7FD578AC ProgressResetSound      # sound mode from the console's setting, default volumes
+7FD57960 ProgressSetPilot        # stores the current pilot
+7FD57968 ProgressCheckPilot      # to be saved if the pilot is another than the card's
+7FD57984 ProgressClearPilot      # name "---", no medals, two missions open
+7FD57CA8 ProgressNewPilot        # clears the current pilot and gives it a name and an id
+7FD57D50 ProgressSetMedal        # (progress, mission, medal) of the current pilot
+7FD57D7C ProgressSetOption       # (progress, on, bit) one of the six switches; the options screens flip them
+7FD57DC4 ProgressSetProgressive  # passes the switch on to SysSetProgressive and keeps nothing
+7FD57DE8 ProgressSetSoundMode    # stores +0x64C and passes it to the sound code; ProgressResetSound fills it from the console
+7FD57E24 ProgressSetVolume       # (progress, which, 0-127)
+7FD57EB8 ProgressApplyVolumes    # hands the volumes, as 0 to 1, to the sound code
+7FD57F2C ProgressOpenMission     # (progress, pilot, index into lbl_8005DF20) open, no longer for sale
+7FD57F7C ProgressSetMissions     # (progress, pilot, open, for sale) masks, from the briefing room's table
+7FD57FB8 ProgressAddUpgrade      # (progress, pilot, upgrade, level bits), read back by UpgradeLevel
+7FD5817C ProgressAddFlags        # ORs into the pilot's +0x4E
+7FD58260 ProgressCountMedals     # counts medals 2, 3 and 4 of a pilot
+7FD58328 ProgressEnterScore      # puts the current pilot into the ten high scores

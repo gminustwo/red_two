@@ -1,0 +1,10 @@
+7FC99B14 TuneRaise               # (item, steps) -> whether it changed the value; the whole menu's names are guesses
+7FC99E54 TuneLower
+7FC9A198 TuneStickDown           # like OverlayStickDown
+7FC9A298 TuneStickUp
+7FC9A398 TuneStickLeft           # -> how many steps; the triggers make it more or less
+7FC9A550 TuneStickRight
+7FC9A708 TuneMenuUpdate
+80095F18 sTuneChosen
+80095F1C sTuneLine
+80095F20 sTuneScroll

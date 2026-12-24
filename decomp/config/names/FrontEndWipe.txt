@@ -1,0 +1,5 @@
+7FD7AFC4 WipeVerticalBegin
+7FD7AFD0 WipeVerticalUpdate     # until the edge "verticleWipe" is past the other side
+7FD7B04C WipeCircularBegin
+7FD7B058 WipeCircularUpdate
+7FD7B6B4 __sinit_FrontEndWipe_cpp   # the compiler's: fills lbl_7FDE6488 and lbl_7FDE64B8 from constants

@@ -1,0 +1,5 @@
+{"opt": "-O2",
+ "flags": ["-finline-hint-functions", "-fno-delete-null-pointer-checks", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-mllvm", "-opt-disable=deadargelim"],
+ "types": {"Game": {"mMission": [0, 25], "mMissionPart": [0, 3], "mHangarChoice": [-1, 13]},
+           "CraftCamera": {"mMode": [0, 14]},
+           "Progress": {"mCheats": [0, 4194303]}}}

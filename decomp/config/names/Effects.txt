@@ -1,0 +1,26 @@
+# What the effects share
+7FDF17E0 gEffects                # lights, the flash, how dark the picture is
+8005CC48 gEffectCounts           # by mission: how many of each effect there can be
+7FC73908 EffectsOpen             # all effects, for the level
+7FC73A1C EffectsResetWake
+7FC73A40 EffectsClose
+7FC73AE0 EffectsAddLight         # (lights, 0, color, position, range, seconds, seconds of fading)
+7FC73BC0 EffectsUpdateLights
+7FC73D74 EffectsClear
+7FC73E2C EffectsUpdate           # (seconds)
+7FC73EB8 EffectsDrawShadows      # (camera)
+7FC73ED8 EffectsDraw             # (camera)
+7FC73FB8 EffectsDarken
+7FC73FEC EffectsFlash            # (r, g, b, seconds): fills the screen
+7FC74010 EffectsSetBrightness    # 255 for as it is
+7FC74020 PlacementAlong          # (out, direction, from): turned until its y axis points there
+7FC740DC PlacementOnHit          # (out, hit, whether it is turned at random)
+7FC74260 RandomDirection
+7FC742F0 RandomDirectionNear     # (out, direction, degrees)
+7FC74394 ColorBlend              # (out, a, b, part)
+7FC744C0 ColorBlendList          # (out, colors, count, around, index, part)
+7FC7461C EffectModelLoad         # (name, whether to change its materials, two flags of them)
+7FC7473C EffectObjectAttach      # (effect, level object)
+7FC7481C EffectObjectsAttach     # all smoke and fire of the level to what they belong to
+7FC749C0 EffectObjectStart       # by a script
+7FC74BDC ObjectBlowUp            # the explosion of a large object

@@ -1,0 +1,1 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks", "-fcheck-new"]}

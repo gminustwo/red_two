@@ -1,0 +1,51 @@
+# The player's comments ("PLAYERvox", "PLAYERvoxLuke" ... in the type information)
+7FDBED50 kLukeLines0             # numbers of voice lines, each list ends with -1
+7FDBED60 kLukeLines1
+7FDBED70 kLukeLines4
+7FDBED90 kR2Lines4
+7FDBEDA0 kWedgeLines0
+7FDBEDB0 kWedgeLines1
+7FDBEDC0 kWedgeLines4
+80093038 kLines2
+80093040 kVaderLines0
+80093048 kVaderLines1
+80093050 kVaderLines4
+7FC46A8C VoxRequestsDtor         # array of s32
+7FC46AFC VoxLinesDtor            # array of lines
+7FC46B6C VoxLinesCtor
+7FC46B88 VoxDtor
+7FC46C2C VoxInit
+7FC46CE8 VoxLinesReserve         # (array, capacity, whether to keep what is in it)
+7FC46FD0 VoxRequestsReserve
+7FC47174 VoxAddLines             # none for the base class
+7FC4717C VoxClear
+7FC4719C VoxReset                # all lines may be said again
+7FC472F0 VoxUpdate               # plays the highest kind asked for
+7FC474E0 VoxRequest              # (vox, kind 0-4)
+7FC47554 VoxPlay
+7FC47650 VoxPlayKind             # picks a random line that is due
+7FC4780C VoxLuke::VoxLuke
+7FC4780C VoxLuke::__ct
+7FC4780C VoxLuke
+7FC4780C _ZN7VoxLukeC2Ev
+7FC47894 VoxRequestsCtor         # (array, capacity)
+7FC478F4 VoxLukeDtor
+7FC479C8 VoxLukeAddLines
+7FC47CE0 VoxWedge::VoxWedge
+7FC47CE0 VoxWedge::__ct
+7FC47CE0 VoxWedge
+7FC47CE0 _ZN8VoxWedgeC2Ev
+7FC47D68 VoxWedgeDtor
+7FC47E3C VoxWedgeAddLines
+7FC48154 VoxVader::VoxVader
+7FC48154 VoxVader::__ct
+7FC48154 VoxVader
+7FC48154 _ZN8VoxVaderC2Ev
+7FC481DC VoxVaderDtor
+7FC482B0 VoxVaderAddLines
+7FC48518 VoxR2::VoxR2
+7FC48518 VoxR2::__ct
+7FC48518 VoxR2
+7FC48518 _ZN5VoxR2C2Ev
+7FC485A0 VoxR2Dtor
+7FC48674 VoxR2AddLines

@@ -1,0 +1,18 @@
+# What flies around after an explosion
+7FC77950 DebrisOpen              # (pieces, shrapnel, chunks): how many there can be
+7FC77B48 DebrisClose
+7FC77C14 ShrapnelUpdate          # (piece, its number, seconds)
+7FC77E40 ChunkUpdate             # the same
+7FC783E0 DebrisMake              # the emitters' functions
+7FC78584 ShrapnelMake
+7FC786B4 DebrisClear
+7FC787FC DebrisUpdate            # (seconds)
+7FC789F0 DebrisDrawShadows
+7FC78AAC DebrisDraw              # (camera)
+7FC78D1C DebrisThrow             # a burst of pieces
+7FC78E88 ShrapnelThrow           # two bursts, one of them flat
+7FC790D4 ChunkAdd                # (pos, velocity, model, scale, seconds)
+7FC791EC DebrisAdd               # (pos, velocity, acceleration, model, scale, seconds)
+7FDC9478 kDebrisGravity
+7FDC9484 kChunkGravity
+7FDF25D8 gDebris

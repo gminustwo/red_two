@@ -1,0 +1,3 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "mwcc": ["-inline", "auto"],
+ "types": {"SlaveGun": {"mVariant": [0, 1], "mWhich": [0, 1]}}}

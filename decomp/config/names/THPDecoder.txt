@@ -1,0 +1,13 @@
+80054B44 SetUpBlocks          # memory for the coefficients
+80054BBC ReadStart            # "JFIF"
+80054D50 SkipSegment
+80054E28 ReadFrame
+80055030 ReadQuantizers
+800553D4 ReadHuffman
+800555A4 ReadScan
+800556FC ListSizes
+80055894 ListCodes
+80055974 FindHighest
+80055B30 SetUpScan
+80055D58 ReadRestartInterval
+80061F00 kScales              # doubles; AAN's factors of the cosine transform

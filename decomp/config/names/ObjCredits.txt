@@ -1,0 +1,12 @@
+# The credits, OBJcredits (its table: 7FDE1EBC).
+7FD66C40 ObjCreditsInit
+7FD66E58 ObjCreditsDestroy
+7FD66F28 ObjCreditsDelete
+7FD66F8C ObjCreditsDraw
+7FD66FEC ObjCreditsIsDone
+7FD66FF4 ObjCreditsUpdate
+7FD670E8 ObjCreditsUpdatePage
+7FD67314 ObjCreditsMakePage
+7FD67868 ObjCreditsRoll
+7FDE0470 kCreditsScales          # of the three sizes of text
+800957E8 gCreditsText            # -> the text, see include/Game/ObjCredits.hpp

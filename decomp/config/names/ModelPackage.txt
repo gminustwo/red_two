@@ -1,0 +1,91 @@
+# Models by name and their instances ("opkg"); the source file goes on to 0x7FC14850
+7FC0F8B0 ModelFindShape                # (node, kind) the first shape of a kind in a tree of a collision file
+7FC0F9B0 PackageFindSphere             # (package) its sphere: from the collision file, or else the skeleton's
+7FC0FA80 ModelsInit                    # (?, whether there are reflections) clears the state, makes the lists and the two pools; called by GameModeOpen
+7FC0FD18 ModelsShutdown                # false while there are packages; called by GameModeClose
+7FC0FD98 PackageExists                 # (name)
+7FC0FE10 opkgRegisterStaticPackage     # (path, four files, ?) the game's own name, from its message
+7FC0FFA4 opkgDuplicateStaticPackage    # (path, four files) the same; the files were prepared before
+7FC10150 PackageFree                   # (package) false while it has models
+7FC102A0 PackageDrop                   # (name)
+7FC1032C PackageDropAll                # called by GameModeClose
+7FC10390 ModelNew                      # (package name, animation slots) -> handle
+7FC10624 ModelDelete                   # (handle)
+7FC106FC ModelExists                   # (handle)
+7FC1074C ModelSetX154                  # (handle, value) -> the old one
+7FC107AC ModelX154                     # (handle)
+7FC10804 ModelSetFlags                 # (handle, set, clear) flags added to those of every draw
+7FC10868 ModelSetColor                 # (handle, r, g, b, a)
+7FC108E8 ModelSetAlpha                 # (handle, a)
+7FC10958 StaticModelSetColor           # (model, r, g, b, a)
+7FC10994 StaticModelSetAlpha           # (model, a)
+7FC109B4 StaticModelNew                # (name, four files, ?) a model without package and handle
+7FC10A94 ModelFindTexture              # (handle, name)
+7FC10B1C StaticModelFromPackage        # (name)
+7FC10BD8 StaticModelDelete             # (model)
+7FC10C00 ModelPrepareAnim              # (handle, animation, out) makes its offsets pointers the first time; its start and end
+7FC10CC4 ModelAnimRange                # (handle, animation, out) its start and end
+7FC10D2C ModelAnimMove                 # (handle, animation, out, scale) how far it moves the model
+7FC10DC8 ModelStartAnim                # (handle, range, slot)
+7FC10E78 ModelStopAnim                 # (handle, slot)
+7FC10EF4 ModelSetAnimWeight            # (handle, slot, weight) a guess
+7FC10F70 ModelSetX140                  # (handle, bytes)
+7FC10FE8 ModelSetAnimTime              # (handle, time, slot)
+7FC11064 ModelCamera                   # (handle, index, out) a camera inside the model
+7FC111C4 ModelLight                    # (handle, index, out) a light inside the model
+7FC11370 ModelAnimFloat                # (handle, offset, slot) one animated value
+7FC113E0 ModelAnimWord                 # (handle, offset, slot)
+7FC11450 ModelSetAnimFloat             # (handle, offset, slot, value)
+7FC114C0 SceneTrackGet                 # (out, table, index) a track of a cutscene
+7FC11528 ModelAnimValues               # (out, handle)
+7FC115DC ModelBone                     # (out, handle, place, bone) the bone's matrix in the world
+7FC11678 ModelBoneUnscaled             # the same without scale
+7FC1171C ModelBonePlace                # (out, handle, place, bone)
+7FC1180C ModelBonePos                  # (out, handle, place, bone)
+7FC118F4 ModelsSetCamera               # (camera) for the frame
+7FC11904 ModelsSetProjection           # from the camera
+7FC11964 ModelsFrameBegin
+7FC119D4 ModelsFrameEnd
+7FC11A04 ModelsFlush                   # draws what the renderer has kept back, a guess
+7FC11A28 ModelPoseFor                  # (user, handle) ModelPose, and sets what draw callbacks are for
+7FC11AA0 ModelPose                     # (handle) works the bones out
+7FC11B14 ModelBeforeVertices           # draw callback; which of the two kinds is which is a guess
+7FC11B64 ModelAfterVertices
+7FC11BB8 ModelBeforeMaterial
+7FC11C0C ModelAfterMaterial
+7FC11C5C ModelSetCallback              # (handle, what, when, function)
+7FC11D84 ModelDepth                    # (handle) in front of the camera at the last draw
+7FC11DDC ModelDraw                     # (handle, pass, place, flags, ?) -> false when out of sight
+7FC11FE4 ModelDrawAt                   # (handle, pass, turn, position, flags)
+7FC12164 StaticModelDraw               # (model, place, pass, flags)
+7FC12260 ModelGetCollision             # (handle)
+7FC122BC StaticModelCollision          # (model)
+7FC122D4 ModelBoneInModel              # (handle, bone, copy or 0) its matrix without the model's place
+7FC12398 ModelBoneList                 # (out, max, handle, bone) read from the code
+7FC12594 ModelGetBody                  # (handle)
+7FC125EC ModelLocalSphere              # (handle, out)
+7FC126D4 StaticModelSphere             # (model, out)
+7FC12734 ModelWorldSphere              # (place, model, out or 0)
+7FC12848 ModelSphereAt                 # (place, handle, out)
+7FC128D4 ModelTurnedBox                # (handle, place out, half out)
+7FC129FC ModelBox                      # (handle, out)
+7FC12AB0 StaticModelBox                # (model, out)
+7FC12B20 ModelMoved                    # (handle) forgets the sphere in the world
+7FC12B74 CameraSeesSphere              # (sphere, camera) against five planes
+7FC12CA4 CameraSeesPoint               # (radius, point, camera)
+7FC12DC8 ModelSetReflects              # (handle) if the mission has reflections
+7FC12E4C ModelReflect                  # (handle, place) asks for a reflection in the water
+7FC12FD4 ReflectionPoolNew             # (count, size, count, size)
+7FC13088 ReflectionPoolDelete
+7FC13124 ReflectionPoolReset
+7FC13140 ReflectionPoolAsk
+7FC13220 ReflectionPoolUpdate          # the nearest get one
+7FC13434 ModelSetShadow                # (handle, size, flags)
+7FC134DC ModelShadow                   # (handle, place, always, scale) draws it or asks for a shared one
+7FC13790 ShadowPoolNew                 # (count, size, count, size)
+7FC13844 ShadowPoolDelete
+7FC138DC ShadowPoolReset
+7FC138F0 ShadowPoolAsk
+7FC139CC ShadowPoolUpdate              # the nearest get one
+# Data
+7FDE9AD0 gModels                       # packages, instances and the pools

@@ -1,0 +1,12 @@
+# The briefing room
+7FD7F6B8 BriefingText
+7FD7F6F0 BriefingSetMissions
+7FD7F870 BriefingGetMissions
+7FD7F9AC BriefingOpen
+7FD80300 BriefingClose
+7FD80444 BriefingShowPrice
+7FD8057C BriefingFirstPart
+7FD806C0 BriefingUpdate
+7FD81AA0 BriefingDraw
+7FD81E1C BriefingLightMix
+7FD82100 BriefingGetLight

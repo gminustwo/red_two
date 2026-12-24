@@ -1,0 +1,21 @@
+7FC8A500 IonSparksAdd            # (target, look, until it is destroyed) -> its id
+7FC8A56C IonSparksNew
+7FC8A5C4 IonSparksDestroy        # +0x50 of the table
+7FC8A5FC IonSparksDelete         # +0x08 of the table: the destructor
+7FC8A660 IonSparksInit
+7FC8A7F0 IonSparksUpdate         # +0x0C of the table
+7FC8A9E0 IonSparksLoad           # the three textures
+7FC8AA78 IonSparksUnload
+7FC8AAD0 IonSparksSetUpDraw      # (angles, scale, scale, look)
+7FC8AF88 IonSparksDraw           # +0x14 of the table
+7FC8B040 IonBeamAdd              # (from, to, alpha)
+7FC8B158 IonBeamsDraw
+7FDC9E40 gIonSparksTexture
+7FDC9E70 gIonBeamTexture
+7FDC9EA0 gIonBeamAngles
+7FDC9EF8 gIonSparksTable         # its virtual functions
+7FDF4150 gIonLooks               # the textures
+7FDF41D4 gIonBeams               # this frame's
+80093BDC gIonSparksColor
+80093BE0 gIonBeamColor
+80095EE8 gNumIonBeams

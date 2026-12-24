@@ -1,0 +1,103 @@
+# The big ships that fly by themselves. The class names are in the game's type information; their tables are named in the
+# source. The functions of their glows and lights are told apart by those tables too.
+7FCF5990 NewEngineSound::NewEngineSound   # emitted before this file, by the first one that needs it
+7FCF5990 LoopSound::Init
+7FCF59C4 NewAi::NewAi            # the constructor of AI, like that one
+7FCF59C4 NewAi::__ct
+7FD076A8 CapitalShipUpdate
+7FD076F4 CapitalShipUpdateAsleep
+7FD0775C CapitalShipX44
+7FD07764 CapitalShipSceneCue
+7FD077E8 CapitalShipUpdateSound
+7FD07818 CapitalShipDraw
+7FD078D0 CapitalShipDamage
+7FD079B4 CapitalShipWreck
+7FD079E4 CapitalShipHitSound
+7FD07A08 CapitalShipDeathSound
+7FD07A38 CapitalShipHitEffect
+7FD07CAC CapitalShipDeathEffect
+7FD07DFC RebelCruiserGlowBones
+7FD07E08 CapitalShipDelete
+7FD07E8C RebelCruiserUpdateSound
+7FD07ED8 RebelCruiserDeathSound
+7FD07F08 RebelCruiserUpdate
+7FD07F80 RebelCruiserDraw
+7FD08078 RebelCruiserIsonGlowBones
+7FD08084 RebelCruiserIsonDeathSound
+7FD080B4 RebelCruiserIsonDraw
+7FD081AC BlockadeRunnerGlowBones
+7FD081D0 BlockadeRunnerNew       # called by LevelObjectSpawn
+7FD08264 BlockadeRunnerDeathSound
+7FD08294 BlockadeRunnerUpdate
+7FD083F8 BlockadeRunnerDraw
+7FD084F0 SlaveGunDelete
+7FD08584 SlaveGunUpdate
+7FD085E0 SlaveGunFire
+7FD08708 RebelTransportGlowBones
+7FD0872C RebelTransportDeathSound
+7FD0875C RebelTransportDraw
+7FD08908 RebelTransportX44
+7FD08914 CalamariCruiserGlowBones
+7FD08938 CalamariCruiserUpdateSound
+7FD08984 CalamariCruiserUpdate
+7FD089F0 CalamariCruiserDeathSound
+7FD08A20 CalamariCruiserDraw
+7FD08B20 CalamariCruiserFire
+7FD08C58 CalamariHeadquarterGlowBones
+7FD08C7C CalamariHeadquarterUpdateSound
+7FD08CC8 CalamariHeadquarterUpdate
+7FD08D34 CalamariHeadquarterDeathSound
+7FD08D64 CalamariHeadquarterDraw
+7FD08E64 CalamariHeadquarterFire
+7FD08FA0 ImperialTankerGlowBones
+7FD08FD4 ImperialTankerUpdate
+7FD090F4 ImperialTankerUpdateAsleep
+7FD09168 ImperialTankerDeathSound
+7FD09198 ImperialTankerDraw
+7FD092B0 ImperialTankerGetGroups
+7FD092C4 ImperialTankerGetBones
+7FD092FC ImperialTankerDelete
+7FD09398 ImperialTankerGlowParams
+7FD093D4 CalamariHeadquarterDelete
+7FD09468 CalamariHeadquarterGlowParams
+7FD0948C CalamariCruiserDelete
+7FD09520 CalamariCruiserGlowParams
+7FD09544 RebelTransportDelete
+7FD095D8 RebelTransportGlowParams
+7FD095FC BlockadeRunnerDelete
+7FD096A0 BlockadeRunnerGlowParams
+7FD096AC RebelCruiserIsonDelete
+7FD09740 RebelCruiserIsonGlowParams
+7FD0974C RebelCruiserDelete
+7FD097E0 RebelCruiserGlowParams
+7FD097EC ImperialTankerLightsBones     # these two are in the lights' table: from the lights to the ship
+7FD097F4 ImperialTankerLightsGroups
+7FD9563C CapitalShipSetUp         # these come from the same file, but the linker put them elsewhere
+7FD957DC RebelCruiserNew
+7FD95870 RebelCruiserDestroy      # +0x50 of its table, like the others
+7FD958B8 RebelCruiserInit         # (object, level object), like the others
+7FD95934 RebelCruiserIsonNew
+7FD959C8 RebelCruiserIsonDestroy
+7FD95A10 RebelCruiserIsonInit
+7FD95A8C BlockadeRunnerLoad
+7FD95AB0 BlockadeRunnerDestroy
+7FD95B44 BlockadeRunnerInit
+7FD95CEC SlaveGunLoad
+7FD95D0C SlaveGunNew
+7FD95DD0 SlaveGunDestroy
+7FD95E1C SlaveGunInit
+7FD96070 RebelTransportNew
+7FD9610C RebelTransportDestroy
+7FD9615C RebelTransportInit
+7FD96204 CalamariCruiserNew
+7FD962A0 CalamariCruiserDestroy
+7FD962F0 CalamariCruiserInit
+7FD963C8 CalamariHeadquarterNew
+7FD96464 CalamariHeadquarterDestroy
+7FD964B4 CalamariHeadquarterInit
+7FD9658C ImperialTankerNew
+7FD9664C ImperialTankerDestroy
+7FD966AC ImperialTankerInit
+80096070 gRunnerGunPivotKnown
+7FDF81E8 gRunnerGunPivots
+80094B20 kTankerLightBones2

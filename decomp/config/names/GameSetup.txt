@@ -1,0 +1,22 @@
+# Loading and unloading a level or a menu, and the steps all frame loops share
+7FC02334 GameModeOpen            # (0 mission or scenes, 1 hangar, 2 briefing, 3 front end)
+7FC023C4 GameModeClose
+7FC0243C TimersUpdate            # counts down the timers that run (64) and marks those that ran out
+7FC02564 StartScriptsRun         # the scripts of "player_StartPosition"
+7FC0260C LevelLoad               # "staticGame", then the shared package of the mission and that of its first part
+7FC0284C LevelUnload
+7FC0294C LevelNextPart
+7FC02BA4 LevelReset
+7FC02C04 MenuLoad                # "staticGame" only, for the briefing and the front end
+7FC02C60 MenuUnload
+7FC02CA0 FrameClockReset
+7FC02CF0 FrameBegin
+7FC02D24 FrameInput
+7FC02D70 FrameSound              # (dt)
+7FC02DA4 FrameCamera
+7FC02E14 FrameDraw
+7FC02E44 FrameEnd                # (whether to draw fn_7FCDA380's)
+7FDE84A4 gTimers                 # seconds left of the scripts' timers
+80095D20 gTimersRunning          # a bit for each
+80095D28 gTimersDone
+80095D38 gSharedBytesFree        # free main memory once the mission's shared package is loaded

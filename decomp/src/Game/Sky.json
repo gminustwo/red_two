@@ -1,0 +1,3 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks", "-fcheck-new"], "mwcc": ["-inline", "auto"], "expanded": ["operator new"],
+ "types": {"SkyClouds": {"mNumLayers": [0, 4]}, "SkyCloudLayer": {"mTexture": [0, 2]},
+           "Game": {"mMission": [0, 25], "mMissionPart": [0, 3]}}}

@@ -1,0 +1,12 @@
+7FD69240 FrontEndUnusedNew         # memory that nothing uses
+7FD692AC FrontEndUnusedDelete
+7FD69300 FrontEndIsDemo            # whether this is the demo
+7FD69314 FrontEndBegin             # when the game starts
+7FD69334 FrontEndReset             # screen 21 comes next, and the demo begins with its first mission
+7FD69370 FrontEndNew               # makes lbl_800962E8
+7FD6942C FrontEndInit              # loads all, then shows the screen for where the game comes from
+7FD6A0F0 FrontEndDelete
+7FD6A290 FrontEndUpdate            # every frame: buttons, the change of screens, rows, fades, the movie behind
+7FD6AD9C FrontEndSetObjects        # the animated models of the next screen; the ones there leave
+7FD6AF54 FrontEndMarkRow           # the chosen row blinks, the others don't
+7FD6B144 FrontEndDrawPages         # draws it, during a wipe both pages

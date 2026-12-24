@@ -1,0 +1,5 @@
+{"opt": "-O2",
+ "flags": ["-finline-hint-functions", "-fno-delete-null-pointer-checks", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-mllvm", "-opt-disable=deadargelim"],
+ "mwcc": ["-inline", "auto,level=3"],
+ "skip": {
+  "_ZN9NewObjectC2Ev": "WObject's constructor, here for the ones that call it"}}

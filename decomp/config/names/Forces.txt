@@ -1,0 +1,33 @@
+# What acts on the particles: PHYSICSforce, PHYSICSforceDrag, PHYSICSforceGravity, PHYSICSforceSphere, PHYSICSforceSpring.
+7FC2AAA8 PhysicsForce::PhysicsForce
+7FC2AAA8 PhysicsForce::__ct
+7FC2AAA8 PhysicsForce
+7FC2AAA8 _ZN12PhysicsForceC2Ev
+7FC2AB2C DragForce::DragForce
+7FC2AB2C DragForce::__ct
+7FC2AB2C DragForce
+7FC2AB2C _ZN9DragForceC2Ef
+7FC2ABE4 DragForceApply              # the table's +0x10
+7FC2AC88 GravityForce::GravityForce
+7FC2AC88 GravityForce::__ct
+7FC2AC88 GravityForce
+7FC2AC88 _ZN12GravityForceC2EPK4Vec3
+7FC2AD54 GravityForceApply
+7FC2ADC0 SphereForce::SphereForce
+7FC2ADC0 SphereForce::__ct
+7FC2ADC0 SphereForce
+7FC2ADC0 _ZN11SphereForceC2Ev
+7FC2AE90 SphereForceApply
+7FC2B0CC SpringForce::SpringForce
+7FC2B0CC SpringForce::__ct
+7FC2B0CC SpringForce
+7FC2B0CC _ZN11SpringForceC2Ev
+7FC2B1A8 SpringForceAddStiffness     # +0x0C
+7FC2B244 SymmetricMatrixAt           # (matrix, row, column) -> the number
+7FC2B288 SpringForceApply
+# tools/match.py reads a class's name only up to a capital F, so the constructors go by these names there
+7FC2AAA8 Physics::__ct
+7FC2AB2C Drag::__ct
+7FC2AC88 Gravity::__ct
+7FC2ADC0 Sphere::__ct
+7FC2B0CC Spring::__ct

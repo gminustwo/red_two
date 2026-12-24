@@ -1,0 +1,46 @@
+# The weapons of the player's craft
+7FC38D30 CraftWeaponsLoad            # the first ones are in the weapons' part of the base craft's table, 7FDBE554: +08
+7FC38D64 CraftWeaponsReset           # +2C
+7FC38DD8 CraftWeaponsDrop            # +0C
+7FC38DF8 CraftWeaponsShow            # +24
+7FC38E20 CraftWeaponsHide            # +28
+7FC38E38 CraftWeaponsUpdate          # +30
+7FC38E9C CraftWeaponsDisable         # +34
+7FC38EEC CraftWeaponsEnable          # +38
+7FC38F48 CraftChargeSound            # +80
+7FC38F70 CraftNoTargets              # +5C
+7FC38FA0 CraftWeaponsDraw            # +50
+7FC39018 CraftReticleOn              # +3C
+7FC39024 CraftReticleOff             # +40
+7FC39030 CraftReticleUnhide          # +44
+7FC39058 CraftReticleHide            # +48
+7FC3906C PlayerReticleDraw
+7FC390AC LasersInit
+7FC390BC LasersDelete
+7FC3911C LasersReset                 # (lasers, better bolts)
+7FC39198 LasersTrigger               # (lasers, input, seconds): how to fire now, 0 to 3
+7FC39470 LasersBolt                  # (lasers, charged): the kind of bolt
+7FC394A0 MissilesLoad                # (missiles, craft, slot)
+7FC3952C MissilesDrop
+7FC3957C MissilesDisable
+7FC395F8 MissilesEnable
+7FC3962C MissilesReset
+7FC399DC GunTrigger                  # for MissilesFireGun: 1 pressed, 3 again while held
+7FC39AC0 MissilesSetSlot
+7FC39AC8 MissilesSlot
+7FC39AD0 MissilesUnlock              # the missiles' table, 7FDBE8D4: +08
+7FC39B08 MissilesLock                # +0C
+7FC39B40 MissilesTargets
+7FC39B64 MissilesForgetTargets
+7FC39B88 MissilesDraw                # +10: the marks
+7FC39BF0 MissilesFireAtOne
+7FC39E00 MissilesNoSound             # +18
+7FC39E04 MissilesNoMuzzle            # +14
+7FC39E0C MissilesUpdate
+7FC3A070 MissilesFirePairs
+7FC3A220 MissilesFireBomb            # a guess
+7FC3A348 MissilesFireAtFour
+7FC3A628 MissilesFireMine            # a guess
+7FC3A7A0 MissilesTurret
+7FC3AE30 TurretStop
+7FC3AF30 MissilesFireGun

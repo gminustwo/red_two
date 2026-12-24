@@ -1,0 +1,14 @@
+# Rocks and wreckage that fly along a path. The game's type information names the classes: OBJasteroid (table 7FDD2450) and
+# OBJspaceDebris (7FDD23E8), whose methods these are
+7FD05290 ObjAsteroidDelete
+7FD05304 ObjAsteroidUpdate          # turns it by two rates
+7FD053B4 ObjAsteroidUpdateAsleep
+7FD053D8 ObjAsteroidDamage          # and sparks
+7FD05544 ObjAsteroidDraw
+7FD055AC ObjSpaceDebrisDelete
+7FD94180 ObjAsteroidNew             # these come from the same file, but the linker put them elsewhere
+7FD941F0 ObjAsteroidDestroy         # +0x50 of its table
+7FD94268 ObjAsteroidInit            # (object, level object)
+7FD943E8 ObjSpaceDebrisNew
+7FD94464 ObjSpaceDebrisDestroy
+7FD944DC ObjSpaceDebrisInit

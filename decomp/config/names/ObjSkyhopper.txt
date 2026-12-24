@@ -1,0 +1,18 @@
+# The skyhopper that others fly, OBJskyhopper in the game's type information: the methods in its table 7FDCF9CC, and those of
+# its glow and flames
+7FCFD950 ShipFlamesNew           # the constructors of the parts that all craft's have, FXCraftPlasma and PLAYERcraftGlowFX
+7FCFD960 ShipGlowNew
+7FD903A8 ObjSkyhopperNew
+7FD904A8 ObjSkyhopperInit
+7FD90658 ObjSkyhopperDestroy
+7FCFD984 ObjSkyhopperUpdate
+7FCFD9DC ObjSkyhopperDraw
+7FCFDACC ObjSkyhopperUpdateAsleep
+7FCFDB40 ObjSkyhopperSceneCue    # cue 8: the engine's sound, off for 0 and on for 2
+7FCFDBC4 ObjSkyhopperFire
+7FCFDC68 ObjSkyhopperGlowStart
+7FCFDC94 ObjSkyhopperGlowBones
+7FCFDCA8 ObjSkyhopperFlamesBones
+7FCFDCBC ObjSkyhopperFlamesStart
+7FCFDCF4 ObjSkyhopperDelete
+80099F40 kSkyhopperEngineBones

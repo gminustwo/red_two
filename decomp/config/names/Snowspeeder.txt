@@ -1,0 +1,52 @@
+# The snowspeeder. The names in the game's type information: PLAYERconfigEntrySnowspeeder, PLAYERcockpitSnowspeeder,
+# PLAYERcraftSnowspeeder, ...SnowspeederSecondaryWeaponVars. "table" is the craft's table of virtual functions at 7FDC5838;
+# the weapons' part has its own inside it, at +0x54. It has no effects of its own.
+7FC5F2F0 SnowspeederLoadData         # speeds, turning, "snowspeeder"
+7FC5F510 SnowspeederCockpitInit      # cockpit's table +0x54
+7FC5F534 SnowspeederCockpitReset     # +0x5C
+7FC5F5D8 SnowspeederCockpitSetCraft  # +0x60: dynamic_cast to PLAYERcraftSnowspeeder
+7FC5F6CC SnowspeederCreate           # new, then the table's +0xD8; called by CraftCreate for class 4
+7FC5F808 SnowspeederResetInput       # +0xE4
+7FC5F840 SnowspeederEngineSound      # +0x100
+7FC5F8A0 SnowspeederReset            # +0x10C
+7FC5FADC SnowspeederMakeCockpit      # +0xE8
+7FC5FB70 SnowspeederSetEngines       # +0x260
+7FC5FBA8 SnowspeederCrashShare       # +0x278
+7FC5FBDC SnowspeederIsTowing         # +0x174: the cable is out
+7FC5FC04 SnowspeederCeiling          # +0x1AC
+7FC5FC28 SnowspeederCeilingPart      # +0x12C
+7FC5FC74 SnowspeederYawFactor        # +0x194
+7FC5FD80 SnowspeederPitchFactor      # +0x198
+7FC5FE8C SnowspeederBoostCharge      # +0x16C
+7FC5FEBC SnowspeederSlowest          # +0x23C
+7FC5FF38 SnowspeederFastest          # +0x234
+7FC5FFB4 SnowspeederBoost            # +0x17C
+7FC60090 SnowspeederPoseModel        # +0x2E0
+7FC60120 SnowspeederUpdate           # +0x18C
+7FC60CE4 SnowspeederViewWidth        # +0x308
+7FC60D34 SnowspeederView1            # +0x314 and on: one camera view each
+7FC60DAC SnowspeederView2
+7FC60E2C SnowspeederView3
+7FC60EAC SnowspeederMayChangeView    # +0x334
+7FC60F00 SnowspeederMayTurnView      # +0x338
+7FDC54F0 kSnowspeederEyes
+7FDC54FC kSnowspeederEngines
+# Weapons
+7FDC5CF0 kSnowspeederGuns            # bones of the craft, then of the cockpit
+7FDC5D00 kSnowspeederTubes           # all 0
+7FC60FC4 SnowspeederFire             # (lasers, 1 two bolts in turn, 2 one bolt, 3 both guns with strong bolts)
+7FC61614 SnowspeederMissileMuzzle    # (missiles, out, craft, stay) -> bone
+7FC616F4 SnowspeederWeaponsInit      # (craft, slot, link); weapons' table +0x08
+7FC61768 SnowspeederWeaponsReset     # +0x2C
+7FC617D8 SnowspeederWeaponsClose     # +0x0C
+7FC61824 SnowspeederWeaponsUnlock    # +0x24
+7FC61868 SnowspeederWeaponsLock      # +0x28
+7FC618AC SnowspeederWeaponsDisable   # +0x34
+7FC61918 SnowspeederWeaponsEnable    # +0x38
+7FC61984 SnowspeederLaserCharge      # +0x58
+7FC6198C SnowspeederSetSlot          # +0x1C
+7FC619B0 SnowspeederGetSlot          # +0x20
+7FC619D4 SnowspeederTargets          # +0x5C
+7FC619F8 SnowspeederForgetTargets    # +0x60
+7FC61A1C SnowspeederDrawMarks        # +0x50
+7FC61A7C SnowspeederWeaponsUpdate    # +0x30: only the lasers fire

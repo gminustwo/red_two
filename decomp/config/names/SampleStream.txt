@@ -1,0 +1,5 @@
+# Long sounds from the disc, MusyX's virtual samples (Game/SampleStream.cpp).
+7FD4D4C0 SampleStreamRead       # (result, file) a half has been read
+7FD4D730 SampleStreamCallback   # (reason, info) for MusyX; -> how many samples it may go on
+7FD4DF08 SampleStreamInit
+7FE1A6D0 gSampleStreams         # 6

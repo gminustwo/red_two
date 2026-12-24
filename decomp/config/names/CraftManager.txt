@@ -1,0 +1,31 @@
+# The player's craft: making it, its files, its places. Read from the code unless noted.
+7FC436B8 CraftManagerInit        # empties everything, then makes the buffers and loads the roll animation
+7FC43828 CraftMakeBuffers        # finds the largest craft files and allocates buffers that hold any of them
+7FC43A24 CraftManagerReset       # before another part of a mission: keeps files and buffers
+7FC43C28 CraftFindStart          # finds player_StartPosition and takes the level's bounds from it
+7FC44200 CraftDrop               # stores the craft's state by class, deletes it
+7FC445BC CraftName               # class -> the word in the names of its files
+7FC44880 CraftReadAheadDone      # whether all three files are in ARAM
+7FC44A2C CraftUnload             # drops the files and models CraftLoadModel, CraftLoadTextures and CraftLoadCockpit loaded
+7FC44E4C CraftLoadForView        # cockpit or craft textures, whichever the camera's mode needs
+7FC44EE4 CraftLendTextures       # empties the texture buffer and tells its address and size
+7FC44FCC CraftSetPlace           # where the next craft starts: the place given, the player's start or 10 up
+7FC450A8 CraftSetStart           # the same from a level object; called by the mission scripts
+7FC45144 CraftRespawn            # puts the craft at its start, runs the start's script; waits while paused
+7FC453A4 CraftMoveTo             # (manager, place, keep state)
+7FC4550C CraftClearSaves
+7FC45638 CraftStore              # (manager, save) place, shield and more of the craft
+7FC45708 CraftRestore            # (manager, save, what) the way back
+7FC45838 CraftChange             # another class of craft at the same place
+7FC459C0 CraftSetPaused          # true as the pause menu opens (7FD56AD8), false as it closes (7FD56D00)
+7FC45BD0 CraftManagerUpdate      # every frame, with the time step
+7FC45DAC CraftGetView            # (manager, view 0-16, out) offsets of the camera, asked by 7FC1A490
+7FC45F54 MissionCraft            # mission -> class of craft
+7FC45FCC CraftChoose             # the same, but the hangar's choice counts
+7FC4624C CraftLoadRoll           # tbXWing and its animation
+7FC462C4 CraftFreeRoll
+7FC46308 CraftRollMatrix         # (manager, out, base, bone, time 0-1)
+7FC46428 PlayerOutOfBounds       # asked by the HUD every frame: outside the inner box, not yet turned back
+# Data
+7FDBEA10 kMissionCraft           # class of craft for each mission
+7FDBEA78 kHangarCraft            # class of craft for each choice of the hangar

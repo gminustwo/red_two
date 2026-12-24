@@ -1,0 +1,9 @@
+800094EC VMSaveFloats
+8000964C VMLoadFloats
+80009880 VMDsiEnter              # turns translation on, goes on at VMDsiEntry
+800098A8 VMDsiStub
+80009A78 VMIsiEnter
+80009AA0 VMIsiStub
+# Data
+80095D00 gDsiHandler
+80095D04 gIsiHandler

@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-inline", "auto", "-bool", "off", "-char", "unsigned"],
+  "flags": ["-fno-inline-functions", "-fno-delete-null-pointer-checks", "-fwrapv", "-funsigned-char"]
+}

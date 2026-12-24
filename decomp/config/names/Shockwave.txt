@@ -1,0 +1,12 @@
+# Flat shapes that grow and fade out within a second
+7FC79338 ShockwavesOpen          # (count): how many there can be
+7FC793AC ShockwavesClose
+7FC793F0 ShockwavesClear
+7FC794C4 ShockwaveAdd            # (kind, place)
+7FC795F0 ShockwavesUpdate        # (seconds)
+7FC7970C ShockwavesDraw
+7FC799AC ShockwaveTake           # a free one, or else the oldest
+7FC79A50 ShockwaveClose          # gives its mesh back
+80095EA0 gShockwaves
+8005CCB0 kRingCorners
+8005CCE0 kBeamCorners

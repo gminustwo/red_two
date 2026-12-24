@@ -1,0 +1,48 @@
+# The gunner's place in the Falcon, like Falcon.txt. "table" is the craft's table of virtual functions at 7FDC17A0.
+7FC5295C FalconGunLoadData           # "falcongun"
+7FC52B84 FalconGunCockpitInit        # cockpit's table +0x54
+7FC52BA8 FalconGunCockpitReset       # +0x5C
+7FC52CF4 FalconGunCockpitSetCraft    # +0x60: dynamic_cast to PLAYERcraftFalconGun
+7FC532C4 FalconGunCockpitPose        # +0x70
+7FC53364 FalconGunCockpitAim         # +0x68, where the others turn the pilot's head
+7FC52DEC FalconGunCreate             # called by CraftCreate for class 7
+7FC52EE8 FalconGunEngineSound        # table +0x100
+7FC52F48 FalconGunReset              # +0x10C
+7FC52F68 FalconGunMakeCockpit        # +0xE8
+7FC5301C FalconGunSetEngines         # +0x260
+7FC5305C FalconGunViewCockpit        # +0x310 and on: one camera view each
+7FC530CC FalconGunView1
+7FC5313C FalconGunView2
+7FC531B4 FalconGunView3
+7FC5322C FalconGunStartView          # +0x2F8
+7FC53258 FalconGunResetInput         # +0xE4
+7FC532B4 FalconGunNoChaser           # +0xF0
+7FC53B14 FalconGunFollowCamera       # +0x110: as CraftFollowCamera
+7FC53C60 FalconGunNoSteer            # +0x190
+7FC53C64 FalconGunNoFly              # +0x240: stands still
+7FC53C84 FalconGunCameraControl      # +0x304
+7FC53D54 FalconGunNoThrottle         # +0x178
+7FC53D58 FalconGunAimPlace           # +0x108: the bone that the lasers are aimed along
+7FC53DA0 FalconGunNoMove             # +0x1C
+7FC53DA4 FalconGunViewTarget         # +0x330
+7FC53DC0 FalconGunViewSeat           # +0x32C
+# Weapons
+7FDC1C58 kFalconGunGuns
+7FDC1C98 kFalconGunTubes
+7FC53E4C FalconGunFire               # (lasers, 1 two shots, 2 one, 3 four at once)
+7FC54370 FalconGunMissileMuzzle
+7FC54450 FalconGunWeaponsInit        # table +0x360
+7FC544C4 FalconGunWeaponsReset
+7FC54534 FalconGunWeaponsClose
+7FC54580 FalconGunWeaponsUnlock
+7FC545C4 FalconGunWeaponsLock
+7FC54608 FalconGunWeaponsDisable
+7FC54674 FalconGunWeaponsEnable
+7FC546E8 FalconGunSetSlot
+7FC5470C FalconGunGetSlot
+7FC54730 FalconGunTargets
+7FC54754 FalconGunForgetTargets
+7FC54778 FalconGunDrawMarks
+7FC5477C FalconGunWeaponsUpdate
+7FC547F4 FalconGunMissileSound
+7FD4E230 TurnSound::TurnSound

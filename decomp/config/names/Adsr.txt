@@ -1,0 +1,2 @@
+# MusyX's envelopes. Names are ours.
+8001B700 AdsrNext                   # the next state that takes time

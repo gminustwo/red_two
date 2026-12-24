@@ -1,0 +1,38 @@
+# Plays a model's animations, several at a time; ANIMhandler in one of the game's messages
+7FC96DDC AnimGroupUpdate         # (group, dt)
+7FC96F88 AnimGroupFind           # (group, id, out index)
+7FC96FF8 AnimGroupStart
+7FC9718C AnimPlay                # (handler, group, id, user, function, start)
+7FC972BC AnimHandler::AnimHandler    # (object, tracks, groups, model)
+7FC972BC AnimHandler::__ct
+7FC972BC AnimHandler
+7FC972BC _ZN11AnimHandlerC2EP7WObjectiij
+7FC974BC AnimHandlerDelete       # the destructor
+7FC97518 AnimSetNew              # (name, how many)
+7FC97548 AnimSetDelete
+7FC97570 AnimSetClear
+7FC97598 AnimSetAdd              # (set, file, its size) -> its id
+7FC975D0 AnimTrackSetTime
+7FC97618 AnimTrackStopped        # calls the track's function
+7FC97684 AnimTrackAction         # the same for an action
+7FC976E8 AnimTrackStart
+7FC978B4 AnimTrackFade
+7FC978E8 AnimTrackSetWeight
+7FC97910 AnimTrackSetEnds
+7FC97924 AnimTrackRestart
+7FC979D4 AnimTrackChange
+7FC97BA0 AnimTrackStop           # (track, whether to free the slot, whether to call its function)
+7FC97C5C AnimTrackUpdate         # -> 0 once it is over
+7FC97D40 AnimHandlerLoad
+7FC97D8C AnimHandlerMakeRoom     # stops the least important tracks when there are too many
+7FC981D8 AnimRankingSort
+7FC98468 AnimHandlerUpdate
+7FC98794 AnimHandlerTakeSlot     # ANIMhandler::_allocateTrack in its message
+7FC98818 AnimHandlerFreeSlot
+7FC98844 AnimBlend
+7FC98A34 AnimSwitch              # (handler, group, old id, new id, user, function)
+7FC98AE8 AnimHandlerStop
+7FC98BD4 AnimHandlerSetFloat
+7FC98C5C AnimsInit
+7FC98C84 AnimsClose
+80095F08 gAnimSets

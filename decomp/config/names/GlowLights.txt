@@ -1,0 +1,17 @@
+7FC8B82C GlowLightsOpen
+7FC8BAB8 GlowLightsClose
+7FC8BB48 GlowLightsUpdate
+7FC8C0D0 GlowsDraw
+7FC8C3D0 GlowBeamsDraw
+7FC8C7FC GlowFilesLoad
+7FC8C904 GlowFilesFree
+7FC8C9A4 GlowsAndBeamsDraw
+7FDF4558 gGlowSprites            # by color
+7FDF4634 gGlowBeamSprite
+7FDF4660 gGlowLists              # by color: numbers of glows
+7FDF4674 gGlowListCounts
+80093BF0 gGlowBeamColor
+80095EF0 gGlows
+80095EF4 gNumGlows
+80095EF6 gNumGlowBeams
+80095EF8 gGlowBeams

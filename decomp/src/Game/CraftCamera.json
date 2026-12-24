@@ -1,0 +1,18 @@
+{
+ "opt": "-O2",
+ "mwcc": [
+  "-inline",
+  "auto"
+ ],
+ "flags": [
+  "-finline-hint-functions",
+  "-fno-delete-null-pointer-checks",
+  "-ffp-contract=off"
+ ],
+ "expanded": [
+  "CraftCamera",
+  "~CraftCamera",
+  "_ZN11CraftCameraC2Ev",
+  "_ZN11CraftCameraD2Ev"
+ ]
+}

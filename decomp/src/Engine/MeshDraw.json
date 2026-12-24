@@ -1,0 +1,1 @@
+{"flags": ["-ffp-contract=off", "-mllvm", "-inline-threshold=1000"], "mwcc": ["-inline", "auto"]}

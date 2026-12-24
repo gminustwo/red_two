@@ -1,0 +1,59 @@
+# The snowspeeder's tow cable and a simpler one for the others. The class names are in the game's type information:
+# OBJtowCable (table 7FDD5C74), OBJminiTowCable (7FDD5BA4).
+7FD17180 TowCableGetPlace        # the gun's
+7FD171CC TowCableDelete
+7FD17244 TowCableInit
+7FD1731C TowCableClose
+7FD173CC TowCableReset
+7FD1757C TowCableGetNumSprings
+7FD17584 TowCableGetMost
+7FD1758C TowCableMake            # the particles, the springs between them and what they hit
+7FD17BD8 TowCableGetLength
+7FD17BE0 TowCableLoadTexture     # "weapons/towCable"
+7FD17CB8 TowCableNew
+7FD17D24 TowCableDestroy
+7FD17D5C TowCableMoveColliders
+7FD17F58 TowCableFindTarget
+7FD17FBC TowCableTow             # (cable, walker, its point)
+7FD18300 TowCableGetCount
+7FD18308 TowCableTie             # (cable, particle, point)
+7FD1841C TowCableMoveTied
+7FD18548 TowCableStart           # (cable, walker, point)
+7FD188C8 TowCableEnd             # (cable, whether the walker falls)
+7FD18A2C TowCableIsLow
+7FD18ACC TowCableIsGoingRound    # counts the rounds
+7FD18C58 TowCableWantsMore
+7FD18DF8 TowCableAddParticle
+7FD18FC8 TowCableTrip            # a camera that looks at the falling walker
+7FD19524 TowCableLettingGo
+7FD19588 TowCableLetGoEnd
+7FD196E4 TowCableStep
+7FD19888 TowCableUpdate
+7FD19C68 TowCableIsLettingGo
+7FD19C80 TowCableGetAngles       # degrees, for the gun
+7FD1A0CC TowCableDraw
+7FD1A158 TowCableStartView
+7FD1A348 TowCableUpdateView
+7FD1A620 TowCableEndView
+7FD1A7F4 TowCableDrawStart
+7FD1A8F0 TowCableDrawEnd         # nothing
+7FD1A8F4 TowCableDrawLines       # one line from particle to particle to the gun
+7FD1AABC MiniTowCableGetPlace
+7FD1AB10 MiniTowCableDelete
+7FD1AB98 MiniTowCableNew
+7FD1AC10 MiniTowCableDestroy
+7FD1AC48 MiniTowCableReset
+7FD1AC88 MiniTowCableStart
+7FD1AFBC MiniTowCableEnd
+7FD1B1A4 MiniTowCableUpdate
+7FD1B304 MiniTowCableTow         # (cable, owner, walker, the owner's bone, point)
+7FD1B498 MiniTowCableHide        # true
+7FD1B4A0 MiniTowCableIsLettingGo
+7FD1B4A8 TowCableGetLastPlace
+7FD1B4B0 TowCableHide
+80094F68 gTypeWObjectOfTowCable
+80094F7C gTypeAtatOfTowCable
+800960A0 gTowCableTexture
+800960A4 gNumTowCables
+7FDF8250 gTowCableTexObj
+7FDF8270 gTowCableMaterial

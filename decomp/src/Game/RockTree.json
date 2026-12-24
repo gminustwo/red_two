@@ -1,0 +1,2 @@
+{"flags": ["-ffp-contract=off", "-fno-inline-functions"],
+ "mwcc": ["-inline", "auto"]}

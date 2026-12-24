@@ -1,0 +1,58 @@
+# What the Rebels have on Hoth. The class names are in the game's type information: OBJhothGenerator (table 7FDD6258),
+# OBJhothIonCannon (7FDD61AC), OBJhothCannon (7FDD60FC), OBJhothTurret (7FDD6048), OBJhothObservationTower (7FDD5F94),
+# OBJhothCrates (7FDD5EA0), OBJhothIndestructible (7FDD5DEC).
+7FD1B528 HothGeneratorDelete
+7FD1B5AC HothGeneratorDraw       # (object, pass)
+7FD1B68C HothGeneratorDeathSound
+7FD1B6BC HothIonCannonDelete
+7FD1B750 HothIonCannonUpdate     # two shots, then it waits
+7FD1B854 HothIonCannonDraw
+7FD1B934 HothIonCannonFire
+7FD1B9F0 HothIonCannonDeathSound
+7FD1BA20 HothCannonDelete
+7FD1BAB4 HothCannonUpdate
+7FD1BB10 HothCannonFire
+7FD1BBE8 HothCannonDeathSound
+7FD1BC18 HothTurretDestroy
+7FD1BC64 HothTurretDelete
+7FD1BCF8 HothTurretUpdate
+7FD1BD54 HothTurretFire
+7FD1BE2C HothTurretTurning
+7FD1BE60 HothTurretWreck         # smoke, a burnt spot and its sound
+7FD1BFA8 HothTurretDeathSound
+7FD1BFD8 HothTowerDelete
+7FD1C06C HothTowerUpdate
+7FD1C0C8 HothTowerFire
+7FD1C1A0 HothTowerDeathSound
+7FD1C1D0 HothCratesDelete
+7FD1C254 HothIndestructibleDelete
+7FDD5D48 kHothTurretSmoke
+7FD99C3C HothGeneratorNew
+7FD99CE8 HothGeneratorDestroy
+7FD99D40 HothGeneratorInit
+7FD99DD0 HothIonCannonNew
+7FD99E4C HothIonCannonDestroy
+7FD99E98 HothIonCannonInit       # with a shadow only if it stands high over the ground, a guess
+7FD99F8C HothCannonLoad
+7FD99F9C HothCannonNew
+7FD9A060 HothCannonDestroy
+7FD9A0AC HothCannonInit
+7FD9A1D0 HothTurretLoad
+7FD9A1E0 HothTurretNew
+7FD9A2A4 HothTurretInit
+7FD9A3C4 HothTowerLoad
+7FD9A3D4 HothTowerNew
+7FD9A498 HothTowerDestroy
+7FD9A4E4 HothTowerInit
+7FD9A608 HothCratesNew
+7FD9A684 HothCratesDestroy
+7FD9A6D0 HothCratesInit
+7FD9A6FC HothIndestructibleNew
+7FD9A760 HothIndestructibleDestroy
+7FD9A7AC HothIndestructibleInit
+800960A8 gHothCannonPivotKnown
+800960A9 gHothTurretPivotKnown
+800960AA gHothTowerPivotKnown
+7FDF8408 gHothCannonPivot
+7FDF8414 gHothTurretPivot
+7FDF8420 gHothTowerPivot

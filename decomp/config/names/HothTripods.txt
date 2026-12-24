@@ -1,0 +1,28 @@
+# The guns on three legs of the soldiers on Hoth. The class names are in the game's type information: OBJhothTripod (table
+# 7FDD6954), OBJhothTripodRebel (7FDD68D4), OBJhothTripodImperial (7FDD6814), OBJimperialTripod (7FDD6750) and OBJrebelTripod
+# (7FDD6690).
+7FD1C2C8 HothTripodUpdate
+7FD1C350 HothTripodFire           # (object, gun), only for side 2
+7FD1C438 HothTripodDeathSound
+7FD1C468 HothTripodDelete
+7FD1C4FC HothTripodRebelDelete
+7FD1C5A0 HothTripodImperialDestroy
+7FD1C5EC HothTripodImperialDelete
+7FD1C690 HothTripodImperialInit   # (object, record), its plane from the level
+7FD1C6B8 ImperialTripodDelete
+7FD1C75C RebelTripodDelete
+7FD1C800 RebelTripodInit
+7FD9A7D4 HothTripodLoad
+7FD9A7F4 HothTripodInit           # (turret, record, kind, plane), for all four
+7FD9A9B4 HothTripodRebelNew
+7FD9AA38 HothTripodRebelDestroy
+7FD9AA84 HothTripodRebelInit
+7FD9AAAC HothTripodImperialNew
+7FD9AB30 ImperialTripodNew
+7FD9ABB4 ImperialTripodDestroy
+7FD9AC00 ImperialTripodInit
+7FD9AC28 RebelTripodNew
+7FD9ACAC RebelTripodDestroy
+7FDD62D8 kTripodKinds             # a TripodKinds
+800960B0 gTripodPivotKnown        # [4]
+7FDF8430 gTripodPivots            # [4]

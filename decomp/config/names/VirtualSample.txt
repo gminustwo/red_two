@@ -1,0 +1,8 @@
+# MusyX's virtual samples: played from a buffer that the game refills. Names are ours but for the snd* ones.
+80083860 gVirtualSamples
+8001BD58 VirtualSamplesInit
+8001BE78 VirtualSampleStart         # (voice): takes a buffer and tells the game
+8001C060 VirtualSampleStop          # (instance << 8 | voice)
+8001C10C VirtualBufferUpdate        # (buffer, sample): asks the game to refill what was played
+8001C2FC VirtualSamplesUpdate       # every 5 ms
+8001C5B4 VirtualBufferCopied          # the data has reached the sound memory

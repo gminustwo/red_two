@@ -1,0 +1,11 @@
+# The text that scrolls into the distance, OBJscroller (its table: 7FDE041C).
+7FD65DA4 ObjScrollerInit
+7FD65E94 ObjScrollerDestroy
+7FD65F1C ObjScrollerDelete
+7FD65F80 ObjScrollerIsDone
+7FD65F88 ObjScrollerUpdate
+7FD66098 ObjScrollerDraw
+7FD665BC ObjScrollerSetText
+7FD668FC ScrollerLetterSet
+7FD66A80 ScrollerLetterMove
+7FD66AB4 ScrollerSetUpDraw

@@ -1,0 +1,23 @@
+# OBJWorldDummy (the name is in the game's type information), table 7FDCE0F4
+7FCEE954 WorldDummyDestroy
+7FCEE98C WorldDummyDelete
+7FCEE9F0 WorldDummySetHandler
+7FCEEA00 WorldDummyOpen
+7FCEEA9C WorldDummyInit
+7FCEEB8C WorldDummyDamage
+7FCEEC10 GroundHitPlace
+7FCEED34 GroundHitDust
+7FCEEEBC GroundSprayMake
+7FCEEF9C GroundHitSpray
+7FCEF1B4 GroundHitSparks         # these five are named for what they start
+7FCEF354 GroundHitMetal
+7FCEF4E4 GroundSnowMake
+7FCEF5C8 GroundHitSnow
+7FCEF914 GroundHitLand           # goes on to 7FCF0007
+7FDF8128 gWorldDummy
+80096020 gSprayColor
+800941E8 gDustColor
+800941EC gSprayColors
+7FDCE0B0 gSprayPush
+7FDCE0BC gSnowColors
+7FDCE0CC gSnowPush

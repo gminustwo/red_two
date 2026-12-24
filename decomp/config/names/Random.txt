@@ -1,0 +1,15 @@
+# Random numbers (Park and Miller's 16807), all from one seed
+7FC24218 RandomSeed              # (seed or 0)
+7FC24238 Random                  # -> 1 to 0x7FFFFFFE
+7FC24294 RandomUpTo              # (last) -> 0 to last
+7FC24300 RandomRange             # (first, last) both included
+7FC24374 RandomFloat             # -> 0 to 1
+7FC243FC RandomFloatUpTo         # (last)
+7FC24488 RandomFloatRange        # (first, last)
+7FC2451C RandomFloatAround       # (size) -> -size to size
+7FC245B8 PseudoDes               # (left, right) "psdes" of Numerical Recipes in C, constants and all
+# Data
+80095E18 gRandom                 # the last number
+8005C788 kDesXor
+8005C798 kDesXor2
+8005C778 kPortBits               # PAD_CHAN0_BIT and so on, of System/Pad

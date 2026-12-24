@@ -1,0 +1,4 @@
+# Resources read by name
+7FC14968 ResourceSize            # (name) -> bytes, 0 if there is none
+7FC149F0 ResourceRead            # (name, heap flags, bytes to skip) -> new memory with the rest, or 0
+7FC14ABC ResourceReadPart        # (name, to, start, length) -> whether all of it was read

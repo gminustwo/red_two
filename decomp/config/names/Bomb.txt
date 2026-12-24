@@ -1,0 +1,31 @@
+# The bombs: WPNBombImage and WPNBomb. The names of the classes come from the game's type information, those of the virtual
+# functions from their places in the tables.
+7FC72140 BombImageDestroy
+7FC72190 BombDraw
+7FC72604 BombImageDelete                # the destructor
+7FC72668 BombDestroy
+7FC726E4 BombDelete                     # the destructor
+7FC72758 BombInit
+7FC72A00 BombAim
+7FC72AB0 BombTrace
+7FC72CEC BombGetAim
+7FC72D30 BombUpdate
+7FC73664 BombDrop                       # makes one
+7FC7373C BombImagesDraw                 # of the two kinds
+7FC7381C BombsLoad                      # the materials "weapons/bmbTIE" and "weapons/bmbYWNG"
+7FC738E8 BombsDraw
+80093A90 kBombKinds
+7FDF15B0 gBombMaterials
+80095E88 gBombMaterialSet
+80095E8A gBombAimed
+7FDF17D0 gBombSpot
+7FDC91C4 NewBombImage::__vt
+7FDC9170 NewBomb::__vt
+80093AA0 kBombColor
+80093AA4 kBombGlowColor
+80098468 kCraftOnly
+8005CC18 kGlowCorners
+800984AC kMyBlast
+800984B0 kBlast
+800984B4 kMyMark
+800984B8 kMark

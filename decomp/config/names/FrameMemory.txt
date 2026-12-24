@@ -1,0 +1,6 @@
+# Buffers that take turns with the frames, for data the graphics chip reads
+7FD27504 FrameMemoryInit
+7FD275B4 FrameMemoryClose
+7FD27618 FrameMemoryTake         # the bones and vertices of animated models come from here
+7FD27658 FrameMemoryNext
+80096100 gFrameMemory

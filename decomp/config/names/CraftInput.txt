@@ -1,0 +1,12 @@
+# The controller as the craft see it (CraftInput in Game/Craft.hpp)
+7FC49440 CraftInputGet               # the one there is
+7FC4944C CraftInputDtor              # the compiler's
+7FC4948C CraftInputReset             # LevelLoad and the craft's start
+7FC494C8 CraftInputClear             # all values 0
+7FC49600 CraftInputSetUp             # what each button and axis is for
+7FC4987C CraftInputHold              # buttons held now don't count until they are let go
+7FC498C0 CraftInputUpdate            # every frame, with the time step
+7FC49E34 LowestBit                   # the index of the lowest set bit of a mask; 7FC32440 finds a button's axis with it
+7FC49E74 CraftControlsStaticInit     # made by the compiler: constructs the global object and registers its destructor
+7FDF0FA4 gCraftControls              # what CraftInputGet returns
+7FDF0F98 gCraftControlsDtor          # the destructor's entry in the list

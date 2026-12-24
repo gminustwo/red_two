@@ -1,0 +1,2 @@
+# See src/Engine/LightChannels.cpp
+7FE05CE8 gLightChannels

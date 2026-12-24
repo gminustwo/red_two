@@ -1,0 +1,37 @@
+# The lists of commands for the sound processor. Data
+800847B0 gDspStudios                 # [8]
+80084D90 gDspSortedVoices             # [64] voices of one studio, the most important ones last
+80096540 gDspZeros                   # zeros in the sound memory
+80096544 gDspListPart                # the part of the list before the one that is written, to link them
+80096548 gDspListPartStart
+8009654C gDspListPartSize
+80096550 gDspListStart               # of the part that is written
+80096554 gDspListEnd                 # its last place for a command
+80096558 gDspListAt
+8009655C gDspListFirstSize           # what the sound processor has to load first
+80096560 gDspList                    # 0x800 bytes
+80096564 gDspSurroundOn              # HRTF: 45000 cycles more
+80096568 gDspSurroundHistory         # 0x100 bytes
+8009656C gDspSurroundBuffer          # 0x280 bytes, 5 ms of the third channel
+80096570 gDspItdBuffers              # 0x40 bytes for each voice
+80096574 gDspVoices
+80096578 gDspMessageCallback
+800965AC gDspStudioCount
+800965AD gDspVoiceCount
+800965AE gDspFrame
+800965AF gDspAuxFrame
+# Functions
+8001D068 DspInit                     # (voices, studios, whether the first studio has no second effect)
+8001D400 DspClearSurroundHistory
+8001D438 DspStudioActivate           # (studio, whether it is heard, type)
+8001D540 DspStudioDeactivate
+8001D560 DspRampVolume               # (delta, volume now, volume wanted, bits at each ms, bit) -> whether it changes
+8001D638 DspCutVoice                 # adds what a voice played last to the studio, where it fades
+8001D8F0 DspSortVoices               # quicksort by priority: (list, first, last)
+800203CC DspMessage                  # (voice, reason)
+80020410 DspVoiceActivate            # (voice, studio)
+800204B0 DspVoiceDeactivate
+80020510 DspVoiceMove                # (voice, studio)
+800205C8 DspStudioAddInput
+80020670 DspStudioRemoveInput
+800206F4 DspRunAuxCallbacks          # lets the game work on the effects' buffers

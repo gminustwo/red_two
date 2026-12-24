@@ -1,0 +1,55 @@
+# What stands and floats at Cloud City. The class names are in the game's type information: OBJbespinBridge (table 7FDD5080),
+# OBJbespinBalloon (7FDD4FD8), OBJbespinBalloonEngine (7FDD4F2C), OBJbespinGasPlatform (7FDD4E64, its lights 7FDD4EC0),
+# OBJbespinGasContainer (7FDD4DA4), OBJbespinPowerGenerator (7FDD4CF4)
+7FD0E164 ObjBridgeDelete
+7FD0E1E8 ObjBridgeDamage
+7FD0E230 ObjBridgeWreck           # with the object below it
+7FD0E32C ObjBridgeDeathSound
+7FD0E35C ObjBridgeSetPlane        # (bridge, record) from the bones 1 to 3
+7FD0E3F8 ObjBalloonDelete
+7FD0E47C ObjBalloonUpdate         # loses its health with the engine; three of the turrets come and go
+7FD0E64C ObjBalloonWreck          # the turrets and the engine too, and an OBJballoonCloth takes its place
+7FD0E768 ObjBalloonDeathSound
+7FD0E798 ObjBalloonEngineDelete
+7FD0E81C ObjBalloonEngineInit     # (engine, record)
+7FD0E89C ObjBalloonEngineLight    # the fires, FireStart
+7FD0E9A4 ObjBalloonEngineUpdate
+7FD0EB04 ObjGasPlatformGlowGroups
+7FD0EB18 ObjGasPlatformGlowBones
+7FD0EB34 ObjGasPlatformDelete
+7FD0EBB0 ObjGasPlatformUpdate
+7FD0EBEC ObjGasPlatformPlace
+7FD0EC28 ObjGasContainerDelete
+7FD0ECAC ObjGasContainerDeathSound
+7FD0ECDC ObjPowerGeneratorDelete
+7FD0ED60 ObjPowerGeneratorWreck
+7FD0EDA8 ObjPowerGeneratorDeathSound
+7FD0EDD8 ObjGasPlatformLightsBones     # what the lights' table has: the part's address turned into the platform's
+7FD0EDE0 ObjGasPlatformLightsGroups
+7FDD4B68 kBalloonTurretBones
+7FDD4C00 kPlatformGlow
+7FDD4C60 kPlatformWhiteBones
+80094D2C kPlatformBlueBones
+8005D748 kEngineFireBones
+7FD97A2C ObjBridgeNew             # these come from the same file, but the linker put them elsewhere
+7FD97AA8 ObjBridgeDestroy         # +0x50 of its table, like the others
+7FD97AF4 ObjBridgeInit            # (object, level object), like the others
+7FD97B58 ObjBalloonLoad
+7FD97BC8 ObjBalloonNew
+7FD97C44 ObjBalloonDestroy
+7FD97D00 ObjBalloonInit
+7FD97DDC ObjBalloonEngineLoad
+7FD97DF0 ObjBalloonEngineNew
+7FD97E6C ObjBalloonEngineDestroy
+7FD97F04 ObjGasPlatformNew
+7FD97F84 ObjGasPlatformDestroy
+7FD98064 ObjGasPlatformInit
+7FD981C8 ObjGasContainerLoad
+7FD981DC ObjGasContainerNew
+7FD98258 ObjGasContainerDestroy
+7FD982A4 ObjGasContainerInit
+7FD98308 ObjPowerGeneratorNew
+7FD983B4 ObjPowerGeneratorDestroy
+7FD9840C ObjPowerGeneratorInit
+8005D754 kPlatformGunBones
+8005D774 kPlatformContainerBones

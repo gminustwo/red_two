@@ -1,0 +1,3 @@
+{"mwcc": ["-inline", "auto"],
+ "flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-fcheck-new", "-mllvm", "-opt-disable=function-attrs"],
+ "expanded": ["FogPuffDraw", "FogPuffsAdd", "FogPuffsUpdate", "FogPuffsDraw", "FogPuffsLoad", "FogPuffsUnload"]}

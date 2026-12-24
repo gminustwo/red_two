@@ -1,0 +1,4 @@
+# Textures from picture files; see src/Engine/Textures.cpp
+7FD2C750 TextureLoad             # (file name, wrap) the picture and its texture object in one piece of memory
+7FD2C7F0 FileLoad                # (file name, u32* size) all of a file through gsys
+7FD2C990 TextureFree             # what TextureLoad made

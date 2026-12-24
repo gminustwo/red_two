@@ -1,0 +1,5 @@
+# Fonts; see include/Engine/Font.hpp
+7FD2C158 FontFind                # the glyph of a character
+7FD2C1E0 FontHas
+7FD2C320 FontCorners
+80096178 gFonts

@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-inline", "auto", "-inline", "deferred", "-bool", "off", "-fp_contract", "on"],
+  "flags": ["-fno-inline-functions", "-fwrapv", "-ffp-contract=on"]
+}

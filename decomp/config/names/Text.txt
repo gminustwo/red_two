@@ -1,0 +1,22 @@
+# Data
+7FE1CB00 gText                   # the game's texts and the fonts they use
+# Functions
+7FD589EC TextInit                # empties it and makes the entry "unknown"
+7FD58AC8 TextLoaded              # callback of TextLoad: finds "txtTables" and "txtData", turns offsets into pointers
+7FD58B9C TextLoad                # asks for "text/English"
+7FD58C38 TextCompareNames        # like strcmp, without case, '/' as '_'
+7FD58D18 TextFind                # (name) index or -1
+7FD58DA4 TextGet                 # (index) the entry, or "unknown"
+7FD58DD8 TextGetByName           # (name) the two above in one
+7FD58E74 TextMakeBox             # (entry, x, y) a new box on the screen with the entry's text
+7FD58EF0 TextSetUpBox            # (entry, box, mirrored, x, y) font, alignment, scale, text and place
+7FD59020 TextMakeAlignedBox      # (entry, align, x, y) the same as TextMakeBox, but with the caller's alignment, at x, y
+7FD5913C TextPlaceBox            # (box, entry, mirrored, x, y) measures the box and moves it as the entry's place says
+7FD59260 TextMoveBox             # only moves the box to x, y
+7FD59280 FontLoadStyle           # builds the name "%s_%d_%d_%c" for FontLoad
+7FD59300 FontLoad                # (name, info, map) finds it among eight or makes it from the resources "%s/info" and "%s/map"
+7FD594E8 FontRelease             # one user less; frees the font after the last
+7FD5961C FontLoadAll             # every font of "txtTables"
+7FD59690 FontReleaseAll          # frees all eight, whoever uses them
+7FD3E13C TextBox::TextBox
+7FD3E13C TextBox::__ct           # the same, as the game's compiler names it

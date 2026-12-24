@@ -1,0 +1,12 @@
+{
+ "mwcc": [
+  "-inline",
+  "auto"
+ ],
+ "flags": [
+  "-fno-inline-functions"
+ ],
+ "skip": {
+  "ResourceThread": "an endless loop; match.py finds it the same word for word"
+ }
+}

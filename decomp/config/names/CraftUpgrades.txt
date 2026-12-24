@@ -1,0 +1,8 @@
+# Upgrades found during a mission
+80095E40 gNewUpgrades                # 7 bytes; ScriptAwardUpgrade sets bits
+7FC38B3C NewUpgradesClear            # from LevelLoad
+7FC38B64 NewUpgradesAdd              # (upgrade, level)
+7FC38B7C NewUpgradesKeep             # gives them to the pilot
+7FC38BEC NewUpgradesGet
+7FC38BFC CraftWeaponUpgrade          # craft class -> the upgrade for its missiles, 0xFF for none
+7FC38C8C CraftWeaponSlot             # craft -> slot 0 to 3 for the pilot's level of that upgrade

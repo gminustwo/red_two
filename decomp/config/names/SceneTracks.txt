@@ -1,0 +1,4 @@
+# The cues of a cutscene that runs (Game/SceneTracks.cpp).
+7FD53498 SceneGetTrack          # the one that SceneCue works for
+7FD534A8 SceneGetModel
+7FD534B8 SceneTracksUpdate      # (dt, camera) starts, runs and ends the cues of all tracks

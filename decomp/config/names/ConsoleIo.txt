@@ -1,0 +1,5 @@
+80067608 gStdFiles               # the C library's files: read, written, errors
+800531E8 ConsoleClose         # in gStdFiles
+800531F0 ConsoleWrite
+80053288 ConsoleRead
+800968E8 gConsoleReady        # the cable was set up

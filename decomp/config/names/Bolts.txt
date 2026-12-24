@@ -1,0 +1,60 @@
+# The bolts of the lasers and the flashes at the guns, src/Game/Bolts.cpp. The classes are the game's WPNlaserImage,
+# WPNlaserNozzle (made from it) and WPNIonRearFX.
+7FC6D720 ImageInit               # (this, place, color, object kind, size, length)
+7FC6D814 ImageDraw               # a strip turned to the camera; the first of each color sets the chip up
+7FC6DC88 BoltTake                # (for the player) -> a free one's number, 0xFFFF for none
+7FC6DD2C BoltFindGround          # (bolt, hit) -> how far the ray goes, 1e37 for nothing in the way
+7FC6DF58 BoltStart
+7FC6E094 BoltPasses              # (bolt, ear, dt): a near miss, for the sound
+7FC6E120 BoltUpdate              # false when it is over
+7FC6E774 BoltsBuild              # (mask, bolts, out) -> the bytes of their display list; assembly in the original
+7FC6EA40 BoltsUpdate             # (dt) in the locked cache, a group of 32 at a time
+7FC6ED24 BoltsDraw
+7FC6F0F0 WeaponFire              # an object's weapon with the numbers of its class
+7FC6F2EC BoltShow                # one that does nothing
+7FC6F3E0 ImageDelete             # the destructor
+7FC6F44C ImageDestroy
+7FC6F484 NozzleDelete            # the destructor
+7FC6F500 NozzleInit
+7FC6F7FC WeaponFlash
+7FC6F908 NozzleUpdate
+7FC6FA54 ImagesDraw
+7FC6FACC BoltsLoad
+7FC6FCA4 BoltsDrop
+7FC6FD54 BoltsClear
+7FC6FDCC BoltsClearSolids
+7FC6FDD8 BoltsAddSolid           # the only objects that stop bolts besides what they hit
+7FC6FE04 IonRearNew
+7FC6FE60 IonRearDestroy
+7FC6FE98 IonRearDelete           # the destructor
+7FC6FF04 IonRearInit
+7FC70020 IonRearUpdate
+7FC70114 IonRearSetUpDraw
+7FC702AC IonRearDraw
+7FC7058C NozzleGetReady
+7FC70594 NozzleGetTexture
+7FDC89E8 gImageKinds
+7FDC8B2C gIonRearTable
+7FDC8BC0 gNozzleTable
+7FDC8C1C gImageTable
+7FDF11C8 gNozzleTextures
+7FDF1268 gNozzleImages
+7FDF127C gSolids
+7FDF12BC gBoltSprites
+7FDF1398 gBoltsUsed
+7FDF13C0 gBoltListSizes
+7FDF13D4 gBoltCamera
+80093A00 gGlowRows
+80095E60 gReady
+80095E68 gBoltPalette
+80095E6C gNumSolids
+80095E70 gBoltGroups
+80095E74 gBoltLists
+80095E78 gBoltList
+80095E79 gBoltListDrawn
+8009839C kBoltTargets
+800983E4 kIonRearStops
+80093A08 gBoltAmbient
+7FDC89FC gBuildNumbers
+7FDC8A80 gPaletteFile
+8005CC08 kPassNumbers

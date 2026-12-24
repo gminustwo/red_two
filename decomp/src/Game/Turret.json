@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "types": {"IonCannon": {"mVariant": [0, 1]}, "SmallGun": {"mVariant": [0, 1], "mRecoiling": [0, 1]}, "DeathStarTurret": {"mVariant": [0, 2], "mRecoiling": [0, 3]}, "LevelDeathStarTurret": {"mVariant": [0, 2]}, "TurboLaserTurret": {"mRecoiling": [0, 1]}}}

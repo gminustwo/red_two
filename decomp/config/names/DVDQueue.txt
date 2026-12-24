@@ -1,0 +1,7 @@
+# The disc library's waiting orders, a queue for each priority
+8003B5B4 DVDQueueClear
+8003B5EC DVDQueuePush
+8003B654 DVDQueuePop
+8003B6F4 DVDQueueHasAny
+8003B74C DVDQueueRemove
+80090598 gDvdQueues

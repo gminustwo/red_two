@@ -1,0 +1,55 @@
+# Messages over the game: disc, memory card, progressive scan
+7FDE8668 gOverlay
+7FD9F4D0 kPictureCloseCover
+7FD9FF94 kPictureError
+7FDA30B4 kPictureInsertDisc
+7FDA45F4 kPictureUnreadable
+7FDA7348 kPictureContinue
+7FDA7974 kPictureFormat
+7FDA7F88 kPictureManage
+7FDA8600 kPictureInsertOriginal
+7FDA8E4C kPictureOverwrite
+7FDA9684 kPictureRetry
+7FDA984C kPictureNoSaving
+7FDAAAB4 kPictureCorrupted
+7FDAC5BC kPictureOtherFile
+7FDAE378 kPictureTerritory
+7FDAFC84 kPictureUnformatted
+7FDB0CF8 kPictureUnusable
+7FDB216C kPictureNoCard
+7FDB2D1C kPictureFull
+7FDB61D4 kPictureSlotA
+7FDB6AA0 kPictureSlotB
+7FDB7378 kPictureProgressive
+7FDB89B8 kPictureYes
+7FDB8AC0 kPictureNo
+8005C3C0 kTextDiscCloseCover
+8005C3E0 kTextDiscError
+8005C400 kTextDiscInsert
+8005C420 kTextDiscUnreadable
+8005C440 kTextCardMissing
+8005C470 kTextCardFull
+8005C4A0 kTextCardUnusable
+8005C4D0 kTextCardUnformatted
+8005C500 kTextCardAskFormat
+8005C560 kTextCardCorrupted
+8005C5C0 kTextCardOtherFile
+8005C620 kTextCardNoSaving
+8005C670 kTextCardNoSavingPlain
+8005C6B0 kTextEmpty
+8005C6C0 kTextCardFormatting
+8005C6E0 kTextProgressive
+7FC03C90 OverlayInit
+7FC03CD8 OverlaySetMode
+7FC03CE4 OverlayUpdate           # returns whether a message is open
+7FC045C4 OverlayDraw             # (margin x, margin y)
+7FC05350 OverlayAllowQuestion    # about progressive scan
+7FC05364 OverlayStickDown
+7FC0545C OverlayStickRight
+7FC05554 OverlayStickUp
+7FC0564C OverlayStickLeft
+7FC05744 OverlayShow             # (a list of lines); null takes the message away
+7FC05A10 OverlayOpen
+7FC05BFC OverlayClose
+7FC05C50 OverlayPictureSize
+7FC05C6C OverlayUnpack           # (out, picture) and flushes the cache

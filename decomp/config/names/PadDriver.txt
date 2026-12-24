@@ -1,0 +1,43 @@
+# The console's library for the controllers, named after its public interface where it has a name
+8003D4E8 PadResetNext                   # the lowest channel that waits for its reset: asks what is connected there
+8003D5BC PadProbeCallback
+8003D798 PadUpdateOrigin                # brings the resting position to the form of PADStatus
+8003D92C PadOriginCallback
+8003DA48 PadOriginUpdateCallback
+8003DA84 PadFixCallback
+8003DCD8 PadTypeCallback                # what is connected: goes on by its kind
+8003E408 PADReset
+8003E738 PadReceiveCheckCallback        # the kind again, after an error
+8003E894 PADRead
+8003EBCC PADSetSamplingRate             # its message names it
+8003EC7C PADControlMotor
+8003ED98 PadMakeStatus0                 # PADStatus from what the first development controllers send
+8003EF0C PadMakeStatus1
+8003F080 PadMakeStatus2                 # from what the sold ones send
+8003F478 PadOnReset                     # the reset function: recalibrates the sticks
+80067008 gPadResetFunction
+80067018 kPadRatesNtsc
+80067030 kPadRatesPal
+80090770 gPadKinds
+80090780 gPadTypes
+80090790 gPadOrigins
+800907C0 gPadProbeCommands
+800907D0 gPadFixCommands
+80095BE8 gPadResettingChannel
+80095BEC gPadStickPatchBits
+80095BF0 gPadAnalogMode
+80095BF4 gPadSpec
+80095BF8 gPadMakeStatus
+80095BFC gPadReadOriginCommand
+80095C00 gPadCalibrateCommand
+800967D0 gPadInitialized
+800967D4 gPadEnabledBits
+800967D8 gPadResettingBits
+800967DC gPadWaitingBits
+800967E0 gPadRecalibrateBits
+800967E4 gPadCheckBits
+800967E8 gPadCheckingBits
+800967EC gPadTypeCommand
+800967F0 gPadRecalibrated
+800967F4 gPadForcedSpec
+800967F8 gPadFixBits

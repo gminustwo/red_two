@@ -1,0 +1,22 @@
+# The queue the Death Star's tiles and towers are drawn from (Red Two's notes, #78)
+7FC14080 TilesClear              # empties the lists; called before a frame's tiles are added
+7FC140C8 TilesDraw               # draws the pieces of TilesAdd, by material
+7FC141D8 TilesDrawFading         # draws those of TilesAddFading, each with an alpha of its own
+7FC142E8 TilesAdd                # (materials, model, matrix, alpha, sphere or 0)
+7FC14504 TilesAddFading
+7FC14724 TilesFindMaterials      # (out, model) numbers the materials of the model's parts
+7FC14844 TilesForgetMaterials    # LevelNextPart calls it
+7FC14850 TilesInit               # (limits) from the mission's data
+7FC14908 TilesClose
+80095D98 gMaxTilePieces
+80095D9A gMaxTilePlaces
+80095D9C gTilePieces
+80095DA0 gTilePlaces
+80095DA4 gTileSpheres
+80095DA8 gTileLists
+80095DAC gTileListEnds
+80095DB0 gFadingTileLists
+80095DB4 gTileMaterials
+80095DB8 gNumTileMaterials
+80095DBC gNumTilePieces
+80095DC0 gNumTilePlaces

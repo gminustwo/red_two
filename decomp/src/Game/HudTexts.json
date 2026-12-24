@@ -1,0 +1,11 @@
+{
+  "flags": [
+    "-fno-inline-functions",
+    "-finline-hint-functions",
+    "-ffp-contract=off",
+    "-fcheck-new"
+  ],
+  "expanded": [
+    "operator new"
+  ]
+}

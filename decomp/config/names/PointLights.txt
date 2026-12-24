@@ -1,0 +1,19 @@
+# The lights of a frame; see src/Engine/PointLights.cpp
+7FD2F584 PointLightNew           # null without a set to be in, or with 256 already
+7FD2F5C4 PointLightFade          # by the distance from the camera; also what the lights are sorted by
+7FD2F688 PointLightSetColor
+7FD2F734 SetRange                # GX's distance attenuation
+7FE05FE8 gLightObjects
+7FE05FF4 gLightsSent
+7FE06004 gPointLights
+7FE0B004 gLightOrder
+800961A8 gChosenLights
+800961AC gChosenPoints
+800961B4 gMostLights
+800961B8 gReservedLights
+800961BC gLightFadeNear
+800961C0 gLightFadeFar
+800961C4 gLightFadeScale
+800961C8 gLightBuffer
+800961CC gNumLightBuffers
+800961D0 gNumPointLights

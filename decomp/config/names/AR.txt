@@ -1,0 +1,10 @@
+# The sound memory, by its public interface
+8003FFDC ARRegisterDMACallback
+80040250 ARInterrupt
+800402C8 ARCheckSize                    # writes and reads back to see how much there is
+80096820 gArCallback
+80096824 gArSize
+80096828 gArTop                         # the first byte that is not given away
+8009682C gArFreeBlocks
+80096830 gArBlockLengths
+80096834 gArInitialized

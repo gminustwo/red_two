@@ -1,0 +1,5 @@
+# The end of the models' file
+7FC13E18 ModelDetailBits             # (depth, radius) -> a bit for each kind of part too small to see: guess
+7FC13EC8 ModelMakeWireFrame      # fn_7FD42BE8 calls itself opkgWireFrame_Create
+7FC13F64 ModelDropWireFrame      # called when a model with one is freed
+7FC14004 ModelDrawWireFrame      # (model, matrix, ...)

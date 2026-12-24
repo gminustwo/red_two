@@ -1,0 +1,10 @@
+# How the ground is colored; see src/Engine/TerrainShading.cpp
+7FD2FBA4 TerrainCloudMatrix             # the texture matrix of the shadows that move with the wind
+7FD301A8 TerrainAddFar                  # the color stages of the second texture over the ground
+7FD303AC TerrainAddLights                # the lights, the clouds, the bumps, the fog
+7FD30590 TerrainAddClouds
+7FD30644 TerrainAddNear                 # bumps
+80093D88 gCloudScale
+80093D8C gCloudShape
+800961D8 gCloudX
+800961DC gCloudZ

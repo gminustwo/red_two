@@ -1,0 +1,5 @@
+# Tiles whose lights flicker for five seconds and then stay out: they set and clear TerrainPatch::kDark
+7FCBD000 TileFlickersClear
+7FCBD02C TileFlickersUpdate
+7FCBD26C TilesLight
+7FDF5D80 gTileFlickers

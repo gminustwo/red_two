@@ -1,0 +1,10 @@
+80067900 kNotANumber          # the C library's constants, bits of a float
+80067904 kInfinity
+80067908 gParts               # filled by the static initializer at 80053BBC
+80067918 kLogs                # of 1 + i / 128
+80067B1C kInverses            # 1 / (1 + i / 128)
+80067D20 kQuarters
+80067D40 kSineSeries
+80067D68 sLogs
+80067F6C sSeries
+80095C70 gLogRest

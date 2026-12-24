@@ -1,0 +1,12 @@
+# The console's sound functions, by their public names.
+8003F594 DSPCheckMailToDSP
+8003F5CC DSPSendMailToDSP
+8003F5E0 DSPInit
+8003F698 DSPAddTask
+80040240 ARGetBaseAddress
+80040248 ARGetSize
+800413CC ARQPostRequest
+80041528 AIRegisterDMACallback
+8004156C AIInitDMA
+800415F4 AIStartDMA
+8004160C AIStopDMA

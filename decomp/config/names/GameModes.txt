@@ -1,0 +1,18 @@
+# The parts of the game and their frame loops
+7FC00000 GameMain                # SysGetConfig's entry of the game proper: sets everything up, then runs whatever gGame.mNextStep asks for, forever
+7FC0056C HangarRun               # step 1
+7FC006C8 ScenesRun               # step 5: level 22 (the title, by Red Two's notes) or another level's first scene
+7FC007A8 BriefingRun             # step 2, loads "briefing"
+7FC00830 FrontEndRun             # steps 6 and 7, loads "frontend"
+7FC00904 SceneIsOver             # callback of the scenes: ends them or starts the fade
+7FC011FC SceneLoop               # frame loop while the mission's first scene plays
+7FC016A0 TitleLoop               # frame loop of level 22, everything drawn twice
+7FC01C48 HangarLoop
+7FC01F2C BriefingLoop
+7FC02128 FrontEndLoop
+7FC02260 FrontEndDraw
+7FC02288 ArchiveOpened           # callback: keeps the archive's handle and counts gArchivesLeft down
+7FC022CC LeakCheck               # (free bytes before) "memory leak detected"
+7FD9F000 gArchiveFiles           # "main" is "data.dat", "l00" is "lvlPack00.dat", ...
+80095D30 gArchivesLeft
+80095D34 gSceneToFrontEnd        # SceneIsOver's first argument

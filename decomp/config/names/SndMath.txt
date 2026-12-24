@@ -1,0 +1,5 @@
+# The vector math of MusyX's 3D sound
+8002313C salApplyMatrix          # (matrix, vector, out)
+800231E8 salNormalizeVector
+8002329C salCrossProduct         # (out, a, b)
+80023300 salInvertMatrix         # (out, matrix)

@@ -1,0 +1,7 @@
+800031F0 InitRegisters           # the stack and the two registers of small data
+8000320C InitData                # copies and clears the program's parts
+800032CC InitHardware            # floats on, HID2, caches
+800032EC CodeFlush
+# Data
+800053DC gStartCopies
+80005484 gStartClears

@@ -1,0 +1,9 @@
+80051660 WriteToBuffer        # given to Format by sprintf and vsprintf
+800516CC WriteToFile          # by vprintf
+80051724 Format               # all of them: reads the format and writes the text piece by piece
+80051D54 FormatDouble
+8005238C RoundDecimal
+800524C0 FormatLongLong
+800527A0 FormatLong
+800529C4 ParseConversion
+80061BD8 kCharKinds           # by character: 0x10 for digits

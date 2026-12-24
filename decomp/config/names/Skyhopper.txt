@@ -1,0 +1,64 @@
+# The T-16 skyhopper: PLAYERconfigEntrySkyHopper, PLAYERcockpitSkyHopper, PLAYERcraftSkyHopper in the game's type
+# information. "table" is the craft's table of virtual functions at 7FDC4278.
+7FDC3F30 kSkyhopperEyes
+7FDC3F3C kSkyhopperEngines
+7FC5ABA0 SkyhopperLoadData           # speeds, turning, "skyhopper"
+7FC5ADAC SkyhopperCockpitInit        # cockpit's table +0x54
+7FC5ADD0 SkyhopperCockpitReset       # +0x5C
+7FC5AE74 SkyhopperCockpitSetCraft    # +0x60: dynamic_cast to PLAYERcraftSkyHopper
+7FC5AF4C SkyhopperCreate             # new, then the table's +0xD8; called by CraftCreate for class 10
+7FC5B0C4 SkyhopperEngineSound        # +0x100
+7FC5B124 SkyhopperReset              # +0x10C
+7FC5B17C SkyhopperMakeCockpit        # +0xE8
+7FC5B210 SkyhopperSetEngines         # +0x260
+7FC5B248 SkyhopperBoostReady         # +0x16C
+7FC5B278 SkyhopperBoost              # +0x17C
+7FC5B35C SkyhopperUpdate             # +0x18C
+7FC5B44C SkyhopperView1              # +0x314 and on: one camera view each
+7FC5B4BC SkyhopperView2
+7FC5B534 SkyhopperView3
+7FC5B5AC SkyhopperView4
+# Effects
+7FC5B778 SkyhopperGlowBones
+7FC5B780 SkyhopperPlasmaBones
+7FC5B788 SkyhopperEffectsInit        # +0x348
+7FC5B7E4 SkyhopperEffectsClose       # +0x34C
+7FC5B808 SkyhopperEffectsReset       # +0x350
+7FC5B84C SkyhopperEffectsUpdate      # +0x354
+7FC5B878 SkyhopperEffectsDraw        # +0x358
+7FC5B8CC SkyhopperPlasmaParams
+7FC5B8D8 SkyhopperGlowParams
+# Weapons
+7FDC4968 kSkyhopperGuns              # bones of the craft, then of the cockpit
+7FDC4978 kSkyhopperTubes
+80093640 kSkyhopperIonGun
+7FC5B8E4 SkyhopperFire               # (lasers, 1 or 2 one bolt, 3 both guns with strong, short bolts)
+7FC5BD00 SkyhopperMissileMuzzle      # (missiles, out, craft, stay) -> bone
+7FC5BE10 SkyhopperFireIon            # (missiles, craft): the charged shot
+7FC5C050 SkyhopperWeaponsInit        # (craft, slot, link)
+7FC5C0C4 SkyhopperWeaponsReset
+7FC5C13C SkyhopperWeaponsClose
+7FC5C188 SkyhopperWeaponsUnlock
+7FC5C1CC SkyhopperWeaponsLock
+7FC5C210 SkyhopperWeaponsDisable
+7FC5C27C SkyhopperWeaponsEnable
+7FC5C2E8 SkyhopperIonCharge          # 0 to 1
+7FC5C318 SkyhopperLaserCharge
+7FC5C320 SkyhopperFillAmmo           # count and maximum
+7FC5C330 SkyhopperSetAmmo
+7FC5C33C SkyhopperGetAmmo
+7FC5C348 SkyhopperSetSlot
+7FC5C36C SkyhopperGetSlot
+7FC5C390 SkyhopperTargets
+7FC5C3B4 SkyhopperForgetTargets
+7FC5C3D8 SkyhopperDrawMarks
+7FC5C438 SkyhopperDrawMarksAt        # with the arguments for the sight
+7FC5C48C SkyhopperSetTurret          # (craft, 0 or 1): missiles that fly ahead, or aimed by hand
+7FC5C560 SkyhopperWeaponsUpdate
+7FC5C6AC SkyhopperMissileSound       # (missiles, place)
+7FC5C770 SkyhopperHasTurret
+7FC5C788 SkyhopperIsAiming           # looks through the turret's sight
+7FC5C7A4 SkyhopperTurretPlace        # (craft, out): where the turret's camera sits
+7FC5C838 SkyhopperHoldStart          # the ion cannon charges while the button is held
+7FC5C870 SkyhopperHoldEnd            # (craft, fired)
+7FC5C8B4 SkyhopperHold               # (craft, seconds)

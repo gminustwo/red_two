@@ -1,0 +1,13 @@
+# The controllers' rumble motors
+7FDF056C gRumble
+7FDF0560 gRumbleDtor             # the destructor's entry in the list
+80095E48 gRumbleReady            # set by RumbleInit
+7FC4877C RumbleDtor              # the compiler's
+7FC487D0 RumbleInit              # GameModeOpen
+7FC48804 RumbleClose             # GameModeClose
+7FC48868 RumbleReset             # all still, and paused until the player touches the controller
+7FC48960 RumbleStart             # (rumble, pad, effect) -> id
+7FC48AE8 RumbleStop              # (rumble, pad)
+7FC48B70 RumbleStopId            # (rumble, id)
+7FC48C38 RumbleUpdate            # every frame: asks the option and switches the motors
+7FC490CC RumbleStaticInit        # made by the compiler: registers the destructor of gRumble

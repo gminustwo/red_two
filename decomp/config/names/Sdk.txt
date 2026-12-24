@@ -1,0 +1,33 @@
+# SDK functions the system half calls, known by what they do
+80027BD0 PPCSync                 # sc; blr
+80027BD8 PPCHalt
+8002A234 OSReport
+80028AC0 OSAllocFromHeap
+80028BBC OSFreeToHeap
+80028C38 OSSetCurrentHeap
+80028C48 OSInitAlloc
+80028CB8 OSCreateHeap
+80028D24 OSCheckHeap
+80029084 OSGetArenaHi
+8002908C OSGetArenaLo
+80029094 OSSetArenaHi
+8002909C OSSetArenaLo
+80029324 DCInvalidateRange
+80029388 DCStoreRange
+8002944C ICInvalidateRange
+80029574 LCEnable                # interrupts off around the locked cache's setup
+8002C42C OSInitMessageQueue
+8002C48C OSSendMessage
+8002C554 OSReceiveMessage
+8002C704 OSGetPhysicalMemSize    # reads 0x80000028
+8002D71C OSSetProgressiveMode    # SRAM flag 0x80
+8002F218 OSGetTick
+80039210 DVDInit
+8003C014 VIInit
+8003E574 PADInit
+8003ED38 PADSetSpec
+80040020 ARGetDMAStatus
+8004005C ARStartDMA
+8004014C ARInit
+80041364 ARQInit
+8004193C AIInit

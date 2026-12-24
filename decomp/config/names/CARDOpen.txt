@@ -1,0 +1,4 @@
+80046C84 CARDIsNamed
+80046CEC CARDMayWrite                   # whether the file is this game's
+80046D78 CARDMayRead                    # whether all games may read it
+80046DA8 CARDFindFile                   # (card, name, number out)

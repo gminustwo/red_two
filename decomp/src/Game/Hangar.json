@@ -1,0 +1,2 @@
+{"flags": ["-ffp-contract=off", "-fno-inline-functions", "-fcheck-new"], "expanded": ["operator new"],
+ "types": {"unsigned int": [0, 1, 2, 3, 65535, 65536, 65537, 131070, 337920]}}

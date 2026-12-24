@@ -1,0 +1,5 @@
+{
+  "flags": ["-ffp-contract=off", "-fcheck-new", "-fno-inline-functions", "-fno-optimize-sibling-calls"],
+  "types": {"PauseMenu": {"mRow": [0, 1], "mItem": [0, 30]}},
+  "expanded": ["operator new"]
+}

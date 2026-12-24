@@ -1,0 +1,26 @@
+# Soldiers who carry a gun on three legs. The class names are in the game's type information: OBJtripodCarry (table 7FDD656C),
+# OBJhothTripodImperialCarry (7FDD64F4), OBJimperialTripodCarry (7FDD643C) and OBJrebelTripodCarry (7FDD6388).
+7FD1C828 TripodCarryUpdate
+7FD1CA98 TripodCarryDraw
+7FD1CB50 TripodCarryDamage
+7FD1CC34 TripodCarryWreck
+7FD1CCB0 TripodCarryHitEffect
+7FD1CEC8 TripodCarryHitSound
+7FD1CEEC TripodCarryDeathSound
+7FD1CF18 TripodCarryDelete
+7FD1CF8C HothTripodImperialCarryDelete
+7FD1D010 ImperialTripodCarryNew
+7FD1D08C ImperialTripodCarryDelete
+7FD1D110 RebelTripodCarryDelete
+7FD9ACF8 TripodCarryInit          # (carry, record, number of the gun, imperial), for all three
+7FD9AEC0 HothTripodImperialCarryLoad      # keeps the gun from being made with the level
+7FD9AF50 HothTripodImperialCarryNew
+7FD9AFCC HothTripodImperialCarryDestroy
+7FD9B034 HothTripodImperialCarryInit
+7FD9B070 ImperialTripodCarryLoad
+7FD9B100 ImperialTripodCarryDestroy
+7FD9B168 ImperialTripodCarryInit
+7FD9B1A4 RebelTripodCarryLoad
+7FD9B234 RebelTripodCarryNew
+7FD9B2B0 RebelTripodCarryDestroy
+7FD9B318 RebelTripodCarryInit     # on the empire's side as well

@@ -1,0 +1,3 @@
+{"flags": ["-fno-inline-functions", "-finline-hint-functions", "-ffp-contract=off", "-mllvm", "-max-store-memcpy=32", "-fno-delete-null-pointer-checks"],
+ "types": {"ObjTie": {"mKind": [0, 3], "mDying": [1, 2], "mBarrel": [0, 1]}},
+ "args": {"TieWingInit": {"3": [0, 3]}}}

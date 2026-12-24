@@ -1,0 +1,22 @@
+# The B-wing that others fly, OBJbWing in the game's type information. Its table: 7FDD2EC0
+7FD068B8 ObjBWingUpdate
+7FD06910 ObjBWingWingsOpened
+7FD0693C ObjBWingWingsClosed
+7FD06968 ObjBWingDraw
+7FD06AC8 ObjBWingDrawPilot
+7FD06B9C ObjBWingUpdateAsleep
+7FD06C38 ObjBWingSceneCue
+7FD06CBC ObjBWingPoseDetailed
+7FD06D48 ObjBWingSetDetailed     # another model with a pilot, for scenes
+7FD06E3C ObjBWingDrawCallback
+7FD06E6C ObjBWingFire
+7FD06F58 ObjBWingGlowStart
+7FD06F84 ObjBWingGlowBones
+7FD06F9C ObjBWingFlamesBones
+7FD06FB4 ObjBWingFlamesStart
+7FD06FEC ObjBWingDelete
+7FD94F48 ObjBWingNew             # these come from the same file, but the linker put them elsewhere
+7FD95054 ObjBWingInit            # (object, level object)
+7FD95080 ObjBWingInitWingman     # for the second kind of level object with one
+7FD950AC ObjBWingSetUp           # (object, model info, level object)
+7FD95284 ObjBWingDestroy         # +0x50 of its table

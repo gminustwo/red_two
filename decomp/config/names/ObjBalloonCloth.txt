@@ -1,0 +1,24 @@
+# The hull of a balloon at Cloud City once it was shot: the game's OBJballoonCloth, table 7FDD4B04
+7FD0BF18 ObjBalloonClothDelete
+7FD0BF90 ObjBalloonClothNew
+7FD0BFFC ObjBalloonClothDestroy
+7FD0C034 ObjBalloonClothInit
+7FD0C16C ObjBalloonClothLoad
+7FD0C1BC ObjBalloonClothStart     # (cloth, place)
+7FD0C224 ObjBalloonClothClose
+7FD0C308 ObjBalloonClothToCraft   # in the table, +0x5C; nothing calls it, a guess
+7FD0C394 ObjBalloonClothUpdate
+7FD0CAE8 ObjBalloonClothDraw
+7FD0CB9C ObjBalloonClothDamage    # -1
+7FD0CBA4 ObjBalloonClothMake
+7FD0D5E0 PhysicsColliderListResize    # PhysicsListResize (7FC26820) for a list of colliders
+7FD0D784 ObjBalloonClothFindBones
+7FD0D9A4 ObjBalloonClothHold
+7FD0DB74 ObjBalloonClothPose
+7FD0DE44 ObjBalloonClothFire
+7FD0DFBC ObjBalloonClothMoveFires
+7FD0E098 ObjBalloonClothStopFires
+7FDD4A30 kClothBones              # for each particle, and behind them the bones that point at them
+7FDD4AB0 kClothFireBones          # ends with -1
+80094CD8 gNumClothBones           # 16
+80094CDC gBalloonClothModel       # "gfxBespinBalloonSkinned"

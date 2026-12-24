@@ -1,0 +1,45 @@
+# The core of the second Death Star: the game's OBJds2Core (table 7FDD56A0), OBJds2CoreTower (7FDD55FC), OBJCutsceneShield
+# (7FDD555C) and OBJds2Fire (7FDD54D4)
+7FD987B0 ObjDs2CoreNew                  # from the same file, but the linker put it elsewhere
+7FD0F180 ObjDs2CoreDelete
+7FD0F204 ObjDs2CoreUpdate
+7FD0F240 ObjDs2CoreDraw
+7FD0F280 ObjDs2CoreWreck
+7FD0F2F8 ObjDs2CoreDeathSound
+7FD0F324 Ds2ShieldsOpen                 # called by EffectsOpen
+7FD0F604 Ds2ShieldsClose                # called by EffectsClose
+7FD0F64C Ds2ShieldInit                  # (shield, a cutscene's)
+7FD0F7C4 Ds2ShieldHurt
+7FD0F8E8 Ds2ShieldDraw
+7FD0FC90 ObjDs2CoreTowerDelete
+7FD0FD14 ObjDs2CoreTowerWreck
+7FD0FD8C ObjDs2CoreTowerUpdate
+7FD100E8 ObjDs2CoreTowerDraw
+7FD101D8 ObjDs2CoreTowerDeathSound
+7FD10204 ObjCutsceneShieldNew
+7FD10268 ObjCutsceneShieldDestroy
+7FD102D8 ObjCutsceneShieldDelete
+7FD1033C ObjCutsceneShieldInit          # (object, placement, size, time)
+7FD10434 ObjCutsceneShieldUpdate
+7FD10710 ObjCutsceneShieldDraw
+7FD10748 ObjDs2FireDelete
+7FD107BC ObjDs2FireUpdate
+7FD10920 ObjDs2FireDraw
+7FD109BC ObjDs2FireDrawMovie
+80096078 sBallVertices
+8009607C sBallColors
+80096080 sBallList
+80096084 sBallListSize
+80096088 sSceneShield
+8005D808 kShieldPos
+8005D814 kBeamTexture
+80094E10 sShieldLight
+80094E14 sSparksColor
+7FD9882C ObjDs2CoreDestroy
+7FD98878 ObjDs2CoreInit
+7FD988CC ObjDs2CoreTowerNew
+7FD98954 ObjDs2CoreTowerDestroy
+7FD989A0 ObjDs2CoreTowerInit
+7FD98BC8 ObjDs2FireNew
+7FD98C38 ObjDs2FireInit
+7FD98D78 ObjDs2FireDestroy

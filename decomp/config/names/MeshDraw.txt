@@ -1,0 +1,5 @@
+# Hands meshes to the graphics chip
+7FD28640 MeshSetFormats
+7FD288D4 MeshSetDescriptors
+7FD289D0 MeshSetArrays
+7FD28AB0 MeshesDraw

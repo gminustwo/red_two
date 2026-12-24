@@ -1,0 +1,53 @@
+# The AT-PT. OBJatpt in the game's type information; its table is 7FDD2294, the lights' part of it 7FDD2330
+7FD03538 AtptDelete
+7FD035C4 AtptGlowBones
+7FD035CC AtptGlowGroups
+7FD035E0 AtptOnWalkEvent         # AnimEventFn
+7FD03610 AtptWalkEvent
+7FD0362C AtptOnAnimCue           # AnimCueFn
+7FD03654 AtptAnimCue
+7FD03698 AtptDraw
+7FD0375C AtptFire                # AiGun::mFire
+7FD03868 AtptHitSound
+7FD0388C AtptDeathSound
+7FD038BC AtptFoot
+7FD03B18 AtptHitEffect
+7FD03D30 AtptXc0                 # nothing
+7FD03D34 AtptFindPoint
+7FD03D50 AtptGetPoint
+7FD03D98 AtptDestroyed           # called twice
+7FD03ED8 AtptDamage
+7FD0409C AtptAim
+7FD044E4 AtptStateWalk
+7FD046E4 AtptStateStand
+7FD048CC AtptAnimateFar
+7FD049E8 AtptUpdate
+7FD04CB4 AtptUpdateAsleep
+7FD04D04 AtptX44
+7FD04D0C AtptSceneCue
+7FD04D38 AtptGo
+7FD04E48 AtptWaitIsOver
+7FD05160 AtptOnStopEvent         # AnimEventFn
+7FD0518C AtptStopEvent
+7FD051F0 AtptHitsUpdate
+7FD0523C AtptHitsForget
+7FD05254 AtptHitsInit
+7FD05270 AtptFeetClear
+7FD05280 AtptLightsBones         # these two are in the lights' table: from the lights to the walker
+7FD05288 AtptLightsGroups
+80096064 gAtptAnims
+800947B0 kGlowBones
+7FDD21D0 kGlowGroups
+8009A0E4 kFootBones
+8009A128 kBurnColor
+8009A188 kLampColor
+7FDD220C kStateWalk
+7FDD2218 kStateStandInFlock
+7FDD2224 kStateStand
+7FD93C68 AtptLoad                # these come from the same file, but the linker put them elsewhere
+7FD93CFC AtptUnload
+7FD93D28 AtptNew
+7FD93DD0 AtptDestroy             # +0x50 of its table
+7FD93E58 AtptInit                # (object, level object)
+80096060 gAtptAnimSet
+7FDD2200 kStateStart             # the same as kStateWalk

@@ -1,0 +1,3 @@
+# MusyX's helpers (src/Musyx/Service.cpp). Names are ours.
+80063590 kSines                      # [1024] a quarter of a turn
+80095B18 sRandomSeed

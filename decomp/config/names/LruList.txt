@@ -1,0 +1,8 @@
+# Numbers in the order of their last use (src/Engine/LruList.cpp)
+7FD430EC LruListInit              # (list, size) the constructor
+7FD4315C LruListReset             # (list, count)
+7FD432A8 LruListAdd               # (list, index) as the newest
+7FD432F8 LruListRemove
+7FD43364 LruListTouch             # makes one the newest
+7FD43420 LruListOldest
+7FD4342C LruListCount

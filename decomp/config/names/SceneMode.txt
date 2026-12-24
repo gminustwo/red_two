@@ -1,0 +1,8 @@
+# What the rest of the game does during a cutscene, and what only cutscenes have (7FD56AD8-7FD57550)
+7FD56E5C SceneSeen               # (mark, mission, part, number): whether the pilot has seen it; mark: from now on
+7FD56FD8 SceneSkipAllowed        # (mission, part, number, time, left): the player asks for it and may
+7FD570E0 SceneMakeShip           # (actor, matrix) one that the level could have
+7FD57234 SceneMakeFog            # (actor, matrix)
+7FD57318 SceneMakeObject         # (actor, model, matrix) for an actor without a level object -> its id
+# Data
+800962A0 gSceneMode              # what was on before the scene

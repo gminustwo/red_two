@@ -1,0 +1,4 @@
+80044998 CARDGetDir                     # the good copy of the directory
+800449A0 CardDirWritten
+80044A70 CardDirErased
+80044B38 CARDUpdateDir

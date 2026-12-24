@@ -1,0 +1,6 @@
+# The original is assembly: matrices straight to the graphics chip's memory, and those of the bones to main memory
+7FD27108 MatrixQueueAdd
+7FD27240 MatrixSendScaledNormals
+7FD272B4 MatrixSendNormals
+7FD2731C MatrixSendModel
+7FD27418 MatrixSendModelScaled

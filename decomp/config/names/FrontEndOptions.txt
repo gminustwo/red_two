@@ -1,0 +1,34 @@
+7FD6B5C8 FrontEndDrawBar           # the volume's: three rectangles at FrontEnd::mBarY, only the orange one as long as mBarLevel
+7FD6B9B0 FrontEndShowScreen        # clears the page, then calls the screen's function from lbl_7FDE2E04
+7FD6BCF0 FrontEndGoTo              # screen and row; what has to leave leaves first
+7FD6BE08 LicensesSetup             # screen 0, the texts "FrntEnd_License_License1" to 6
+7FD6C32C DemoSetup                 # screen 5, 30 seconds after the title: chooses the mission; every tenth time 12
+7FD6C408 DemoUpdate                # goes there once the ship has flown off
+7FD6C9F0 LeadersSetup              # screen 7, "FrntEnd_opts_leaders_..."
+7FD6CF30 LeadersInput
+7FD6D088 PasscodesSetup            # screen 8, "FrntEnd_opts_passcodes_..."
+7FD6D338 PasscodesInput            # compares the SHA-1 of the code with 71 others
+7FD6DA0C GameSettingsSetup         # screen 9, "FrntEnd_opts_gameSettings_..."
+7FD6E034 GameSettingsShow          # shows the switches as they are
+7FD6E264 GameSettingsInput
+7FD6E548 GameDefaultsSetup         # screen 10: whether to reset them
+7FD6E638 ConfirmDefaultsSetup      # "FrntEnd_opts_confirm_...", for the three screens that ask it
+7FD6E884 GameDefaultsInput
+7FD6E924 VideoSettingsSetup        # screen 11, "FrntEnd_opts_videoSettings_..."
+7FD6EC8C VideoSettingsShow
+7FD6ED88 VideoSettingsInput
+7FD6F00C VideoConfirmSetup         # screen 12: "VIDEO: Temporarely switching to progressive mode" comes before it
+7FD6F248 VideoDefaultsSetup        # screen 14
+7FD6F338 VideoDefaultsInput
+7FD6F3D8 VideoConfirmInput         # "VIDEO: User confirmed progressive mode"
+7FD6F490 VideoFallBackSetup        # screen 13, "VIDEO: Emergency fallback to interlaced mode"
+7FD6F4EC SoundSettingsSetup        # screen 15, "FrntEnd_opts_soundSettings_..."
+7FD6F828 SoundSettingsShow         # mono or stereo
+7FD6F8A8 SoundSettingsInput
+7FD6FA60 VolumeSetup               # screen 16: the same rows, with the bar over the chosen one
+7FD6FE04 VolumeInput
+7FD6FFF8 SoundDefaultsSetup        # screen 17
+7FD700E8 SoundDefaultsInput
+7FD70188 SpecialFeaturesSetup      # screen 18, "FrntEnd_opts_specialFeatures_..."
+7FD7098C SpecialFeaturesShow
+7FD70AC4 SpecialFeaturesInput

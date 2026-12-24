@@ -1,0 +1,6 @@
+80006D80 HeapInit
+80006FD4 HeapAllocIn             # what HeapAlloc does for one heap, without the lock
+80007328 HeapSizeOf
+80007338 HeapMainFree
+# Data
+80068080 gHeap

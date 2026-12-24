@@ -1,0 +1,22 @@
+# The X-wing that others fly, OBJxWing in the game's type information. Its table: 7FDD2804
+7FD05794 ObjXWingUpdate
+7FD057EC ObjXWingDraw
+7FD059A4 ObjXWingDrawPilot
+7FD05A78 ObjXWingUpdateAsleep
+7FD05B14 ObjXWingSceneCue
+7FD05B98 ObjXWingPoseDetailed
+7FD05C04 ObjXWingSetDetailed     # another model with a pilot, for scenes
+7FD05D00 ObjXWingDrawCallback
+7FD05D30 ObjXWingOpenSound       # sound 0x9F
+7FD05D5C ObjXWingCloseSound
+7FD05D88 ObjXWingFire
+7FD05E98 ObjXWingGlowStart       # (glow, object, which bones)
+7FD05EC4 ObjXWingGlowBones
+7FD05EDC ObjXWingFlamesBones
+7FD05EF4 ObjXWingFlamesStart
+7FD05F2C ObjXWingDelete
+7FD94850 ObjXWingNew             # these come from the same file, but the linker put them elsewhere
+7FD9495C ObjXWingInit            # (object, level object), for the first kind of level object with one
+7FD94988 ObjXWingInitWingman     # and for the second
+7FD949B4 ObjXWingSetUp           # (object, model info, level object)
+7FD94B68 ObjXWingDestroy         # +0x50 of its table

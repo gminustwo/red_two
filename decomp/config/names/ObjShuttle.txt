@@ -1,0 +1,25 @@
+# The imperial shuttle that others fly, OBJimperialShuttle in the game's type information: the methods in its table 7FDD14CC,
+# and those of its lights (7FDD1570), glow and flames
+7FD91E5C ObjShuttleNew
+7FD91F8C ObjShuttleInit
+7FD92130 ObjShuttleDestroy
+7FD00CB4 ObjShuttleLightGroups
+7FD00CC8 ObjShuttleLightBones
+7FD00CDC ObjShuttleUpdate
+7FD00D40 ObjShuttleDraw
+7FD00EA0 ObjShuttleUpdateAsleep
+7FD00F34 ObjShuttlePoseDetailed         # copies seven numbers of the wings' animation to the second model
+7FD01060 ObjShuttleSetDetailed     # (shuttle, ?, name of the model): the table's x4c_
+7FD01128 ObjShuttleDrawCallback           # the second model's draw callback
+7FD01158 ObjShuttleOpenSound        # sound 0xCE; the table has them behind Destroy and the wings, a guess which is which
+7FD01184 ObjShuttleCloseSound
+7FD011B0 ObjShuttleFire             # four guns in turn
+7FD012AC ObjShuttleGlowStart
+7FD012D8 ObjShuttleGlowBones
+7FD012F0 ObjShuttleFlamesBones
+7FD01308 ObjShuttleFlamesStart
+7FD01340 ObjShuttleDelete
+7FDD1178 kShuttleLights
+7FDD11A8 kShuttleLightBones
+8005D3D8 kShuttleEngineBones
+8005D408 kShuttleFlameBones

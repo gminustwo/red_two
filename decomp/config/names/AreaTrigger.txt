@@ -1,0 +1,5 @@
+7FC233EC AreaTriggerKind          # 0 sphere, 1 box, 2 turned box, or -1
+7FC2346C AreaTriggerCount
+7FC234AC AreaTriggerSphere
+7FC234F4 AreaTriggerBox
+7FC2355C AreaTriggerTurnedBox

@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-inline", "auto"],
+  "flags": ["-fno-inline-functions"],
+  "types": {"SynthInfo": {"mVoices": [1, 64]}}
+}

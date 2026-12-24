@@ -1,0 +1,28 @@
+# The 3D sound of MusyX: emitters, listeners, rooms and doors. Data
+80084E90 gTempEmitter                # for sounds that nobody updates
+80084EE0 gEmitterGroups              # [64]
+800852E0 gEmitterStarts              # [64]
+800859E0 gEmitterRuns                # [64]
+80096580 gEmitterWait                # frames until the next update
+80096584 gEmitters                   # lists
+80096588 gListeners
+8009658C gRooms
+80096590 gDoors
+80096594 gRoomStudios                # a bit for each one in use
+80096598 gFirstRoomStudio
+80096599 gRoomStudioCount
+8009659A gEmitterLimits
+8009659B gEmitterGroupCount
+8009659C gEmitterStartCount
+8009659D gEmitterRunCount
+# Functions
+80020FEC UpdateRoomDistances
+800210B0 UpdateRooms                 # the nearest rooms get studios
+8002148C UpdateDoors
+80021668 HearEmitter                 # (emitter, volume, pitch, x, y, z) how all listeners together hear it
+80021B4C SetEmitterControls          # (emitter, volume, x, y, z, pitch) the MIDI controls of its voice
+80021D6C RemoveEmitter
+80021F30 AddEmitter
+80022790 AddEmitterRun               # (emitter, volume)
+800228A4 AddEmitterStart             # (emitter, volume, x, y, z, pitch)
+800229D4 StartEmitters

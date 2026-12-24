@@ -1,0 +1,18 @@
+# The cape Vader wears in the hangar.
+7FD64294 VaderCapeOpen                # the cloth with its springs, the spheres against it and the bones it moves
+7FD64CAC VaderCapeAddSpheres
+7FD64E04 VaderCapeClose
+7FD64ECC VaderCapeUpdate
+7FD6509C VaderCapeFindBones
+7FD65288 VaderCapeHold
+7FD65414 VaderCapePose
+8005E368 kSmallCapeBones
+8005E788 kCapeBones
+8005E9C4 kCapeParentBones
+8005EC00 kCapeParents
+8005EE3C kCapeHeld
+8005EEA4 kCapeBeside
+8005F31C kCapeStretch
+8005FB4C kCapeShear
+800602CC kCapeBend
+7FDE02B0 kCapeSpheres

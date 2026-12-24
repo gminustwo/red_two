@@ -1,0 +1,54 @@
+# The sounds all around in some missions (Game/Atmosphere.cpp); the game's classes are AUD::ATMOBASE and those made from it.
+7FD4FAE8 AtmosphereInit
+7FD4FAF8 AtmosphereEnd
+7FD4FB4C AtmosphereDelete
+7FD4FB98 AtmosphereUpdate       # (dt) makes it first, by the mission
+7FD4FD2C AtmospherePause
+7FD4FD78 AtmosphereResume
+7FD4FDC4 AtmosphereTell         # (what) from the mission's script
+7FD4FE0C AtmosphereTold         # nothing
+7FD4FE10 NewAtmosphereGeneric::NewAtmosphereGeneric     # (this, paused, sound)
+7FD4FE10 NewAtmosphereGeneric::__ct
+7FD4FE10 NewAtmosphereGeneric
+7FD4FE10 _ZN20NewAtmosphereGenericC2Ebj
+7FD4FE80 AtmosphereGenericDelete
+7FD4FEF4 AtmosphereGenericUpdate
+7FD4FF5C AtmosphereGenericPause
+7FD4FFA8 AtmosphereGenericResume
+7FD4FFB4 NewAtmosphereHoth::NewAtmosphereHoth           # (this, paused)
+7FD4FFB4 NewAtmosphereHoth::__ct
+7FD4FFB4 NewAtmosphereHoth
+7FD4FFB4 _ZN17NewAtmosphereHothC2Eb
+7FD50014 AtmosphereHothDelete
+7FD50088 AtmosphereHothMix
+7FD50224 AtmosphereHothUpdate
+7FD50270 AtmosphereHothPause
+7FD502BC AtmosphereHothResume
+7FD502C8 NewAtmosphereKothlis::NewAtmosphereKothlis     # (this, paused)
+7FD502C8 NewAtmosphereKothlis::__ct
+7FD502C8 NewAtmosphereKothlis
+7FD502C8 _ZN20NewAtmosphereKothlisC2Eb
+7FD50334 AtmosphereKothlisDelete
+7FD503B0 AtmosphereKothlisMix   # (this, dt)
+7FD505D0 AtmosphereKothlisUpdate
+7FD50628 AtmosphereKothlisPause
+7FD50680 AtmosphereKothlisResume
+7FD5068C NewAtmospherePrefsbelt::NewAtmospherePrefsbelt # (this, paused)
+7FD5068C NewAtmospherePrefsbelt::__ct
+7FD5068C NewAtmospherePrefsbelt
+7FD5068C _ZN22NewAtmospherePrefsbeltC2Eb
+7FD50714 AtmospherePrefsbeltDelete
+7FD50794 AtmospherePrefsbeltPause
+7FD507D8 AtmospherePrefsbeltResume
+7FD50840 AtmospherePrefsbeltUpdate
+7FD5087C AtmospherePrefsbeltTell
+# Data
+7FDDBE24 kAtmospherePrefsbeltTable
+7FDDBE58 kAtmosphereKothlisTable
+7FDDBE8C kAtmosphereHothTable
+7FDDBEC8 kAtmosphereGenericTable
+7FDDBEE4 kAtmosphereTable
+8005DC78 kHothSoundPlaces       # one for each of its two sounds
+80096268 gAtmosphereMade
+80096269 gAtmospherePaused
+8009626C gAtmosphere

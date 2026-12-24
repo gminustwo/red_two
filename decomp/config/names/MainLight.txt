@@ -1,0 +1,7 @@
+# The one light that bumps and highlights go by; see src/Engine/MainLight.cpp
+7FE05E60 gMainLightPos
+7FE05E6C gMainLightSunPos
+80096188 gMainLightSpeed
+8009618C gMainLightHold
+80096190 gMainLightReset
+80096191 gMainLightOn

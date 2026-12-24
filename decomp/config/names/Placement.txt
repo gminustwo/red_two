@@ -1,0 +1,23 @@
+# Where things are and which way they point: the functions of Placement (Game/Craft.hpp)
+7FC0A630 PlacementReset
+7FC0A680 PlacementSet            # (place, position or null, degrees about x, y, z)
+7FC0A754 PlacementAngles         # the way back, in radians
+7FC0A820 PlacementTransform      # (place, matrix, leave the speed alone)
+7FC0A8B4 PlacementMatrix         # paired-single assembly
+7FC0A91C PlacementMatrixScaled
+7FC0A9A8 PlacementMatrixStretched
+7FC0AA58 PlacementFromMatrix     # the z axis' length becomes the speed
+7FC0AB38 PlacementFromScaledMatrix       # paired-single assembly
+7FC0AC98 PlacementSetAxes
+7FC0ACE4 PlacementSquare         # right angles again, z stays
+7FC0AD44 PlacementSquareClean    # the same, and tiny numbers become 0
+7FC0AF30 PlacementSquareAround   # (place, the axis that stays)
+7FC0B020 PlacementSquareAroundClean
+7FC0B1DC PlacementRotate         # (place, quaternion)
+7FC0B240 PlacementRotateAround   # (place, direction, degrees)
+7FC0B2A0 PlacementRotateAxis     # (place, one of its axes, degrees)
+7FC0B39C PlacementTurnTo         # (place, target, most radians)
+7FC0B4AC PlacementTurnLike       # (place, other, most radians)
+7FC0B66C PlacementAim            # (place, direction, the axis to point there)
+7FC0B8D4 PlacementAngleTo        # (place, degrees out, direction, Plane) -> false if it stands on the plane
+7FC0BBE4 PlacementLead           # (target, from, point out, speed)

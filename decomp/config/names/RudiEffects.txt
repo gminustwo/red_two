@@ -1,0 +1,13 @@
+7FC57508 RudiGlowBones       # from the table of PLAYERcraftRudi's glow
+7FC57514 RudiPlasmaBones
+7FC5751C RudiEffectsInit
+7FC57578 RudiEffectsClose
+7FC5759C RudiEffectsReset
+7FC575E0 RudiEffectsUpdate
+7FC5760C RudiEffectsDraw
+7FC57660 RudiPlasmaParams
+7FC5766C RudiGlowParams
+7FDC2F00 kRudiGlow
+7FDC2F24 kRudiPlasma
+8005C820 kRudiGlowBones
+80097AC0 kRudiPlasmaBones

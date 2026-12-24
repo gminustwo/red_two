@@ -1,0 +1,2 @@
+7FE0B148 gWideText              # what fn_7FD3FB5C returns
+7FD3E13C TextBox                # the constructor, as tools/check.py names it

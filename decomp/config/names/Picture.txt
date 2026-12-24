@@ -1,0 +1,3 @@
+# Pictures on the screen by name, the first part of the HUD's file. The names of the functions here are not given yet:
+# fn_7FCC9840 PictureTexture, fn_7FCC9A64 PictureLoad, fn_7FCC9BA8 PictureSet, fn_7FCC9BE8 PictureMake, fn_7FCC9D5C PictureSize,
+# fn_7FCC9E20 PictureFree, fn_7FCC9EA8 PictureBegin, fn_7FCCA130 PictureOnPanel, fn_7FCCA348 PictureDrawPart, fn_7FCCA630 PictureDraw

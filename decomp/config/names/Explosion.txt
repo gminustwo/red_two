@@ -1,0 +1,27 @@
+# Fireballs, and fire made of the same pictures, 7FC7BB9C to 7FC7D8BF
+7FDF26B8 gExplosions
+80095EB0 gFires
+7FC7BB9C ExplosionsSetUpDraw
+7FC7BDAC ExplosionDraw
+7FC7C03C ExplosionsDraw
+7FC7C0EC ExplosionUpdate
+7FC7C228 ExplosionsUpdate
+7FC7C2C4 ExplosionsInit             # loads "explo"
+7FC7C3FC ExplosionsClose
+7FC7C44C ExplosionsClear
+7FC7C4D4 ExplosionAddQuiet
+7FC7C600 ExplosionAddOn             # to an object
+7FC7C844 ExplosionAddPlain
+7FC7C878 ExplosionAdd
+7FC7CB28 ExplosionAddBox            # several inside a box
+7FC7CE00 FireInit
+7FC7CE58 FireClose
+7FC7CE94 FireClear
+7FC7CF14 FireSetUpDraw
+7FC7D098 FirePuffDraw
+7FC7D2D8 FireDraw
+7FC7D380 FireUpdate
+7FC7D470 FireMakePuff               # what FireStart gives to its emitter
+7FC7D5A8 FireStart
+7FC7D70C FireStop
+7FC7D78C FireAddPuff

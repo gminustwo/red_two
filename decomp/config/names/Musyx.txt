@@ -1,0 +1,43 @@
+# The sound system's public functions, by what they do and how the game calls them; the names are MusyX's own.
+80011988 sndSeqCrossFade             # (what, &song)
+800119D4 sndSeqGetValid
+80011A00 sndSeqStop
+80011A38 sndSeqSpeed
+80011A80 sndSeqContinue
+80011AB8 sndSeqMute
+80011B10 sndSeqVolume                       # (volume, milliseconds, song, mode)
+80011B98 sndFXCtrl                          # (voice, controller, value)
+80011BF8 sndFXCtrl14
+80011C58 sndFXKeyOff                        # (voice) stops it
+80011C98 sndFXStartEx                       # (sound, volume, pan, studio)
+80011D18 sndFXStartPara                     # (sound, volume, pan, studio, count, controller, value, ...)
+80011E6C sndFXCheck                         # (voice) -> the same or -1
+80011EB0 sndAssignVolGroup2FXID      # (sound, volume group)
+80011F38 sndPauseVolume              # (volume, milliseconds, volume group)
+80011F90 sndVolume                   # (volume, milliseconds, volume group)
+80011FF0 sndOutputMode
+80012070 sndSetAuxProcessingCallbacks
+800121D8 sndSetITDDefault            # (studio, music, sounds)
+8001C4C0 sndVirtualSampleAllocateBuffers    # (count, bytes, flags)
+8001C5A4 sndVirtualSampleSetCallback
+8001C5F4 sndVirtualSampleARAMUpdate         # (instance, data, offset, length, offset, length)
+8001C788 sndVirtualSampleEndPlayback        # (instance)
+8001CC50 sndPushGroup                # (project, group, samples, directory, pool)
+8001CDC0 sndPopGroup
+8001D040 sndSeqPlayEx                # (group, song, data, para, studio)
+80021DDC sndUpdateEmitter                   # (emitter, position, velocity, volume, room)
+80021F04 sndCheckEmitter                    # (emitter)
+80022180 sndAddEmitter
+800221D8 sndAddEmitterPara
+80022234 sndRemoveEmitter                   # (emitter)
+8002238C sndUpdateListener
+80022588 sndAddListener
+8002300C sndInit
+80023128 sndSetMaxVoices             # (music, sounds)
+80026174 sndSetHooks
+80026EA4 sndAuxCallbackReverbHI
+80026F00 sndAuxCallbackPrepareReverbHI
+80012EEC sndStreamCallbackFrq    # (milliseconds) -> the old time
+800131D0 sndStreamAllocEx
+800135E4 sndStreamAllocLength    # (samples, flags) -> bytes
+80013D68 sndStreamFree           # (stream)

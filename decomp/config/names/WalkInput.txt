@@ -1,0 +1,8 @@
+# The stick for the pilot on foot in the hangar (its callers are 7FD62988 to 7FD63BCC, the pilot's class)
+7FCBA15C WalkInputStick          # reads the stick: direction, strength, angle
+7FCBA344 WalkInputClear          # MemSet 0
+7FCBA36C WalkInputUpdate         # the stick and button 0x800
+7FCBA3B0 WalkInputWay            # the stick's direction turned with the camera, along the plane at a right angle to up
+7FCBA4E4 WalkInputGait           # stand, walk, run and how far between them, from tables by how far the stick is pushed
+8005D010 kGaits
+8005D060 kOtherGaits             # with kind 1

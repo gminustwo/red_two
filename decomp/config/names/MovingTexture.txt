@@ -1,0 +1,4 @@
+# Textures made of several pictures that follow each other (src/Engine/MovingTexture.cpp)
+7FD40070 MovingTexture::MovingTexture
+7FD40070 MovingTexture::__ct
+7FD40070 MovingTexture          # the constructor, as tools/check.py names it

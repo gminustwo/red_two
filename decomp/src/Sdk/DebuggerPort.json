@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-bool", "off", "-d", "LONG_WORDS"],
+  "flags": ["-fno-inline-functions", "-fno-delete-null-pointer-checks", "-fwrapv", "-DLONG_WORDS"]
+}

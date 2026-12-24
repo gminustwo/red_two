@@ -1,0 +1,17 @@
+{
+  "mwcc": [
+    "-inline",
+    "auto",
+    "-inline",
+    "deferred",
+    "-Cpp_exceptions",
+    "on",
+    "-RTTI",
+    "on",
+    "-str",
+    "reuse,readonly"
+  ],
+  "flags": [
+    "-fno-inline-functions"
+  ]
+}

@@ -1,0 +1,24 @@
+# The second half of the THP movie decoder (the console's library). The first half is before 80057970.
+80057970 THPRow640            # 16 lines, 640 wide: reads the macroblocks, transforms them, stores the lines
+80059380 THPRow               # the same for any width
+8005AD80 THPReadBlockY        # Huffman codes to the 64 coefficients of a block
+8005B400 THPReadBlockU
+8005BAB0 THPReadBlockV
+8005C158 THPInit              # called by MovieDecoderOpen; the locked cache's parts and the quantization registers
+80061EB0 kThpOrder            # JPEG's zigzag order
+80096900 gThpDcY              # set by fn_80054500 from the components' table numbers
+80096920 gThpDcU
+80096940 gThpDcV
+80096960 gThpAcY
+80096980 gThpAcU
+800969A0 gThpAcV
+800969C0 gThpPlane
+800969E0 gThpWidth
+80096A00 gThpQuantizer
+80092C00 gThpWork             # the 64 floats between the two passes of the transform
+80092D7C gThpLines640         # Y, U and V of 640 wide lines in the locked cache
+80092D00 gThpParts512         # two times five pieces of the locked cache; only THPInit uses them
+80092D28 gThpParts640         # two times nine
+80092D70 gThpLines512         # Y, U and V of 512 wide lines, for the function at 80055F60
+80068008 sParts512            # number and size of each piece, for THPInit
+80068030 sParts640

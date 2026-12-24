@@ -1,0 +1,8 @@
+# The SDK's matrix functions. fn_8002FBEC is MTXTrans, fn_8002FC28 MTXScaleApply, fn_8002FE1C MTXLightOrtho, fn_8002FF74 MTXOrtho
+8002F980 MTXIdentity
+8002F9AC MTXConcat
+8002FA78 MTXRotRad
+8002FAE8 MTXRotTrig
+8002FCBC MTXLightFrustum
+8002FD50 MTXLightPerspective
+80095B58 gMtxZeroOne

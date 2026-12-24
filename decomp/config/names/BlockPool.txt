@@ -1,0 +1,4 @@
+80007500 BlockPoolInit           # the caller news 0x14 bytes and skips this on null: a constructor
+80007500 NewBlockPool::__ct       # the same, as System/Resource.cpp calls it
+800075F8 BlockPoolAlloc
+80007764 BlockPoolFree

@@ -1,0 +1,23 @@
+# Things of cutscenes: OBJcutsceneVideoObj (its table: 7FDE2270) and OBJcutsceneLogoObj (7FDE21FC). CutsceneVideoDraw and
+# CutsceneLogoDraw have their names from symbols.txt.
+7FD688C0 ObjCutsceneVideoNew
+7FD68918 ObjCutsceneVideoDestroy
+7FD68998 ObjCutsceneVideoDelete
+7FD689FC ObjCutsceneVideoInit
+7FD68A9C ObjCutsceneVideoSetModel
+7FD68BEC ObjCutsceneVideoUpdate
+7FD68D0C ObjCutsceneVideoUpdateAsleep
+7FD68D38 ObjCutsceneVideoX44
+7FD68D40 ObjCutsceneVideoMovieEnds
+7FD68D70 ObjCutsceneVideoEnd
+7FD68D84 ObjCutsceneVideoSceneCue
+7FD68EB0 ObjCutsceneLogoNew
+7FD68F08 ObjCutsceneLogoDestroy
+7FD68F70 ObjCutsceneLogoDelete
+7FD68FD4 ObjCutsceneLogoInit
+7FD69064 ObjCutsceneLogoSetModel
+7FD690C8 ObjCutsceneLogoUpdate
+7FD69190 ObjCutsceneLogoUpdateAsleep
+7FD691BC ObjCutsceneLogoX44
+7FD691C4 ObjCutsceneLogoSceneCue
+80095878 gCutsceneMovieObject    # the object that shows the movie, or kNoObject

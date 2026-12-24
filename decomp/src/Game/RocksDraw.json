@@ -1,0 +1,1 @@
+{"flags": ["-ffp-contract=off", "-fno-inline-functions", "-mllvm", "-max-store-memcpy=32"], "mwcc": ["-inline", "auto"]}

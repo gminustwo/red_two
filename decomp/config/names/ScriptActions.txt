@@ -1,0 +1,13 @@
+# Actions and a condition of the mission scripts, called by ScriptRun and fn_7FC95144. Names come from what the code does.
+7FC92C88 ScriptAttackTarget      # (action, unused, context) hands the victims to the AI's method +0x54
+7FC92DE0 ScriptSetPath           # puts a moving object on a path (level object of class 3)
+7FC92F44 ScriptCanSee            # condition: another object is within range and angle of the target's sight
+7FC93128 ScriptDestroyObject     # HitObject with kinds 8, 9 or 10
+7FC93204 ScriptChangeSide        # through 7FCDC76C, which stores WObject +0x08
+7FC932FC ScriptChangeHealth      # takes from or adds to AI +0xE4, in percent of the record's
+7FC9345C ScriptMakeBlast         # HitObject for all around the target, by distance
+7FC93790 ScriptAllAttack         # ScriptAttackTarget the other way round
+7FC93894 ScriptWalkPath          # path for an OBJatat, OBJatst or OBJatpt
+7FC939F8 ScriptPathFlag          # an event bit's number for what moves the target
+7FC93E10 ScriptAwardUpgrade      # sets an upgrade's bits (7FC38B64), says a line, tells the OBJtechUpgrade
+7FC93F6C ScriptCraftSelect       # turns an OBJcraftSelect, a place to change craft in a mission, on or off

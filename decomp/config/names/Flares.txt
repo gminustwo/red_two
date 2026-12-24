@@ -1,0 +1,10 @@
+7FDF2BB0 gFlareSprites           # by FlareKind
+80095EC0 gFlareTurn              # 0 to 7: when the next new flare looks whether it is hidden
+80095EC8 gGlare                  # 0 to 1: how white the screen is
+80095ECC gGlareWanted            # what it moves to
+7FC8022C FlaresInit
+7FC802D4 FlaresClose
+7FC8032C FlaresDraw
+7FC8034C GlareReset
+7FC8035C GlareAdd                # (strength): the strongest one of a frame counts
+7FC80378 GlareDraw               # a quarter up or an eighth down a second, then a white screen

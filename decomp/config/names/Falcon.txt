@@ -1,0 +1,54 @@
+# The Millennium Falcon, like the A-wing in AWing.txt. "table" is the craft's table of virtual functions at 7FDC0F10.
+7FC50130 FalconLoadData              # speeds, turning, "falcon"
+7FC50340 FalconCockpitInit           # cockpit's table +0x54
+7FC50364 FalconCockpitPose           # +0x70: the turrets and the dish
+7FC50420 FalconCockpitUpdate         # +0x74
+7FC505E8 FalconCockpitReset          # +0x5C
+7FC506BC FalconCockpitSetCraft       # +0x60: dynamic_cast to PLAYERcraftFalcon
+7FC505E0 FalconNumTurrets            # table +0x2E4
+7FC50794 FalconCreate                # new, then the table's +0xD8; called by CraftCreate for class 6
+7FC508E0 FalconEngineSound           # +0x100
+7FC50940 FalconReset                 # +0x10C
+7FC50AC8 FalconMakeCockpit           # +0xE8
+7FC50B5C FalconSetEngines            # +0x260
+7FC50B94 FalconPoseModel             # +0x2E0
+7FC50C78 FalconTurnTurret            # the same as ShuttleTurnTurret
+7FC50F24 FalconTurretMuzzle          # +0x2F0
+7FC50FF0 FalconBoostReady            # +0x16C: 0 to 1
+7FC51020 FalconBoost                 # +0x17C: only asks for the button
+7FC51060 FalconUpdate                # +0x18C: both turrets, then the dish
+7FC512AC FalconView1                 # +0x314 and on: one camera view each
+7FC5131C FalconView2
+7FC51394 FalconView3
+# Effects
+7FC514C4 FalconGlowBones
+7FC514D0 FalconPlasmaBones
+7FC514DC FalconEffectsInit           # +0x348
+7FC51538 FalconEffectsClose
+7FC5155C FalconEffectsReset
+7FC515A0 FalconEffectsUpdate
+7FC515CC FalconEffectsDraw
+7FC51620 FalconPlasmaParams
+7FC5162C FalconGlowParams
+# Weapons
+7FDC15C8 kFalconGuns                 # bones of the craft, then of the cockpit; the second eight fire along every other time
+7FDC1648 kFalconTubes
+7FC51638 FalconFire                  # (lasers, 1 two shots, 2 one, 3 everything at once)
+7FC522C4 FalconMissileMuzzle         # (missiles, out, craft, stay) -> bone
+7FC523A4 FalconWeaponsInit           # (craft, slot, link); weapons' table +0x08
+7FC52418 FalconWeaponsReset          # +0x2C
+7FC5248C FalconWeaponsClose          # +0x0C
+7FC524D8 FalconWeaponsUnlock         # +0x24
+7FC5251C FalconWeaponsLock           # +0x28
+7FC52560 FalconWeaponsDisable        # +0x34
+7FC525CC FalconWeaponsEnable         # +0x38
+7FC52640 FalconFillAmmo              # +0x10
+7FC52650 FalconSetAmmo               # +0x14
+7FC5265C FalconGetAmmo               # +0x18
+7FC52668 FalconSetSlot               # +0x1C
+7FC5268C FalconGetSlot               # +0x20
+7FC526B0 FalconTargets               # +0x5C
+7FC526D4 FalconForgetTargets         # +0x60
+7FC526F8 FalconDrawMarks             # +0x50
+7FC52758 FalconWeaponsUpdate         # +0x30
+7FC5281C FalconMissileSound          # (missiles, place)

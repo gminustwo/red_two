@@ -1,0 +1,46 @@
+# The rest of OBJflock's file (Flock.txt has its start): how a flock flies, fights and is hit
+7FCF072C FlockLeaderOf           # (flock, member, formation) -> whose place it keeps its own to
+7FCF092C FlockPlaceMember        # (flock, member, its object or null) at the start
+7FCF0F24 FlockFindPlace          # (flock, x, y, z out, member, move for the wobble, formation, matrix out, place out)
+7FCF16E4 FlockUpdate
+7FCF2D8C FlockMoveMember
+7FCF34C8 FlockMoveMemberLevel    # the same on the ground
+7FCF3BEC FlockFindBox
+7FCF3E48 FlockRemove             # (flock, object)
+7FCF3EB0 FlockRemoveMember       # (flock, member); after the leader another one leads
+7FCF4184 FlockRandomPoint        # (flock, out)
+7FCF42E0 FlockSetVolume
+7FCF42F4 FlockDamage
+7FCF4398 FlockDraw
+7FCF4440 FlockSetFormation       # it takes 9 seconds
+7FCF4450 FlockSetWings           # (flock, 0: open)
+7FCF4514 FlockSetPathSpeed
+7FCF4548 FlockSetTurnSpeed
+7FCF45D8 FlockSetLowSpeed
+7FCF4668 FlockSetHighSpeed
+7FCF46F8 FlockWaitFor            # (flock, number of a flag)
+7FCF4700 FlockMayMove            # whether that flag is set
+7FCF4770 FlockTestFlag
+7FCF47BC FlockIsStopped
+7FCF47D8 FlockLeadAttack
+7FCF484C FlockLeadPath
+7FCF48C0 FlockToSpots            # far away only the leader is an object
+7FCF4994 FlockToObjects
+7FCF49C0 FlockAttack             # (flock, more, target)
+7FCF4D44 FlockAttackKind         # (flock, more, kind): the nearest one of the kind
+7FCF4E34 FlockForgetTarget
+7FCF4F00 FlockRetreat
+7FCF4F44 FlockDefend
+7FCF4F50 FlockTakeOff            # (flock, seconds)
+7FCF5054 FlockJoin               # (flock, the one that takes its members)
+7FCF5190 AiGenericMoveDodge      # these three are about one object
+7FCF51B8 AiDodge                 # (move, whether it is wobbled, AiAvoid's ahead)
+7FCF5374 AiHalt
+7FCF53C0 FlocksHit               # called for hits, from 7FCEE9F0's list
+7FCF5418 FlocksHitWithin         # (hit, radius, kill)
+80094218 gTypeAiMoveOfFlock      # "AIMOVE"
+80094228 gTypeWObjectOfFlock     # "WObject"
+80094234 gTypeAiOfFlock          # "AI"
+8009423C gTypeAiMovingOfFlock    # "AiGenericMovingObject"
+80094244 gTypeAiFiringOfFlock    # "AiGenericMovingFiringObject"
+8009429C gTypeFlock              # "OBJflock"

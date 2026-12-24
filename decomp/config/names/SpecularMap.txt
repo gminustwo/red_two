@@ -1,0 +1,2 @@
+# The picture of the highlights; see src/Engine/SpecularMap.cpp
+7FD2E298 Root                    # square root

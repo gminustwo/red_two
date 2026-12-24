@@ -1,0 +1,18 @@
+# The console's serial interface to the controllers, named after its public interface where it has a name
+8002D7C0 SIBusy
+8002D7E0 SICompleteTransfer             # reads the answer of the last one
+8002DA24 SIInterrupt                    # calls back, and starts the next one that waits
+8002DB3C SIInit
+8002DBB0 SIStart                        # writes one transfer to the hardware
+8002DDB8 SIGetStatus
+8002DDC8 SISetCommand
+8002DDDC SITransferCommands
+8002DDEC SISetXY
+8002DE4C SIEnablePolling
+8002DEE8 SIDisablePolling
+8002DF54 SIGetResponse
+8002DF78 SIAlarm
+8002E004 SITransfer
+80066450 gSI
+8008EE58 gSIPackets
+8008EED8 gSIAlarms

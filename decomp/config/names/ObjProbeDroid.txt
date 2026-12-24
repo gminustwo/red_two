@@ -1,0 +1,26 @@
+# The probe droids. The class name, OBJprobeDroid, is in the game's type information (table 7FDD6ACC).
+7FD1D194 ObjProbeDroidFireGun
+7FD1D1B4 ObjProbeDroidUpdate         # flying or, without health, dying
+7FD1D28C ObjProbeDroidUpdateDying    # one of three ways to go down, with smoke, until it hits something or its time is over
+7FD1D928 ObjProbeDroidExplode
+7FD1D980 ObjProbeDroidDebris         # pieces fly towards the camera
+7FD1DA48 ObjProbeDroidHitGround      # a burn mark on the ground
+7FD1DB54 ObjProbeDroidDamage         # when its health is gone chance picks how it goes
+7FD1E248 ObjProbeDroidDraw
+7FD1E300 ObjProbeDroidUpdateAsleep
+7FD1E358 ObjProbeDroidSceneCue       # cue 8 turns its sound off
+7FD1E3DC ObjProbeDroidFire           # one shot at where its target will be
+7FD1E508 ObjProbeDroidHitSound
+7FD1E52C ObjProbeDroidDeathSound
+7FD1E55C ObjProbeDroidHitEffect      # sparks and a small explosion where it was hit
+7FD1E6B8 ObjProbeDroidXa8
+7FD1E6BC ObjProbeDroidWreck
+7FD1E70C ObjProbeDroidX7c
+7FD1E714 ObjProbeDroidX80
+7FD1E71C ObjProbeDroidDelete
+8005DB68 kDroidGravity
+8009A83C kDroidInTheWay
+8009A87C kDroidBurn
+7FD9B354 ObjProbeDroidNew
+7FD9B404 ObjProbeDroidDestroy
+7FD9B44C ObjProbeDroidInit       # (droid, record)

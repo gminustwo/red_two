@@ -1,0 +1,4 @@
+# Where textures lie in the graphics chip's memory (src/Engine/TextureCache.cpp)
+7FD40B78 TextureCacheRegion      # the SDK asks it for the region of each texture that is set
+7FD40CB4 TextureCacheRegionByIndex
+7FD40CE4 TextureCachePalettes

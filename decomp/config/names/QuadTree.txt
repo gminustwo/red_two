@@ -1,0 +1,14 @@
+# Things on the ground, sorted by place. fn_7FCA73F4 and its neighbors use one
+7FC08B24 QuadTreeNew             # (min, max, max depth, nodes, items)
+7FC08B84 QuadTreeSetBounds
+7FC08BEC QuadTreeInit            # -> false without memory
+7FC09084 QuadTreeDestroy         # (tree, free the tree itself if > 0) -> tree
+7FC090D8 QuadTreeFreeNode
+7FC090F0 QuadNodeInit            # (node, min, max, depth, parent, quadrant)
+7FC09178 QuadNodeUnused          # no items, no children, and not the root
+7FC091F0 QuadTreeInsert          # (tree, node to begin at, item, min, max, whether it is known to be inside)
+7FC09614 QuadTreePrune
+7FC0978C QuadTreeAdd             # (tree, data, center, radius) -> item
+7FC0983C QuadTreeRemove
+7FC09960 QuadTreeMove            # (tree, item, center, radius)
+7FC09B68 QuadNodeHit             # whether a line, or a sphere going along it, meets the node; paired-single assembly

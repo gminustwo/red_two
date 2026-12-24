@@ -1,0 +1,8 @@
+# The lines of a model's collision (src/Engine/WireFrame.cpp)
+7FD42B48 WireFrameSetup
+7FD42BE8 WireFrameCreate          # opkgWireFrame_Create is in its error text
+7FD42D24 WireFrameFree
+7FD42D5C WireFrameDraw            # (frame, place, color, width, placed)
+7FD42E80 WireFrameDrawParts
+7FD42EFC WireFrameDrawNode
+7FD42FA4 WireFrameDrawPolygons

@@ -1,0 +1,11 @@
+7FDF3900 gBlastWaves
+8005CD28 kFireColors             # what a wave without colors of its own goes through
+7FC811B8 BlastWaveUpdate         # (wave, its index, dt)
+7FC81444 BlastWavesInit          # (how many at once)
+7FC814E4 BlastWavesClose
+7FC81560 BlastWavesClear
+7FC815F0 BlastWavesUpdate        # (dt)
+7FC816A8 BlastWavesDraw          # (camera)
+7FC817C0 BlastWaveNew
+7FC81BA0 BlastWaveAdd
+7FC81BD4 BlastWaveAddFire

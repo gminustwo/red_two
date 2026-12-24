@@ -1,0 +1,9 @@
+# The space slug, OBJspaceSlug in the game's type information: its methods, in the table 7FDD24F0
+7FD05630 ObjSlugDelete
+7FD056A4 ObjSlugUpdate
+7FD056E8 ObjSlugUpdateAsleep
+7FD05724 ObjSlugDamage              # -1: nothing hurts it
+7FD0572C ObjSlugDraw
+7FD9465C ObjSlugNew                 # these come from the same file, but the linker put them elsewhere
+7FD946CC ObjSlugDestroy             # +0x50 of its table
+7FD94740 ObjSlugInit                # (object, level object)

@@ -1,0 +1,22 @@
+# The class AI: health, side and guns of everything that can be shot at. "AI" is the game's own name for it.
+7FCDC3BC AiObjectAddKinds              # (object, level object, target class, behavior, side, no behavior)
+7FCDC6A0 AiObjectSetBehavior           # kinds 0x25 to 0x28; what they mean is not known
+7FCDC76C AiObjectChangeSide
+7FCDC8CC AiObjectInit                  # (object, itself, level object)
+7FCDC9CC AiObjectAddGun
+7FCDC9DC AiObjectDestroy
+7FCDCAA0 AiObjectUpdate                # the stun runs down, or the guns are updated
+7FCDCB90 AiObjectRemoveKinds
+7FCDCFB4 AiObjectAddTarget
+7FCDD034 AiObjectAddTargetKind
+7FCDD0A0 AiObjectSetSight
+7FCDD10C AiObjectStunned               # false
+7FCDD114 AiObjectRecover               # nothing
+7FCDD118 PlacementEuler
+7FCDD260 SpawnAtBones
+7FCDD40C SpawnAtBone
+7FCDD4F0 MoveToBones
+7FCDD610 PassHit
+7FCDD6B4 HurtObject
+80093F94 gTypeWObjectOfAi        # "WObject", this file's copy
+80093F9C gTypeAi                 # "AI"

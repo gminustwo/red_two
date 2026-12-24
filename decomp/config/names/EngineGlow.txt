@@ -1,0 +1,11 @@
+# The glow and the flames at the engines
+7FC75B14 EngineGlowSetup         # (sprite): the graphics chip's state for the next ones
+7FC75C98 EngineGlowDrawOne       # (sprite, place, size, forward, flicker, stretch)
+7FC76308 EngineGlowsOpen
+7FC763B8 EngineGlowsClose
+7FC76568 FlamesSetup
+7FC766EC FlameDraw
+7FDC92F8 kEngineGlowKinds
+80093AF0 gFlameMaterial
+7FDF24B8 gEngineGlowImages
+7FDF24D0 gEngineGlowSprites

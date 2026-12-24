@@ -1,0 +1,11 @@
+# Locking on to targets, src/Game/MissileLock.cpp
+7FC69854 MissileLockLoad
+7FC699D8 MissileLockDrop
+7FC69A40 MissileLockReset
+7FC69AB4 MissileLockDisable
+7FC69B10 MissileLockEnable
+7FC69B80 MissileLockShow
+7FC69B98 MissileLockHide
+7FC69BB0 TargetDraw             # the marks around one target; whether it is on the screen
+7FC6A030 MissileLockDraw
+7FC6A938 MissileLockUpdate      # looks for targets, locks on to them, says when to fire

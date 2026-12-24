@@ -1,0 +1,34 @@
+# The class OBJVolFog, a cloud to fly into, and the puffs inside it
+7FC8667C FogPuffInit             # (puff, color)
+7FC86884 FogPuffUpdate           # (puff, alpha) false at the end of its way
+7FC86980 FogPuffsSetUpDraw       # (texture)
+7FC86B04 FogPuffDraw
+7FC86C3C FogPuffsAdd             # (puffs, color)
+7FC86C98 FogPuffsUpdate          # (puffs, alpha)
+7FC86D3C FogPuffsDraw
+7FC86EC0 FogPuffsInit            # the constructor
+7FC86EF8 FogPuffsDelete          # and the destructor
+7FC86F4C FogPuffsLoad            # the picture "sfx/clouds/fluffy01", 02 in the third mission
+7FC87000 FogPuffsUnload
+7FC87048 VolFogNew
+7FC870E0 VolFogObjectDelete      # of the part that all AI objects have
+7FC87144 VolFogInit              # (fog, level object)
+7FC87354 VolFogDestroy
+7FC87408 VolFogDelete
+7FC87498 VolFogUpdate
+7FC87744 VolFogUpdateAsleep      # the same as awake
+7FC87770 VolFogDrawObjects       # (from the world, position, radii): what else is inside, for the picture of the depth
+7FC878D0 VolFogFillScreen        # with the texture that is set up
+7FC87AC0 VolFogSetUpDraw         # (fog, place, from the world, whether the camera is inside)
+7FC88B44 VolFogDraw              # (fog, pass): 0 the pictures of the depth, 1 the cloud
+7FC8967C VolFogLoad              # counted
+7FC897BC VolFogUnload
+7FC8982C VolFogReset
+7FDC9CA0 gFogRimMatrix           # its scale is set for every cloud
+7FDC9D2C gVolFogTable
+7FDF40F8 gFogRimTexture
+7FDF4118 gFogPuffTexture
+80095ED8 gFogRimImage
+80095EDC gNumVolFogs             # how many are in the level
+80095EE0 gFogPuffImage
+80095EE4 gFogPuffsLoaded

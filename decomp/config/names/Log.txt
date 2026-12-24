@@ -1,0 +1,5 @@
+# The debug output (LogPrintf is listed in Main.txt)
+7FC236B4 LogInit                 # makes the lock; main calls it first
+# Data
+80095E10 gLogReady               # LogPrintf takes the lock only after LogInit
+80095E14 gLogLock

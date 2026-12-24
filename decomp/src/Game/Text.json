@@ -1,0 +1,7 @@
+{
+ "flags": [
+  "-fno-inline-functions",
+  "-mllvm",
+  "-opt-disable=deadargelim"
+ ]
+}

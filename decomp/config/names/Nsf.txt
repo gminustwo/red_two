@@ -1,0 +1,49 @@
+# The Naboo starfighter. The names in the game's type information: PLAYERconfigEntryNsf, PLAYERcockpitNsf, PLAYERcraftNsf.
+# "table" is the craft's table of virtual functions at 7FDC200C; the weapons' part has its own inside it, at +0x54.
+7FDC1D28 kNsfEyes
+7FDC1D34 kNsfEngines
+7FC548D0 NsfLoadData                 # speeds, turning, "nsf"
+7FC54AE0 NsfCockpitInit              # cockpit's table +0x54
+7FC54B04 NsfCockpitReset             # +0x5C
+7FC54B58 NsfCockpitSetCraft          # +0x60: dynamic_cast to PLAYERcraftNsf
+7FC54C30 NsfCreate                   # new, then the table's +0xD8; called by CraftCreate for class 13
+7FC54D5C NsfEngineSound              # +0x100: starts it, with other sounds in the cockpit
+7FC54DBC NsfReset                    # +0x10C
+7FC54DDC NsfMakeCockpit              # +0xE8
+7FC54E70 NsfSetEngines               # +0x260
+7FC54ED0 NsfView1                    # +0x314 and on: one camera view each
+7FC54F40 NsfView2
+7FC54FB8 NsfView3
+# Effects
+7FC550B8 NsfGlowBones
+7FC550C0 NsfPlasmaBones
+7FC550C8 NsfEffectsInit              # +0x348
+7FC55124 NsfEffectsClose             # +0x34C
+7FC55148 NsfEffectsReset             # +0x350
+7FC5518C NsfEffectsUpdate            # +0x354
+7FC551B8 NsfEffectsDraw              # +0x358
+7FC5520C NsfPlasmaParams
+7FC55218 NsfGlowParams
+# Weapons
+7FDC26C0 kNsfGuns                    # bones of the craft, then of the cockpit
+80093428 kNsfTubes
+7FC55224 NsfFire                     # (lasers, 1 two bolts in turn, 2 one bolt, 3 both guns at once with strong bolts)
+7FC55864 NsfMissileMuzzle            # (missiles, out, craft, stay) -> bone
+7FC55914 NsfWeaponsInit              # (craft, slot, link)
+7FC55988 NsfWeaponsReset
+7FC559F8 NsfWeaponsClose
+7FC55A44 NsfWeaponsUnlock
+7FC55A88 NsfWeaponsLock
+7FC55ACC NsfWeaponsDisable
+7FC55B38 NsfWeaponsEnable
+7FC55BA4 NsfLaserCharge
+7FC55BAC NsfFillAmmo                 # count and maximum
+7FC55BB8 NsfSetAmmo
+7FC55BC0 NsfGetAmmo
+7FC55BC8 NsfSetSlot
+7FC55BEC NsfGetSlot
+7FC55C10 NsfTargets
+7FC55C34 NsfForgetTargets
+7FC55C58 NsfDrawMarks
+7FC55CB8 NsfWeaponsUpdate
+7FC55D7C NsfMissileSound             # (missiles, place)

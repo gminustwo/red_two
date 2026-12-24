@@ -1,0 +1,5 @@
+# From animations to the bones' matrices; fn_7FD24EF4 is ModelPose's part in the renderer
+7FD24970 RotationXYZ              # from the sines and cosines of half the angles
+7FD249C4 RotationFromAngles       # (out, order, angles, scratch): 0 xyz, 1 xzy, 2 yxz, 3 yzx, 4 zyx, 5 zxy
+7FD24B74 JointMatrix              # Maya's formula for joints, with the parent's scale taken back
+7FD24D1C BoneMatrix               # and that for transforms, with its two pivots

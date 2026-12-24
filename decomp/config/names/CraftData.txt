@@ -1,0 +1,72 @@
+# What makes one class of craft different from another
+7FC2F170 CraftData::CraftData
+7FC2F170 CraftData::__ct
+7FC2F170 CraftData
+7FC2F170 _ZN9CraftDataC2Ev
+7FC2F1F8 CraftDataLoad               # what every craft starts with
+7FC2F528 CraftDataListFill           # (list, number of classes)
+7FC2F880 CraftDataListClear
+7FC2F914 CraftDataStaticInit         # made by the compiler: constructs the global object and registers its destructor
+80095E30 gCraftData                  # by CraftClass
+7FDEFBC0 gCraftDataDtor              # the destructor's entry in the list
+80092F14 kDefaultName                # "box": the model's
+# the constructor of the data of XWing
+7FC64178 XWingData::XWingData
+7FC64178 XWingData::__ct
+7FC64178 XWingData
+7FC64178 _ZN9XWingDataC2Ev
+# the constructor of the data of CloudCar
+7FC4EA9C CloudCarData::CloudCarData
+7FC4EA9C CloudCarData::__ct
+7FC4EA9C CloudCarData
+7FC4EA9C _ZN12CloudCarDataC2Ev
+# the constructor of the data of Snowspeeder
+7FC5F240 SnowspeederData::SnowspeederData
+7FC5F240 SnowspeederData::__ct
+7FC5F240 SnowspeederData
+7FC5F240 _ZN15SnowspeederDataC2Ev
+# the constructor of the data of YWing
+7FC661E0 YWingData::YWingData
+7FC661E0 YWingData::__ct
+7FC661E0 YWingData
+7FC661E0 _ZN9YWingDataC2Ev
+# the constructor of the data of Falcon
+7FC50080 FalconData::FalconData
+7FC50080 FalconData::__ct
+7FC50080 FalconData
+7FC50080 _ZN10FalconDataC2Ev
+# the constructor of the data of FalconGun
+7FC528AC FalconGunData::FalconGunData
+7FC528AC FalconGunData::__ct
+7FC528AC FalconGunData
+7FC528AC _ZN13FalconGunDataC2Ev
+# the constructor of the data of Tie
+7FC61B08 TieData::TieData
+7FC61B08 TieData::__ct
+7FC61B08 TieData
+7FC61B08 _ZN7TieDataC2Ev
+# the constructor of the data of Vader
+7FC6312C VaderData::VaderData
+7FC6312C VaderData::__ct
+7FC6312C VaderData
+7FC6312C _ZN9VaderDataC2Ev
+# the constructor of the data of Skyhopper
+7FC5AAF0 SkyhopperData::SkyhopperData
+7FC5AAF0 SkyhopperData::__ct
+7FC5AAF0 SkyhopperData
+7FC5AAF0 _ZN13SkyhopperDataC2Ev
+# the constructor of the data of Slave
+7FC5C940 SlaveData::SlaveData
+7FC5C940 SlaveData::__ct
+7FC5C940 SlaveData
+7FC5C940 _ZN9SlaveDataC2Ev
+# the constructor of the data of Nsf
+7FC54820 NsfData::NsfData
+7FC54820 NsfData::__ct
+7FC54820 NsfData
+7FC54820 _ZN7NsfDataC2Ev
+# the constructor of the data of Rudi
+7FC55DE4 RudiData::RudiData
+7FC55DE4 RudiData::__ct
+7FC55DE4 RudiData
+7FC55DE4 _ZN8RudiDataC2Ev

@@ -1,0 +1,13 @@
+# Data
+80095C50 gFragment               # the game's own number in gFragments, -2 before it is known
+800929A8 gAtExit
+80092AA8 gAtExitLast
+800968C8 gAborting
+800968CC gAtExitCount
+800968D0 gAtExitLastCount
+800968D4 gCloseFiles
+800968D8 gCloseConsole
+80061B40 gCellSizes
+80092BA8 gChunkPools
+800968E0 gHeaps
+800968E4 gHeapReady

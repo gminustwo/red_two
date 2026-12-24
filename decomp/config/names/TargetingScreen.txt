@@ -1,0 +1,20 @@
+# The targeting computer's picture, src/Game/TargetingScreen.cpp
+7FCD5AFC TargetingOpen           # its palette, nothing shown
+7FCD5CA8 TargetingClose
+7FCD62A0 TargetingPicture        # draws what TargetingPass has copied, as a frame of one color, in the computer's screen
+7FCD6FD4 TargetingFilter         # the same over the whole screen, and copies that
+7FCD771C TargetingLookAtBomb     # the camera looks down on where the bomb will hit
+7FCD7A08 TargetingUpdate         # (dt) the model "tgtComp" swings in and out in a quarter of a second
+7FCD7BD8 TargetingBuffers        # makes or frees the memory for its pictures
+7FDF7CD8 gTargetingScreen
+80093E88 kTargetingColor0        # these seven are the colors its stages use
+80093E8C kTargetingColor1
+80093E90 kTargetingColor3
+80093E94 kTargetingColor2
+80093E98 kTargetingColor
+80093E9C kTargetingCraftColor    # in the TIEs and the Falcon's turret
+80093EA0 kTargetingBombColor
+80093EA4 kTargetingAhead         # where the model stands from the camera, and its size
+80093EA8 kTargetingScale
+80093EAC kTargetingRight
+80093EB0 kTargetingUp

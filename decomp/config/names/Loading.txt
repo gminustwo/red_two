@@ -1,0 +1,13 @@
+# The loading picture, and the screen with the licenses that stands there the first time
+7FC02EE8 LoadingWait             # until the files asked for are there
+7FC02FB0 LoadingWaitFor          # (counter) until callbacks counted it down to 0
+7FC03074 LoadingRun              # shows the loading picture until everything is there
+7FC032BC LicensesStart           # reads "legal" ahead
+7FC03318 LicensesDraw
+7FC034F8 LicensesLoad
+7FC03780 LicensesFree
+7FC0381C LoadingPictureDraw
+7FC03BC4 LoadingFrameBegin
+7FC03C14 LoadingFrameDraw
+7FC03C64 LoadingFrameEnd
+7FDE85A8 gLoading

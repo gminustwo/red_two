@@ -1,0 +1,8 @@
+7FC98F50 AnimSetsNew
+7FC98F84 AnimSetsDelete
+7FC99038 AnimSetsAdd
+7FC992B8 AnimSetsRemove
+7FC9930C AnimSetsClear
+7FC99364 AnimSetsAddFile
+7FC99454 AnimSetsFind
+80095F14 sAnimSets

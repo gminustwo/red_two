@@ -1,0 +1,5 @@
+# The camera and the views it takes its place from. The constants from 80096C40 to 80096CD4 are this file's.
+7FC14B8C CameraProjection        # (camera, projection out, its inverse out)
+7FC14CEC CameraSetup             # (camera, aspect, vertical angle, place): everything drawn or culled uses the result
+7FC1506C CameraView              # the constructor and the destructor as tools/check.py asks for them
+7FC15070 ~CameraView

@@ -1,0 +1,6 @@
+80044BFC CARDCheckSum                   # (data, bytes, sum of its 16 bits numbers, of them with all bits turned over)
+80044DAC CardVerifyId                   # the first block belongs to this card
+80045030 CardVerifyDir                  # both directories: how many are broken
+80045270 CardVerifyFat                  # both maps of blocks
+800454F4 CARDVerify                     # all, without repairing
+80045580 CARDCheckAsync                 # repairs one broken copy, and the map of blocks from the directory

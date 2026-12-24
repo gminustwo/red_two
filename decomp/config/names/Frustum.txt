@@ -1,0 +1,7 @@
+# What the camera sees
+7FD28EEC FrustumSeesSphere
+7FD2900C FrustumSidesSeeSphere   # and it is not all behind the far plane
+7FD29100 FrustumSeesBox
+7FD29220 FrustumSidesSeeBox
+7FD2934C FrustumSeesMesh
+7FD29584 FrustumSet

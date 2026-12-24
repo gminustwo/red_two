@@ -1,0 +1,4 @@
+7FC1FDE8 LevelObjectAddInstance  # (level object, object): the list of what was made from it
+7FC1FEFC LevelObjectRemoveInstance
+7FC1FF94 LevelObjectFirst  # (level object, cursor or null) -> the first object made from it, or -1
+7FC1FFC4 LevelObjectNext

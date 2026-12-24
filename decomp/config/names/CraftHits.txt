@@ -1,0 +1,28 @@
+# What the player's craft hits and what hits it, 7FC3B1A0 to 7FC3DA7C. Its "engines" are its collision spheres.
+7FC3B258 CraftSetHitDamages          # table +0x250
+7FC3B2B0 CraftSetEngines             # table +0x260: one sphere around the model
+7FC3B358 CraftEnginePos              # (craft, out, which, place or null, matrix) table +0x26C: returns its radius
+7FC3B530 CraftNoteEngines            # table +0x270
+7FC3B614 CraftCrashShare             # table +0x278
+7FC3B6E8 CraftCrashDamage            # table +0x27C
+7FC3B85C CraftDamageToOther          # table +0x280
+7FC3B958 CraftIsImmune               # table +0x274
+7FC3BA94 CraftHitSparks              # table +0x258
+7FC3BBE0 CraftHitSound
+7FC3BD50 CraftTakeHit                # table +0x018
+7FC3C098 CraftTurnBy                 # table +0x284
+7FC3C190 CraftFaceMove               # table +0x288: turns the nose to where it goes
+7FC3C35C CraftCrash                  # table +0x28C
+7FC3C598 CraftSweepLevel             # table +0x290
+7FC3C6F0 CraftSweepOthers            # table +0x294
+7FC3C910 CraftSweepSphere            # table +0x298
+7FC3CB40 CraftSweep                  # table +0x29C
+7FC3CF38 CraftSweepTurn              # table +0x2A0
+7FC3D29C CraftSlide                  # table +0x2A4
+7FC3D970 HitListVelocity             # (out, list, index) of what the hit is about
+7FC3DA04 HitListStaticInit
+7FC3DA3C HitListDtor
+7FDBE988 gHitDamages                 # 7 floats: a share of the craft's shield for each level
+7FDEFC50 gDefaultEngine
+7FDEFC78 gHitListDtor
+7FDEFC84 gHitList

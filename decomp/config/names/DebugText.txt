@@ -1,0 +1,10 @@
+# Text over the picture for the makers of the game; what adds text to it is gone, so it never shows any
+7FD48304 DebugTextPrint          # (text, length, x, y, scale) a quad for each character
+7FD485DC _camProject             # its own name, from its message; (out, place, whether it is as the camera sees it) -> depth
+7FD486EC DebugTextInit           # (width, height) loads the font from the program itself
+7FD489B8 DebugTextSetOpaque
+7FD489CC DebugTextSetDistances   # (scale near, scale far, near, far, farthest) for labels in the world
+7FD489F0 DebugPrint              # (format, ...) does nothing
+7FD48A44 DebugTextDraw           # the labels, then the lines from the newest up
+7FE0C700 gDebugText
+7FDD9860 kDebugFont              # a texture file: 160 by 104, 4 bits for a pixel

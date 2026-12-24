@@ -1,0 +1,7 @@
+# Data
+7FDE8000 gGame                   # the game object
+7FDEFE14 gCraftManager           # the player's craft and what goes with it
+7FDF04F0 gStats                  # the mission's statistics
+
+7FC46A40 StatsRecordMost         # (stats, which, value) raises x4c_[which] and returns it
+7FC46A60 StatsRecordLeast        # (stats, which, value) lowers x5c_[which] and returns it

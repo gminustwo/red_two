@@ -1,0 +1,4 @@
+{"flags": ["-fno-inline-functions"], "mwcc": ["-inline", "auto"],
+ "args": {"SoundInit": {"1": [-1, 1]}, "SoundSetOutput": {"1": [0, 1]}, "VolumeUpdate": {"1": [0.0, 0.1]}},
+ "globals": {"gNumSoundSongs": [0, 20]},
+ "types": {"VolumeFader": {"mNow": [0.0, 1.0], "mTo": [0.0, 1.0], "mSpeed": [-2.0, 2.0]}}}

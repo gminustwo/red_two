@@ -1,0 +1,43 @@
+# The game's file on the memory card, read and written by a thread of its own
+7FDE8780 gCard
+80095D60 gCardReady
+7FC05E74 CardInit                # buffers, the icon and text of the save from "overlays/", the thread
+7FC0604C CardGetStatus           # -> a CardStatus; also asks the thread now and then whether the card is still in
+7FC060F0 CardBusy                # whether a card is being used
+7FC06118 CardGetSlot             # the slot with the save, or the one looked at last
+7FC06138 CardSetData             # (data, size, version) what CardStartSave writes
+7FC061D8 CardLoad                # (callback, argument) asks the thread to read the save; the callback gets the data
+7FC06254 CardStartSave                # asks the thread to write it
+7FC062C0 CardStartFormat              # asks the thread to format the card
+7FC06324 CardUseOther            # forget the status; the next save may go on another card
+7FC06354 CardIgnore              # go on without a card: the current kind of problem counts as none from now on
+7FC063C4 CardNothingLoaded       # until a load succeeds or CardIgnore is called
+7FC063D4 CardSaving              # from CardStartSave until the file is written
+7FC063E4 CardGetPicture          # (width out, height out) -> texture of the slot
+7FC06460 CardIconLoaded          # callback: "overlays/memcard"
+7FC06470 CardPictureLoaded       # callback: "overlays/mcTexA" and B
+7FC064C0 CardBuildFile           # text, icon and two copies of the save
+7FC06634 CardReadFile            # takes the first copy that is whole
+7FC06720 CardIsSame              # whether the file's stamp is the last known one
+7FC06804 CardFormatSlot          # -> CardResult
+7FC06930 CardWriteFile           # (slot, create)
+7FC07094 CardFindSlot            # (load) checks both slots and picks the better one
+7FC07274 CardDoLoad              # the thread's three jobs
+7FC073EC CardDoSave
+7FC07558 CardThread
+# The SDK's card functions, known by their order, arguments and results
+80042D4C CARDInit
+80042EF8 CARDFreeBlocks
+80045B10 CARDCheck
+80045B64 CARDProbeEx
+80046310 CARDMount
+800463F4 CARDUnmount
+80046C3C CARDFormat
+80046EF0 CARDOpen
+80047064 CARDClose
+80047408 CARDCreate
+8004787C CARDRead
+80047BF4 CARDWrite
+80047DF0 CARDDelete
+80048030 CARDGetStatus
+800482C8 CARDSetStatus

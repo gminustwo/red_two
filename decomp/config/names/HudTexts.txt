@@ -1,0 +1,15 @@
+# The timer, the counter and the messages that a level's script puts on the screen, on Tatooine and Yavin
+7FCFE948 HudTextsNew
+7FCFEA08 HudTextsDelete
+7FCFEA94 HudTextsUpdate
+7FCFEBDC HudTextsDraw
+7FCFEC60 HudTextsAction          # kinds 3, 4 and 5; the display's own function gets the others
+7FCFECB8 HudTextsSetTimer
+7FCFEDE8 HudTextsUpdateTimer     # minutes, seconds and hundredths
+7FCFEFC0 HudTextsSetCounter
+7FCFF0F0 HudTextsUpdateCounter
+7FCFF1F8 HudTextsSetMessage
+7FCFF420 HudTextsInsert
+800944D8 kHudTextColor
+800944DC kHudTimerTop
+800944E0 kHudCounterTop

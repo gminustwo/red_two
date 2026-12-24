@@ -1,0 +1,2 @@
+{"flags": ["-finline-hint-functions", "-ffp-contract=off", "-fno-delete-null-pointer-checks"],
+ "types": {"AaSlaveGun": {"mVariant": [0, 1]}}}

@@ -1,0 +1,13 @@
+# The memory card library's work on files: src/Sdk/CARDCreate.cpp, CARDRead.cpp, CARDWrite.cpp, CARDDelete.cpp, CARDStat.cpp
+800470C0 CARDCreateCallback      # the blocks are taken: fills in the new file's entry
+800471F0 CARDCreateAsync
+80047450 CARDSeek                # goes along the file's chain of blocks to a place in it, takes the card
+80047608 CARDReadCallback        # one block is read, asks for the next
+80047738 CARDReadAsync
+800478C4 CARDWriteCallback       # one block is written, erases the next
+80047A34 CARDEraseCallback       # a block is erased, writes it
+80047AE4 CARDWriteAsync
+80047C3C CARDDeleteCallback      # the entry is gone, frees the blocks
+80047CE0 CARDDeleteAsync
+80047E38 CARDFindIcons           # works out where the banner, the icons and the data are in a file
+80048158 CARDSetStatusAsync

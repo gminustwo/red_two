@@ -1,0 +1,6 @@
+# OBJdummy (the name is in the game's type information), table 7FDCF6E0
+7FCFD7AC ObjDummyNew
+7FCFD828 ObjDummyInit
+7FCFD88C ObjDummyDestroy
+7FCFD8AC ObjDummyUpdate
+7FCFD8CC ObjDummyDelete

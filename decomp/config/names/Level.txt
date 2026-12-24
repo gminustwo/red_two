@@ -1,0 +1,35 @@
+7FC1DED4 LevelDataLoad  # (mission) -> 0: the file "dat": distances become pointers, the level's size, resources of all kinds
+7FC1E6F4 LevelDataUnload
+7FC1E724 LevelObjectByNumber  # from 1; null if there is none
+7FC1E760 LevelObjectHealth  # full health, or -1
+7FC1E7A0 LevelObjectDisable  # (object, disable): it makes nothing any more
+7FC1E7C8 LevelObjectMayAppear  # its flag is set and its counter high enough
+7FC1E900 LevelObjectByName
+7FC1E988 LevelPendingInit  # the list of level objects that haven't made anything yet
+7FC1EC60 LevelPendingFree
+7FC1EC8C LevelUpdate  # each frame: makes pending objects, then the two checks of the distance to the camera
+7FC1EEA8 LevelNextOfKind  # (kind, number to go on after or 0) -> number, or 0xFFFF
+7FC1EF50 LevelNodesInit
+7FC1F298 LevelNodesFree
+7FC1F2DC LevelObjectAwake  # (level object, object, range): from now on the object is checked; false if it was too far away and is gone
+7FC1F4C8 LevelCheckAwake  # a quarter of them each frame: deletes objects too far from the camera
+7FC1F698 LevelNearAll  # moves all sleeping objects to the list checked every frame
+7FC1F810 LevelCheckAsleep  # makes objects that have come near again; far ones are checked every third frame
+7FC1FC1C LevelObjectSleep  # (level object, object or null, place or null): an object goes, its place stays
+7FC1FFF8 LevelVarsClear
+7FC20028 LevelSetFlag  # flags and counters with names, kept from mission to mission
+7FC200FC LevelGetFlag
+7FC201A0 LevelSetCounter
+7FC20274 LevelGetCounter
+7FC2030C LevelObjectSpawn  # makes the object of a level object, by its kind; -> its id
+7FC21208 LevelObjectMovement  # these four: where a part of a level object is, by its kind, or null
+7FC21410 LevelObjectHealthPart
+7FC217E0 LevelObjectSpeed
+7FC219E8 LevelObjectSight
+7FDECF10 gLevel
+7FDECF54 gNodes  # what is awake and what is asleep
+7FDED06C gVars  # flags and counters with names
+80095DE8 gPending
+80095DEC gPendingFree
+80095DEE gPendingFirst
+80095DF0 gPendingGrid

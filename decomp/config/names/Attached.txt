@@ -1,0 +1,8 @@
+# A model that rides on another object. The class name is in the game's type information: OBJattached (table 7FDD5AB8).
+7FD16F38 AttachedDelete
+7FD16F9C AttachedUpdate          # looks for its parent, then follows it
+7FD1704C AttachedDraw            # (object, pass)
+7FD17138 AttachedUpdateAsleep
+7FD99A40 AttachedNew
+7FD99A98 AttachedInit            # (object, record)
+7FD99BD0 AttachedDestroy

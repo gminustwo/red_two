@@ -1,0 +1,26 @@
+# AiGenericMovingObject: whatever flies or drives by itself and can be shot down
+7FCDF2A0 AiMovingInit            # (object, class, model, level object, anims)
+7FCDF350 AiMovingDestroy
+7FCDF3B4 AiMovingDelete          # the destructor
+7FCDF428 AiMovingUpdate
+7FCDF500 AiMovingUpdateAsleep
+7FCDF544 AiMovingDraw            # (object, pass)
+7FCDF630 AiMovingDeathSound
+7FCDF660 AiMovingHitSound        # (object, hit)
+7FCDF684 AiMovingFallSound       # the death sound
+7FCDF6B0 AiMovingDamage          # (object, hit) sparks, debris; blows up or begins to fall
+7FCDFF44 AiMovingDodge
+7FCE0134 AiMovingHitTurn         # (object, least, most) degrees
+7FCE0168 AiMovingOpenWings       # nothing, these five
+7FCE016C AiMovingCloseWings
+7FCE0170 AiMovingTurning
+7FCE0174 AiMovingX78
+7FCE0178 AiMovingX7c
+7FCE017C AiMovingX80             # 0
+7FCE0184 AiMovingX44
+7FCE01C8 AiMovingSceneCue
+7FCE01EC AiMovingStunned
+7FCE021C AiMovingRecover
+7FCE0248 AiMovingUpdateStunned
+7FCE02EC AiMovingUpdateDodge
+80093FDC gTypeAiFiring           # "AiGenericMovingFiringObject"

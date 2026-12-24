@@ -1,0 +1,20 @@
+# The ship that others fly: the game's OBJaWing, table 7FDD4954
+7FD0B870 ObjAWingUpdate
+7FD0B8C8 ObjAWingDraw
+7FD0BA28 ObjAWingDrawPilot
+7FD0BAFC ObjAWingUpdateAsleep
+7FD0BB98 ObjAWingSceneCue
+7FD0BC1C ObjAWingPoseDetailed             # nothing
+7FD0BC20 ObjAWingSetDetailed              # (ship, r4, model): the second model, for a cutscene
+7FD0BCCC ObjAWingDrawCallback
+7FD0BCFC ObjAWingFire
+7FD0BDF0 ObjAWingGlowStart
+7FD0BE1C ObjAWingGlowBones
+7FD0BE34 ObjAWingFlamesBones
+7FD0BE4C ObjAWingFlamesStart
+7FD0BE84 ObjAWingDelete
+7FD976AC ObjAWingNew             # these come from the same file, but the linker put them elsewhere
+7FD977AC ObjAWingInit            # (object, level object)
+7FD977D8 ObjAWingInitWingman     # for the second kind of level object with one
+7FD97804 ObjAWingSetUp           # (object, model info, level object)
+7FD979CC ObjAWingDestroy         # +0x50 of its table
