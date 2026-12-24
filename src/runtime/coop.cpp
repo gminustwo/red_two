@@ -18,10 +18,13 @@
 //
 // Tests: R2_COOP_TEST=host | join (opens a listed-nowhere game / joins the one in R2_COOP_CODE_FILE, by itself),
 // R2_COOP_MISSION=<mission>[:<craft index>] (starts it from the title, once linked if a game is open; h: from SELECT
-// MISSION through its hangar, s: from there straight), R2_COOP_RELAY=1 (no direct connection), R2_COOP_LOG=1.
+// MISSION through its hangar, s: from there straight), R2_COOP_CRAFT=<index> (the joining game's craft), R2_COOP_DO=<seconds
+// both have played>:craft<class> | win | hits[,...] (changes craft as a ring in the level does, wins the part, sends
+// hits by missiles), R2_COOP_RELAY=1 (no direct connection), R2_COOP_LOG=1.
 #include "coop.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -63,6 +66,7 @@ struct Frame {
 // id, +8 its class, +0xB8 / +0xBC the buffers its model and textures load into, +0xC8 the class whose files are read
 // ahead, +0xCC the craft's name, +0xEC which textures are in: 1 the craft's, 2 the cockpit's). In saved states.
 constexpr u32 kManager = kPortScratch + 0x300, kManagerSize = 0xF0;
+constexpr u32 kFiles = kManager + kManagerSize;  // (partnerFiles)
 constexpr u32 kMatrix = kPortScratch + 0x400;  // (for the calls below)
 constexpr u32 kOwnFields = 0xB8, kOwnFieldsEnd = 0xF0;
 bool s_making = false;  // the game's craft code runs for the partner's craft
@@ -75,7 +79,9 @@ void wrf(u32 a, float v) { wr32(a, d2s(double(v))); }
 // Craft models. A craft's files (pl_<name>_base, _craftTex, _cockpit) are listed by name with every other loaded file
 // ([0x800962A8]: next +0, name +0x18), and give models named plCraft and plCockpit whatever the craft ([0x7FDECED0]:
 // name +0, next +0x20). The game has one player craft, and looks for these by name. With two, the names of whichever is
-// not being worked on carry bit 7 of their first letter; this swaps the two.
+// not being worked on carry bit 7 of their first letter; this swaps the two. What is in the files goes by name too
+// (plCraft_an, the wings' animation: a Falcon in a scene took a partner's X-wing's, and the game crashed, #116), the
+// newest file first: those of the craft not being worked on are marked as still loading (+0x11), and passed over.
 static void swapCraftNames() {
     const auto swap = [](u32 name, bool ours) {
         if (ours) wr8(name, u8(rd8(name) ^ 0x80));
@@ -87,7 +93,11 @@ static void swapCraftNames() {
         return true;
     };
     int guard = 0;
-    for (u32 e = rd32(GA(0x800962A8u)); e && ++guard < 4096; e = rd32(e)) swap(e + 0x18, is(e + 0x18, "pl_"));
+    for (u32 e = rd32(GA(0x800962A8u)); e && ++guard < 4096; e = rd32(e)) {
+        if (!is(e + 0x18, "pl_")) continue;
+        swap(e + 0x18, true);
+        wr8(e + 0x11, rd8(e + 0x18) >> 7);
+    }
     guard = 0;
     for (u32 e = rd32(GA(0x7FDECED0u)); e && ++guard < 4096; e = rd32(e + 0x20))
         swap(e, is(e, "plCraft") || is(e, "plCockpit"));
@@ -151,33 +161,59 @@ static void startPartner(Ctx& c) {
     // (not +760, the fly-in: that is the camera's, and there is one)
 }
 
+// The files of the partner's class of craft, read ahead as the game does it for a craft the player changes to: only
+// what is read ahead loads at once, the rest stops the game (over a second from a slow disc). They are listed by class,
+// so the player's own (+0xC8 of the game's manager) serve both, and are left to the player. True: they are there.
+static void leaveFiles(Ctx& c) {
+    if (const u32 type = rd32(kManager + 0xC8); rd32(kFiles) && type != 15 && type != rd32(GA(0x7FDEFE14u) + 0xC8))
+        callGame(c, GA(0x7FC44664u), kManager, 15);
+    wr32(kManager + 0xC8, 15);
+    wr32(kFiles, 1);  // (+0xC8 holds something: at first it is 0, a class)
+}
+static bool partnerFiles(Ctx& c, u32 type) {
+    Frame f(c);
+    const u32 mgr = GA(0x7FDEFE14u);
+    if (!rd32(kFiles) || rd32(kManager + 0xC8) != type) leaveFiles(c);
+    if (rd32(mgr + 0xC8) == type) return callGame(c, GA(0x7FC44880u), mgr) != 0;
+    wr32(kManager + 0xC8, 15);  // (asked for each time: the player's manager may have dropped the same ones)
+    callGame(c, GA(0x7FC44664u), kManager, type);
+    return callGame(c, GA(0x7FC44880u), kManager) != 0;
+}
+
 // The partner's craft: made as the player's is, but not told to the HUD, and never updated by the game (it updates
 // only its own manager's craft), so it does nothing by itself
 static void makePartner(Ctx& c, u32 type) {
-    for (u32 i = 0; i < kManagerSize; i += 4) wr32(kManager + i, 0);
+    const auto t = std::chrono::steady_clock::now();
+    for (u32 i = 0; i < kManagerSize; i += 4)
+        if (i != 0xC8) wr32(kManager + i, 0);
     wr32(kManager + 4, 0xFFFFFFFFu);
-    wr32(kManager + 0xC8, 15);  // (no files read ahead)
     Frame f(c);
     const u8 held = rd8(GA(0x7FDE8218u));  // (the game's loading loop, 0x7FC02EE8, does not end while this is set)
     wr8(GA(0x7FDE8218u), 0);
-    asPartner([&](u32 mgr) {
-        const bool other = type != rd32(GA(0x7FDEFE14u) + 8);
-        if (other) callGame(c, GA(0x7FC44664u), mgr, type);  // reads its files ahead: only those load at once
-        callGame(c, GA(0x7FC442E8u), kManager, type);
-        if (other) callGame(c, GA(0x7FC44664u), mgr, 15);
-    });
+    asPartner([&](u32) { callGame(c, GA(0x7FC442E8u), kManager, type); });
+    leaveFiles(c);
     startPartner(c);
     wr8(GA(0x7FDE8218u), held);
     const u32 craft = rd32(kManager);
-    logf("coop", "partner's craft %08X id %08X class %u", craft, craft ? rd32(craft + 0x14) : 0, type);
+    logf("coop", "partner's craft %08X id %08X class %u (%.0f ms)", craft, craft ? rd32(craft + 0x14) : 0, type,
+         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count());
 }
 
 static void dropPartner(Ctx& c) {
     if (!rd8(kManager + 0xCC)) return;
     Frame f(c);
     const u32 id = rd32(kManager + 4);
-    if (id != 0xFFFFFFFFu && callGame(c, GA(0x7FC0CCD8u), id)) callGame(c, GA(0x7FC0CF60u), id);
-    asPartner([&](u32 mgr) { callGame(c, GA(0x7FC44A2Cu), mgr, 1); });
+    if (id != 0xFFFFFFFFu && callGame(c, GA(0x7FC0CCD8u), id)) callGame(c, GA(0x7FC0CF60u), id);  // (hle_CraftShutdown)
+    if (rd8(kManager + 0xCC)) asPartner([&](u32 mgr) { callGame(c, GA(0x7FC44A2Cu), mgr, 1); });
+    wr32(kManager, 0), wr32(kManager + 4, 0xFFFFFFFFu);
+}
+
+// A craft that is deleted (the game deletes them all between a mission's parts) unloads "the" craft's files. The
+// partner's gave up the player's that way whenever it was the older of the two - after a change of craft in the
+// mission - and the next part had no model for the player's craft (#116).
+void hle_CraftShutdown(Ctx& c) {
+    if (!coop::isPartner(c.r[3])) return ORIG(CraftShutdown)(c);
+    asPartner([&](u32) { ORIG(CraftShutdown)(c); });
     wr32(kManager, 0), wr32(kManager + 4, 0xFFFFFFFFu);
     logf("coop", "partner's craft gone");
 }
@@ -191,6 +227,10 @@ void hle_PlayerCreate(Ctx& c) {
 // The mission's end: the game gives up its craft
 void hle_CraftManagerClose(Ctx& c) {
     dropPartner(c);
+    {
+        Frame f(c);
+        leaveFiles(c);
+    }
     ORIG(CraftManagerClose)(c);
 }
 
@@ -329,7 +369,7 @@ struct Name {  // a level object, the same in both games
 };
 struct Thing {
     Name name;
-    u32 id = 0;
+    u32 id = 0xFFFFFFFF;
     Vec last{};
     double lastAt = 0, movedAt = -100;
     Vec speed{};
@@ -339,6 +379,7 @@ struct Thing {
     Vec at{}, going{};
     Turned turned{};
     double lookedAt = 0;
+    bool died = false;        // destroyed, here or there: its number is not given again (hle_LevelObjectSpawn)
 };
 struct Waiting {
     Name name;
@@ -364,9 +405,8 @@ struct {
 } s_last;  // flown last
 
 std::map<u32, u16> s_records;  // address -> number
-std::map<u16, u8> s_made;      // how many objects a record has made
 std::map<u32, Name> s_names;   // by id
-std::map<Name, Thing> s_things;
+std::map<Name, Thing> s_things;  // those that are gone too
 std::deque<Waiting> s_waiting;    // for objects that are not there yet
 std::deque<std::string> s_early;  // for a mission or part this game has not reached
 
@@ -413,12 +453,16 @@ bool together() {
 u32 tagNow() { return s_attempt << 8 | (rd32(GA(0x7FDE8230u)) & 0xFF); }
 
 u32 objectById(Ctx& c, u32 id) { return id == 0xFFFFFFFFu ? 0 : callGame(c, GA(0x7FC0CCD8u), id); }
+u32 objectOf(Ctx& c, const Thing& o) {  // (0: gone; the game's lookup may find a newer one in its place)
+    const u32 object = objectById(c, o.id);
+    return object && rd32(object + 0x14) == o.id ? object : 0;
+}
 
 void newPart() {
     const u32 tag = tagNow();
     if (tag == s_tag) return;
     s_tag = tag;
-    s_records.clear(), s_made.clear(), s_names.clear(), s_things.clear(), s_waiting.clear();
+    s_records.clear(), s_names.clear(), s_things.clear(), s_waiting.clear();
     memset(s_differs, 0, sizeof s_differs);
     s_over = s_endFromThem = false;
     s_skipScene = -1;
@@ -453,15 +497,23 @@ bool hitCounts(Ctx& c, u32 hit, u32 object) {
     if (from != 0xFFFFFFFFu && from == partnerId()) return false;  // (their game sends it)
     const bool mine = isPlayerId(from);
     if (!mine && !host()) return false;
+    // The game takes no damage from one's own side (ObjectDamage). The other game is not told who shot, and counted the
+    // TIEs' stray shots at each other: some were down there and flew on here (#116)
+    u32 shooter;
+    {
+        Frame f(c);
+        shooter = objectById(c, from);
+    }
+    if (shooter && rd32(shooter + 8) == rd32(object + 8)) return true;
     Out m(MsgHit);
-    m << s_tag << name->record << name->nth << u8(mine) << rd32(hit) << rd32(hit + 8) << rd32(hit + 12) << rd32(hit + 16);
+    // (the first value is the missile's or torpedo's id, which is this game's alone: see takeHit)
+    m << s_tag << name->record << name->nth << u8(mine) << 0xFFFFFFFFu << rd32(hit + 8) << rd32(hit + 12) << rd32(hit + 16);
     const u32 way = rd32(hit + 20), place = rd32(hit + 24);
     m << (way ? rdVec(way) : Vec{});
     m << u8(place != 0);
     if (place)
         for (u32 i = 0; i < kHitPlaceSize; i += 4) m << rd32(place + i);
     tell(m);
-    (void)c;
     return true;
 }
 void deal(Ctx& c, u32 object, u32 from) {
@@ -478,8 +530,11 @@ bool takeHit(Ctx& c, const std::string& message) {  // false: the object is not 
     const bool dead = message[0] == MsgDead;
     const auto it = s_things.find(name);
     if (it == s_things.end()) return false;
-    const u32 object = objectById(c, it->second.id);
-    if (!object) return true;  // (gone already)
+    const u32 object = objectOf(c, it->second);
+    if (!object) {
+        if (dead) it->second.died = true;
+        return it->second.died || it->second.movedAt > 0;  // (else a turret that is made again as this player comes near)
+    }
     if (dead) {
         if (s32(rd32(object + 0xE4)) <= 0) return true;
         const u32 before = rd32(object + 0xE4);
@@ -494,7 +549,10 @@ bool takeHit(Ctx& c, const std::string& message) {  // false: the object is not 
         return true;
     }
     const bool theirs = in.get<u8>() != 0;
-    wr32(kHit, in.get<u32>());
+    // What it was hit by, for the way sparks fly: an object's id. The missile's own (sent up to 1.6) means nothing
+    // here: now and then it found something that is no object, and the game crashed. Their craft in its place
+    in.get<u32>();
+    wr32(kHit, theirs && partnerCraft(c) ? partnerId() : 0xFFFFFFFFu);
     wr32(kHit + 8, in.get<u32>());
     wr32(kHit + 12, in.get<u32>());
     wr32(kHit + 16, in.get<u32>());
@@ -531,6 +589,7 @@ void takeShot(Ctx& c, const std::string& message) {
     for (const float v : f)
         if (!std::isfinite(v)) return;
     for (int i = 0; i < 7; i++) c.f[1 + i] = c.ps1[1 + i] = double(f[i]);
+    if (message[0] == MsgFlash && rd32(kManager + 8) != u32(s_p.craft)) return;  // (at a gun of another class of craft)
     s_replay = true;
     if (message[0] == MsgFlash) {
         callGame(c, GA(0x7FC6F694u), partnerId(), a, b);
@@ -562,14 +621,9 @@ void sendShot(Ctx& c, char type, u32 a, u32 b, u32 d) {
 
 // --- where things are ---
 void lookAtThings(Ctx& c, double t) {  // what moves, a few times a second
-    for (auto it = s_things.begin(); it != s_things.end();) {
-        Thing& o = it->second;
-        const u32 object = objectById(c, o.id);
-        if (!object) {
-            if (t - o.lookedAt > 5 && o.lookedAt > 0) s_names.erase(o.id), it = s_things.erase(it);
-            else ++it;
-            continue;
-        }
+    for (auto& [name, o] : s_things) {
+        const u32 object = objectOf(c, o);
+        if (!object) continue;
         o.lookedAt = t;
         const Vec now = rdVec(object + 0xA8);
         if (o.lastAt > 0 && t > o.lastAt) {
@@ -578,7 +632,6 @@ void lookAtThings(Ctx& c, double t) {  // what moves, a few times a second
             if (distance(now, o.last) > 0.02f) o.movedAt = t;
         }
         o.last = now, o.lastAt = t;
-        ++it;
     }
 }
 void sendThings(Ctx& c, double t) {
@@ -603,7 +656,7 @@ void sendThings(Ctx& c, double t) {
         int n = 0;
         for (; at < moving.size() && n < 20; at++, n++) {
             const Thing& o = *moving[at].second;
-            const u32 object = objectById(c, o.id);
+            const u32 object = objectOf(c, o);
             const bool leave = (amHost && o.theirs) || !object;
             m << o.name.record << o.name.nth << u8(leave);
             if (!leave) m << o.last << o.speed << rdTurned(object + 0x84);
@@ -636,7 +689,7 @@ void moveThings(Ctx& c, double t, float dt) {
     for (auto& [name, o] : s_things) {
         const float age = float(t - o.toldAt);
         if (age > 0.5f || (host() && !o.theirs)) continue;
-        const u32 object = objectById(c, o.id);
+        const u32 object = objectOf(c, o);
         if (!object || s32(rd32(object + 0xE4)) <= 0) continue;
         Vec at = rdVec(object + 0xA8), to = o.at;
         for (int i = 0; i < 3; i++) to.v[i] += o.going.v[i] * std::min(age, 0.25f);
@@ -845,6 +898,39 @@ void tests(Ctx& c) {
         link.listed = envFlag("R2_COOP_LISTED");
         coopnet::open(link);
     }
+    static const char* own = getenv("R2_COOP_CRAFT");
+    if (own && *own && !host() && !s_inLoop && s_next.have) s_last = {s_next.mission, u32(atoi(own))};
+    static const char* todo = getenv("R2_COOP_DO");
+    if (todo && *todo && s_inLoop && together() && !s_held && viXfbLines() >= 400 && rd32(playerCraftNow() + 0x370) == 0) {
+        static double played = 0, last = 0;
+        const double now = seconds();
+        if (now - last < 0.5) played += now - last;
+        last = now;
+        if (played >= atof(todo)) {
+            const char* act = strchr(todo, ':');
+            act = act ? act + 1 : "";
+            const Vec at = rdVec(playerCraftNow() + 0xA8);
+            logf("test", "R2_COOP_DO: %s; part %X, me %.0f %.0f %.0f, partner %.0f %.0f %.0f",
+                 std::string(act, strcspn(act, ",")).c_str(), s_tag, at.v[0], at.v[1], at.v[2], s_p.pos.v[0], s_p.pos.v[1], s_p.pos.v[2]);
+            if (!strncmp(act, "craft", 5)) {  // (CraftChange, from CraftSelectUpdate)
+                callGame(c, GA(0x7FC44664u), GA(0x7FDEFE14u), u32(atoi(act + 5)));
+                callGame(c, GA(0x7FC45838u), GA(0x7FDEFE14u), u32(atoi(act + 5)), 1);
+            } else if (!strncmp(act, "win", 3)) {
+                wr8(GA(0x7FDE8271u), 1), wr32(GA(0x7FDE8274u), 1), wr8(GA(0x7FDE821Au), 1);
+            } else if (!strncmp(act, "hits", 4)) {  // (as 1.6 sent a missile's: with an id of its own; no damage)
+                u32 k = 1;
+                for (int i = 0; i < 40; i++)
+                    for (const auto& [name, o] : s_things) {
+                        k = k * 1664525u + 1013904223u;
+                        Out m(MsgHit);
+                        m << s_tag << name.record << name.nth << u8(1) << (k & 0x00010FFFu) << 1u << 4u << 0u << Vec{{0, 0, 1}} << u8(0);
+                        tell(m);
+                    }
+            }
+            const char* next = strchr(todo, ',');
+            todo = next ? next + 1 : "";
+        }
+    }
     // (the joining game goes on by itself, as with a pilot chosen: R2_COOP_TEST)
     static const char* t = getenv("R2_COOP_MISSION");
     static int frames = 0;
@@ -868,8 +954,21 @@ void hle_LevelObjectSpawn(Ctx& c) {
     newPart();
     const u32 id = c.r[3], number = recordNumber(record);
     if (id == 0xFFFFFFFFu || !number) return;
+    // Its name: the record and the first number that is free. A destroyed one keeps its number, one that only went away
+    // gives it back: the Death Star's turrets and the soldiers in a group are made and dropped as each player comes and
+    // goes, and by a mere count the same turret had another name in each game
     Thing o;
-    o.name = {u16(number), s_made[u16(number)]++};
+    o.name.record = u16(number);
+    {
+        Frame f(c);
+        for (auto it = s_things.find(o.name); it != s_things.end() && o.name.nth < 255; it = s_things.find(o.name)) {
+            if (!it->second.died && !objectOf(c, it->second)) {
+                s_names.erase(it->second.id);
+                break;
+            }
+            o.name.nth++;
+        }
+    }
     o.id = id;
     s_names[id] = o.name;
     s_things[o.name] = o;
@@ -900,6 +999,7 @@ void hle_StatsObjectDestroyed(Ctx& c) {
     const u32 stats = c.r[3], object = c.r[4], hit = c.r[6];
     ORIG(StatsObjectDestroyed)(c);
     if (!s_attempt || !object) return;
+    if (const Name* name = nameOf(rd32(object + 0x14))) s_things[*name].died = true;
     const u32 from = hit ? rd32(hit + 4) : 0xFFFFFFFFu;
     if (s_replay && from != 0xFFFFFFFFu && from == partnerId()) {  // the partner's kills count for both
         const u32 us = rd32(rd32(kManager) + 8), them = rd32(object + 8);
@@ -941,9 +1041,20 @@ void hle_StatsTick(Ctx& c) {
     if (!together()) return;
     moveThings(c, t, dt);
     for (size_t i = 0; i < s_waiting.size();) {
-        if (takeHit(c, s_waiting[i].message) || t > s_waiting[i].until) s_waiting.erase(s_waiting.begin() + long(i));
+        const Waiting& w = s_waiting[i];
+        const bool late = t > w.until;
+        if (late && w.message[0] == MsgDead) s_things[w.name].died = true;  // (never made here: its number is used up)
+        if (takeHit(c, w.message) || late) s_waiting.erase(s_waiting.begin() + long(i));
         else i++;
     }
+}
+
+static u32 s_ownCraft = ~0u;  // the class of this player's craft, as the partner was told
+static void tellCraft() {
+    s_ownCraft = rd32(GA(0x7FDEFE14u) + 8);
+    Out m(MsgCraft);
+    m << s_tag << s_ownCraft;
+    tell(m);
 }
 
 namespace coop {
@@ -957,16 +1068,18 @@ void playerCreated(Ctx& c) {
     const u32 mgr = GA(0x7FDEFE14u);
     if (const u32 me = rd32(mgr); me && !host()) {  // side by side, not one inside the other
         Frame f(c);
+        // (the Death Star's trench and the second one's tunnel, the parts the game's own craft code tells apart too:
+        // one behind the other. Beside it, the wall is there: the craft never came out of it, #116)
+        const u32 mission = rd32(GA(0x7FDE822Cu)), part = rd32(GA(0x7FDE8230u));
+        const u32 row = (mission == 1 && part == 2) || (mission == 10 && part > 0) ? 6 : 0;
         constexpr float apart = 30;
         float pos[3], rot[9];
         for (u32 i = 0; i < 9; i++) rot[i] = rdf(me + 0x84 + i * 4);
-        for (u32 i = 0; i < 3; i++) pos[i] = rdf(me + 0xA8 + i * 4) - apart * rot[i];
-        for (u32 i = 0; i < 3; i++) wrf(mgr + 0x94 + i * 4, rdf(mgr + 0x94 + i * 4) - apart * rot[i]);
+        for (u32 i = 0; i < 3; i++) pos[i] = rdf(me + 0xA8 + i * 4) - apart * rot[row + i];
+        for (u32 i = 0; i < 3; i++) wrf(mgr + 0x94 + i * 4, rdf(mgr + 0x94 + i * 4) - apart * rot[row + i]);
         placeCraft(c, me, pos, rot);
     }
-    Out m(MsgCraft);
-    m << s_tag << rd32(GA(0x7FDEFE14u) + 8);
-    tell(m);
+    tellCraft();
 }
 
 void missionStart() {
@@ -1250,8 +1363,14 @@ void frame(Ctx& c, bool cinematic) {
     }
 
     if (s_inLoop && s_attempt) {
-        // the partner's craft, once theirs is known
-        if (s_p.craft >= 0 && s_p.craftTag == s_tag && !rd8(kManager + 0xCC) && playerCraftNow()) makePartner(c, u32(s_p.craft));
+        // the partner's craft, once theirs is known; another one when they change theirs in the mission, as here (CraftSelect)
+        const u32 me = playerCraftNow();
+        if (me && rd32(GA(0x7FDEFE14u) + 8) != s_ownCraft) tellCraft();
+        if (s_p.craft >= 0 && s_p.craftTag == s_tag && me && (!rd8(kManager + 0xCC) || rd32(kManager + 8) != u32(s_p.craft)) &&
+            partnerFiles(c, u32(s_p.craft))) {
+            dropPartner(c);
+            makePartner(c, u32(s_p.craft));
+        }
         // both loaded, neither in the pause screen: else the world stands still
         const bool here = s_p.tag == s_tag && (s_p.flags & Loaded);
         const bool passed = s_p.tag > s_tag && s_p.tag >> 8 == s_attempt;
@@ -1296,16 +1415,17 @@ void frame(Ctx& c, bool cinematic) {
     static double said = 0;
     if (s_inLoop && s_attempt && t - said >= 15) {
         said = t;
-        int moving = 0, told = 0;
+        int moving = 0, told = 0, there = 0;
         float off = 0;
         for (const auto& [name, o] : s_things) {
+            there += t - o.lookedAt < 1;
             moving += t - o.movedAt < 1.5;
             if (t - o.toldAt < 0.5) told++, off = std::max(off, distance(o.last, o.at));
         }
         const u32 me = playerCraftNow();
         const Vec p = me ? rdVec(me + 0xA8) : Vec{};
-        logf("coop", "together %d, part %X / %X; %zu objects, %d moving, %d from the partner's game (at most %.0f off); me %.0f %.0f %.0f state %u lives %u; partner %.0f %.0f %.0f state %u lives %u, %.0f ms ago; round trip %d ms; %zu hits waiting",
-             together(), s_tag, s_p.tag, s_things.size(), moving, told, off, p.v[0], p.v[1], p.v[2], me ? rd32(me + 0x370) : 99, rd8(GA(0x800962EEu)),
+        logf("coop", "together %d, part %X / %X; %d objects, %d moving, %d from the partner's game (at most %.0f off); me %.0f %.0f %.0f state %u lives %u; partner %.0f %.0f %.0f state %u lives %u, %.0f ms ago; round trip %d ms; %zu hits waiting",
+             together(), s_tag, s_p.tag, there, moving, told, off, p.v[0], p.v[1], p.v[2], me ? rd32(me + 0x370) : 99, rd8(GA(0x800962EEu)),
              s_p.pos.v[0], s_p.pos.v[1], s_p.pos.v[2], s_p.state, s_p.lives, 1000 * (t - s_p.at), coopnet::roundTripMs(), s_waiting.size());
     }
 }

@@ -80,6 +80,7 @@
 7FC44B74 CraftLoadTextures       # (craft manager) pl_<name>_craftTex in place of the cockpit's (7FC44CFC the other way), and the model plCraft
 7FC44CFC CraftLoadCockpit        # (craft manager) pl_<name>_cockpit in place of the craft's textures, in the same buffer, and the model plCockpit
 7FC3008C CraftSetup              # (craft) vtable +0xE0: loads the craft's files, makes its model (+0xC8), then its cockpit (+0xE8, kept at +0x384)
+7FC2FA6C CraftShutdown           # (craft) vtable +0xDC: its model, sounds and lists, then unloads the files of the craft manager's (0x7FDEFE14) craft, whichever craft this is
 7FC350A4 CraftDraw               # (craft, pass) vtable +0x14, every class: the model, in play at the camera + its +0x3A0
 7FC6D64C HitObject               # (hit, object): the object's own damage method (vtable +0x18). With HitObjectId, every hit there is. hit: +4 who fired it (id), +8 their side, +0xC kind, +0x10 amount, +0x14 -> direction, +0x18 -> where (position, ..., +0x58 the object's id)
 7FC6D6B0 HitObjectId             # (hit, object's id): as HitObject

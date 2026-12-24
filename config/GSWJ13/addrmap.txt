@@ -14,6 +14,7 @@
 7FC2030C 7FC204D4 # code 7FC2030C+0 -> 7FC204D4+0 (unique, same); LevelObjectSpawn
 7FC23008 7FC231D0 # code 7FC23008+0 -> 7FC231D0+0 (unique, same); AreaTriggerUpdate
 7FC2E618 7FC2E7E0 # code 7FC2E618+0 -> 7FC2E7E0+0 (order, same); coop.cpp
+7FC2FA6C 7FC2FC34 # code 7FC2FA6C+0 -> 7FC2FC34+0 (unique, same); CraftShutdown
 7FC3008C 7FC30254 # code 7FC3008C+0 -> 7FC30254+0 (unique, same); CraftSetup
 7FC350A4 7FC3526C # code 7FC350A4+0 -> 7FC3526C+0 (unique, same); CraftDraw
 7FC396D4 7FC3989C # code 7FC396D4+0 -> 7FC3989C+0 (unique, same); WeaponInit
@@ -24,10 +25,12 @@
 7FC440BC 7FC4428C # code 7FC440BC+0 -> 7FC4428C+0 (unique, same); CraftManagerClose
 7FC442E8 7FC444B8 # code 7FC442E8+0 -> 7FC444B8+0 (unique, same); CraftCreate coop.cpp
 7FC44664 7FC44834 # code 7FC44664+0 -> 7FC44834+0 (unique, same); CraftReadAhead coop.cpp
+7FC44880 7FC44A50 # code 7FC44880+0 -> 7FC44A50+0 (unique, same); coop.cpp
 7FC44994 7FC44B64 # code 7FC44994+0 -> 7FC44B64+0 (unique, same); CraftLoadModel
 7FC44A2C 7FC44BFC # code 7FC44A2C+0 -> 7FC44BFC+0 (unique, same); coop.cpp
 7FC44B74 7FC44D44 # code 7FC44B74+0 -> 7FC44D44+0 (unique, same); CraftLoadTextures
 7FC44CFC 7FC44ECC # code 7FC44CFC+0 -> 7FC44ECC+0 (unique, same); CraftLoadCockpit
+7FC45838 7FC45A08 # code 7FC45838+0 -> 7FC45A08+0 (unique, same); coop.cpp
 7FC45AFC 7FC45CCC # code 7FC45AFC+0 -> 7FC45CCC+0 (unique, same); PlayerDeathCheck
 7FC4610C 7FC462DC # code 7FC4610C+0 -> 7FC462DC+0 (order-diff, aligned 0.97); PlayerCreate
 7FC464B0 7FC46680 # code 7FC464B0+0 -> 7FC46680+0 (unique, same); StatsReset
