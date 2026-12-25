@@ -55,7 +55,8 @@
     "args": [
       "--play",
       "--disc={input:disc}"
-    ]
+    ],
+    "opens": "game"
   },
   "config": [
     {
@@ -1528,13 +1529,26 @@
   },
   "system": {
     "windows": {
-      "version": "10"
+      "version": "10",
+      "minimum": {
+        "os": "Windows 10/11 (64-bit)",
+        "cpu": "The regular downloads need a CPU with AVX2 (Intel Haswell / AMD Zen or newer), the compat download any 64-bit x86 CPU",
+        "gpu": "A GPU with Direct3D 12 or Vulkan"
+      }
     },
     "linux": {
-      "glibc": "2.38"
+      "glibc": "2.38",
+      "minimum": {
+        "os": "Linux (glibc 2.38+, e.g. SteamOS 3.6+)",
+        "cpu": "The regular downloads need a CPU with AVX2 (Intel Haswell / AMD Zen or newer), the compat download any 64-bit x86 CPU",
+        "gpu": "A GPU with Direct3D 12 or Vulkan"
+      }
     },
     "macos": {
-      "version": "13"
+      "version": "13",
+      "minimum": {
+        "os": "macOS 13+ on Apple Silicon"
+      }
     }
   }
 }
