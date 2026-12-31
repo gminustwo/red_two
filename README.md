@@ -244,10 +244,14 @@ version is out and opens its page; install the new APK over the old one.
   lever forward, L TRIGGER and pull it back, the C-STICK rows and push the hat. The hat moves through
   the menu, so the stick can be tried on the page's meters.
 - F11 or Alt+Enter toggles fullscreen; `--fullscreen` starts that way.
+- **The menu** (F1, or Back) fills the screen: LB / RB (L1 / R1, or Q / E) switch its tabs - GAME,
+  GAMEPLAY, DISPLAY, AUDIO, CONTROLS, CHEATS, ACHIEVEMENTS, MODS - and what the selected setting does
+  is said beside the list. AUDIO shows how loud the game is as you hear it.
 - **Graphics** (F1, DISPLAY): internal resolution up to 4K (5K and 8K for supersampling), 4x MSAA
   anti-aliasing (from the next start; WebGPU offers no other sample count) and anisotropic filtering
   up to 16x. **Widescreen**
-  (16:9, 16:10, 21:9, 32:9, 48:9 or the window's shape, up to 52:9 for three screens side by side)
+  (16:9, 16:10, 21:9, 32:9, 48:9 or the window's shape - the default in a new install -, up to 52:9
+  for three screens side by side)
   widens the 3D view, puts the flight HUD at the screen edges and fills the screen in cutscenes
   (**Cinematic bars** keeps them in their 2.1:1 cinema frame with black bars instead); wider
   windows get bars at the sides. **Frame rate**: 60,
@@ -353,7 +357,8 @@ version is out and opens its page; install the new APK over the old one.
   of the menu's GAME tab: download and install, then a restart into it, with your settings,
   saves, states and texture packs kept (the download is checked against the release's
   checksums). The AppImage replaces itself under the same name, so a Steam shortcut keeps
-  working. GAME > Check for updates turns the check off; the version is under the menu's title.
+  working. GAME > Check for updates turns the check off; the version is at the
+  menu's bottom right.
 - **Discord**: with the Discord app open on the same PC, your Discord profile shows that you're
   playing Red Two, the mission you're in (flying, paused or in a cutscene; the hangar, the menus,
   the launcher) and for how long. Only the Discord app on your PC is told, nothing else is sent;
@@ -370,9 +375,9 @@ Open an issue on the [Issues](https://github.com/gminustwo/red_two/issues/new/ch
 **Bug report**: the form asks for what helps. Please check the open issues first, and report one
 problem per issue. What to have at hand:
 
-- **Red Two's version**: under the menu's title (F1, or the controller's Back / Select), e.g.
-  "VERSION 1.3". Newer versions may already fix it: the menu offers updates at the top of its
-  GAME tab.
+- **Red Two's version**: at the bottom right of the menu (F1, or the controller's Back / Select),
+  e.g. "RED TWO 1.7.0" (up to 1.7.0 under its title). Newer versions may already fix it: the menu
+  offers updates at the top of its GAME tab.
 - **What happened and where**: the mission (or menu, cutscene) and the moment, whether it happens
   every time, and how to get there.
 - **The session log (required)**: a bug report needs the log of the play session where the
