@@ -25,5 +25,5 @@ body:
     id: version
     attributes:
       label: Red Two version
-      description: Shown under the menu's title (F1, or the controller's Back / Select button).
+      description: Shown at the bottom right of the menu (F1, or the controller's Back / Select button); up to 1.7.0 under its title.
       placeholder: "1.2"

@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Red Two version
-      description: Shown under the menu's title (F1, or the controller's Back / Select button), e.g. "VERSION 1.2", and on the log's first line.
+      description: Shown at the bottom right of the menu (F1, or the controller's Back / Select button), e.g. "RED TWO 1.7.0" (up to 1.7.0 under its title), and on the log's first line.
       placeholder: "1.2"
     validations:
       required: true

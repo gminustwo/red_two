@@ -77,7 +77,7 @@ struct Settings {
     // (and saves the player's choice). fullscreenNow() is what the window does.
     bool fullscreenSession = false;
     Resolution resolution = Resolution::Window;
-    Aspect aspect = Aspect::R4_3;
+    Aspect aspect = Aspect::Window;
     bool hudEdges = true;  // widescreen: the flight HUD at the screen edges
     bool tileMenus = true;  // widescreen: menu backgrounds continue into the sides
     bool cinemaBars = false;  // widescreen: letterboxed cinematics keep their 2.1:1 frame with bars (gfx/menu.cpp)

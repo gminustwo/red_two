@@ -2144,16 +2144,18 @@ bool init(int argc, char** argv, std::string& disc, const std::string& discNote)
     s_xfb = !envFlag("R2_NO_XFB");
     s_copyLog = envFlag("R2_COPY_LOG");
     cfg.emulateXfb = s_xfb;
-    cfg.windowWidth = 1280;
-    cfg.windowHeight = 960;
+    cfg.windowWidth = 1600;
+    cfg.windowHeight = 900;
     // (Linux desktops match the window to red-two.desktop - the AppImage's - by this id)
     SDL_SetHint(SDL_HINT_APP_ID, "red-two");
-    // smaller screens (the Steam Deck's 1280x800 desktop): a 4:3 window that fits its usable area
+    // the window: 16:9, three quarters of the desktop's height and at least 900 lines, but never more than
+    // its usable area takes (the Steam Deck's 1280x800 desktop)
     if (SDL_InitSubSystem(SDL_INIT_VIDEO)) {
         SDL_Rect usable{};
-        if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable) && usable.h > 0 && usable.h < 1000) {
-            const int h = std::max(480, usable.h - 60), w = h * 4 / 3;
-            cfg.windowWidth = u32(std::min(w, std::max(640, usable.w)));
+        if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable) && usable.w > 0 && usable.h > 0) {
+            int h = std::min(std::max(900, usable.h * 3 / 4), usable.h - 60);  // (60: its title bar)
+            h = std::max(480, std::min(h, (usable.w - 20) * 9 / 16)) & ~1;
+            cfg.windowWidth = u32((h * 16 / 9 + 1) & ~1);
             cfg.windowHeight = u32(h);
         }
     }
