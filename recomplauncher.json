@@ -1541,7 +1541,7 @@
       "minimum": {
         "os": "Linux (glibc 2.38+, e.g. SteamOS 3.6+)",
         "cpu": "The regular downloads need a CPU with AVX2 (Intel Haswell / AMD Zen or newer), the compat download any 64-bit x86 CPU",
-        "gpu": "A GPU with Direct3D 12 or Vulkan"
+        "gpu": "A GPU with Vulkan"
       }
     },
     "macos": {
