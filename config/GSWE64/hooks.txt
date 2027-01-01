@@ -114,6 +114,9 @@ hle     HeightTerrainTiles
 hle     MissionResults
 # Medal progress: the medals' requirements, kept when the front end loads them
 hle     FrontEndInit
+# Online co-op: walkers brought down by a tow cable, and the starts a mission's script gives (coop.cpp)
+hle     AtatTrip
+hle     CraftSetStart
 # Online co-op: MULTIPLAYER on the title screen, and its own screens (OPTIONS' picture) (coop_menu.cpp)
 hle     TitleSetup
 hle     TitleInput

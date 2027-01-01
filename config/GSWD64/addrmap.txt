@@ -30,6 +30,7 @@
 7FC44A2C 7FC44BB0 # code 7FC44A2C+0 -> 7FC44BB0+0 (unique, same); coop.cpp
 7FC44B74 7FC44CF8 # code 7FC44B74+0 -> 7FC44CF8+0 (unique, same); CraftLoadTextures
 7FC44CFC 7FC44E80 # code 7FC44CFC+0 -> 7FC44E80+0 (unique, same); CraftLoadCockpit
+7FC450A8 7FC4522C # code 7FC450A8+0 -> 7FC4522C+0 (unique, same); CraftSetStart
 7FC45838 7FC459BC # code 7FC45838+0 -> 7FC459BC+0 (unique, same); coop.cpp
 7FC45AFC 7FC45C80 # code 7FC45AFC+0 -> 7FC45C80+0 (unique, same); PlayerDeathCheck
 7FC4610C 7FC46290 # code 7FC4610C+0 -> 7FC46290+0 (order-diff, aligned 0.97); PlayerCreate
@@ -73,7 +74,10 @@
 7FD02BE8 7FD0326C # code 7FD02BE8+0 -> 7FD0326C+0 (unique, same); MawShieldCoreDraw
 7FD02CC0 7FD03344 # code 7FD02CC0+0 -> 7FD03344+0 (unique, same); MawShieldPanelHit
 7FD02EC0 7FD03544 # code 7FD02EC0+0 -> 7FD03544+0 (unique, same); MawShieldCollide
+7FD118DC 7FD11F78 # code 7FD118DC+0 -> 7FD11F78+0 (unique, same); AtatTrip coop.cpp
 7FD29584 7FD29C2C # code 7FD29584+0 -> 7FD29C2C+0 (order-diff, aligned 0.99); FrustumSet
+7FD30A38 7FD31144 # code 7FD30A38+0 -> 7FD31144+0 (unique, same); coop.cpp
+7FD30AC0 7FD311CC # code 7FD30AC0+0 -> 7FD311CC+0 (unique, same); coop.cpp
 7FD345CC 7FD34CD8 # code 7FD345CC+0 -> 7FD34CD8+0 (unique, same); DitherStrength
 7FD3E418 7FD3EB24 # code 7FD3E418+0 -> 7FD3EB24+0 (unique, same); coop_menu.cpp hle_game.cpp
 7FD3E9B8 7FD3F0C4 # code 7FD3E9B8+0 -> 7FD3F0C4+0 (unique, same); hle_game.cpp
@@ -223,7 +227,7 @@
 80096282 80093122 # data exact (20 of 20 votes); hle_game.cpp
 80096290 80093130 # data exact (20 of 20 votes); hle_game.cpp
 800962A8 80093148 # data exact (24 of 24 votes); coop.cpp
-800962E8 80093188 # data exact (36 of 36 votes); hle_game.cpp
+800962E8 80093188 # data exact (36 of 36 votes); coop.cpp hle_game.cpp
 800962EC 8009318C # data exact (42 of 42 votes); hle_game.cpp
 800962EE 8009318E # data exact (14 of 14 votes); coop.cpp
 800962EF 8009318F # data exact (42 of 42 votes); coop.cpp coop_menu.cpp hle_game.cpp
