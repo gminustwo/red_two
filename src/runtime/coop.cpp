@@ -20,7 +20,7 @@
 // Tests: R2_COOP_TEST=host | join (opens a listed-nowhere game / joins the one in R2_COOP_CODE_FILE, by itself),
 // R2_COOP_MISSION=<mission>[:<craft index>] (starts it from the title, once linked if a game is open; h: from SELECT
 // MISSION through its hangar, s: from there straight), R2_COOP_CRAFT=<index> (the joining game's craft), R2_COOP_DO=<seconds
-// both have played>:craft<class> | win | hits | kill<record> | dead<record> | look<record> | trip | quiet | go<x>/<y>/<z>[,...] (changes craft as a ring in the level does,
+// both have played>:craft<class> | win | hits | kill<record> | dead<record> | look<record> | trip[<record>] | quiet | go<x>/<y>/<z>[,...] (changes craft as a ring in the level does,
 // wins the part, sends hits by missiles, destroys a level object here or
 // only says so, logs what is left of it, brings a walker down as a tow cable does, the same without telling the other
 // game, puts the craft there), R2_COOP_RELAY=1 (no direct connection), R2_COOP_LOG=1.
@@ -966,10 +966,12 @@ void tests(Ctx& c) {
             }
             if (!strncmp(act, "kill", 4) || !strncmp(act, "look", 4) || !strncmp(act, "trip", 4) || !strncmp(act, "quiet", 5)) {
                 const bool quiet = act[0] == 'q', trip = quiet || act[0] == 't', look = act[0] == 'l';
+                // (the nearest walker is known by the USA disc's table: a walker's record, trip88, works on every disc)
+                const bool byRecord = !trip || (!quiet && isdigit(u8(act[4])));
                 u32 best = 0;
                 for (const auto& [name, o] : s_things) {
                     const u32 object = objectOf(c, o);
-                    if (!object || (trip ? rd32(object + 0x80) != NATIVE(0x7FDD5824u) || rd8(object + kFalling) : name.record != atoi(act + 4))) continue;
+                    if (!object || (byRecord ? name.record != atoi(act + 4) : rd32(object + 0x80) != NATIVE(0x7FDD5824u)) || (trip && rd8(object + kFalling))) continue;
                     if (!best || distance(rdVec(object + 0xA8), at) < distance(rdVec(best + 0xA8), at)) best = object;
                 }
                 const Name* name = best ? nameOf(rd32(best + 0x14)) : nullptr;
