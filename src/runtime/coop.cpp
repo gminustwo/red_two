@@ -11,6 +11,7 @@
 //     how many that record has made
 //   - where things that move are: the game whose player is nearer decides (the host's unless the partner is a good
 //     deal closer), the other's are drawn toward it
+//   - walkers brought down with a tow cable, by either player or a wingman, fall in both games
 //   - the level's area triggers count either player (areaTriggers); its scripts then run the same in both. Their
 //     counters and event bits are compared all the same, and the partner's put right when they stay different
 //   - skipped scenes, pauses, the mission's end; a player out of ships takes one of the partner's
@@ -19,8 +20,10 @@
 // Tests: R2_COOP_TEST=host | join (opens a listed-nowhere game / joins the one in R2_COOP_CODE_FILE, by itself),
 // R2_COOP_MISSION=<mission>[:<craft index>] (starts it from the title, once linked if a game is open; h: from SELECT
 // MISSION through its hangar, s: from there straight), R2_COOP_CRAFT=<index> (the joining game's craft), R2_COOP_DO=<seconds
-// both have played>:craft<class> | win | hits[,...] (changes craft as a ring in the level does, wins the part, sends
-// hits by missiles), R2_COOP_RELAY=1 (no direct connection), R2_COOP_LOG=1.
+// both have played>:craft<class> | win | hits | kill<record> | dead<record> | look<record> | trip[<record>] | quiet | go<x>/<y>/<z>[,...] (changes craft as a ring in the level does,
+// wins the part, sends hits by missiles, destroys a level object here or
+// only says so, logs what is left of it, brings a walker down as a tow cable does, the same without telling the other
+// game, puts the craft there), R2_COOP_RELAY=1 (no direct connection), R2_COOP_LOG=1.
 #include "coop.h"
 
 #include <algorithm>
@@ -351,7 +354,7 @@ void turnToward(float* rot, const Turned& to, float k) {
 
 // messages ("say": they arrive, in order). Those from Hit on belong to a mission's part (their first value is its tag)
 enum Msg : char { MsgHello = 'H', MsgHangar = 'Z', MsgMission = 'M', MsgLeft = 'Q', MsgCraft = 'c', MsgHit = 'h', MsgDead = 'd', MsgBolt = 'b', MsgTorpedo = 't',
-                  MsgFlash = 'f', MsgSkip = 's', MsgLife = 'l', MsgEnd = 'e', MsgScript = 'v' };
+                  MsgFlash = 'f', MsgSkip = 's', MsgLife = 'l', MsgEnd = 'e', MsgScript = 'v', MsgTrip = 'w' };
 enum StateFlag : u8 { Loaded = 1, Paused = 2, Cinematic = 4, Flying = 8, InHangar = 16 };
 
 constexpr u32 kHit = kPortScratch + 0x480;  // a hit as the game passes it (0x1C bytes), its direction, what it hit
@@ -361,6 +364,7 @@ constexpr u32 kTriggers = kPortScratch + 0x580, kTriggersMax = 48;  // a trigger
 constexpr u32 kCounters = 128, kEventWords = 4;
 constexpr double kWaitMost = 40;  // seconds for the partner's game to load
 constexpr float kSnap = 250;      // farther off than this is not drawn over, it jumps
+constexpr u32 kFalling = 0x3E5;   // (walkers) brought down
 
 struct Name {  // a level object, the same in both games
     u16 record = 0;
@@ -535,6 +539,14 @@ bool takeHit(Ctx& c, const std::string& message) {  // false: the object is not 
         if (dead) it->second.died = true;
         return it->second.died || it->second.movedAt > 0;  // (else a turret that is made again as this player comes near)
     }
+    if (message[0] == MsgTrip) {
+        if (rd8(object + kFalling)) return true;
+        s_replay = true;
+        callGame(c, GA(0x7FD118DCu), object);
+        s_replay = false;
+        logf("coop", "walker %u/%u is brought down in the partner's game: here too", name.record, name.nth);
+        return true;
+    }
     if (dead) {
         if (s32(rd32(object + 0xE4)) <= 0) return true;
         const u32 before = rd32(object + 0xE4);
@@ -545,7 +557,9 @@ bool takeHit(Ctx& c, const std::string& message) {  // false: the object is not 
         for (u32 i = 0; i < 12; i += 4) wr32(kHitPlace + i, rd32(object + 0xA8 + i));
         wr32(kHitPlace + 88, it->second.id);
         deal(c, object, in.get<u8>() && partnerCraft(c) ? partnerId() : 0xFFFFFFFFu);
-        logf("coop", "object %u/%u is destroyed in the partner's game: here it had %d left", name.record, name.nth, int(before));
+        const u32 still = objectOf(c, it->second);
+        logf("coop", "object %u/%u is destroyed in the partner's game: here it had %d left%s", name.record, name.nth, int(before),
+             still && s32(rd32(still + 0xE4)) > 0 ? ", and STANDS" : "");
         return true;
     }
     const bool theirs = in.get<u8>() != 0;
@@ -782,6 +796,7 @@ bool takeMessage(Ctx& c, const std::string& m) {
         if (const u32 type = in.get<u32>(); in.ok && type < 15) s_p.craft = int(type), s_p.craftTag = tag;
         break;
     case MsgHit:
+    case MsgTrip:
     case MsgDead: {
         if (m.size() < 8) break;
         Name name;
@@ -859,6 +874,17 @@ void newPartner() {
     m.s += settings::get().coopName;
     tell(m);
 }
+// The menus' loop may end: the movie behind them is stopped and gone. Every way out the game has waits for that (LeaveSetup
+// 0x7FD73690 and LeaveUpdate: 0x7FD30A38, 0x7FD30AC0). Ended at once, the movie stayed: each mission started that way left
+// 1 MB less memory, and the next screen with a movie could crash on the old one (#119). The front end is kept from
+// changing screens or movies meanwhile (+0x00 the next screen, 38 none; +0x6791 the next movie, 20 none).
+constexpr u8 kNoScreen = 38, kNoMovie = 20;
+bool menusOver(Ctx& c) {
+    const u32 mode = rd32(GA(0x7FDE8254u)), menus = mode == 6 || mode == 7 ? rd32(GA(0x800962E8u)) : 0;
+    if (menus) wr8(menus, kNoScreen), wr8(menus + 0x6791, kNoMovie);
+    callGame(c, GA(0x7FD30A38u));
+    return callGame(c, GA(0x7FD30AC0u)) & 0xFF;
+}
 void startMission(u32 mission, u32 start, u32 craft) {
     // From the front end straight into a mission: what its own ways in write (the hangar, REPLAY MISSION 0x7FD73690) -
     // mission mode, the mission, its start point, the craft (an index into the table at 0x7FDBEA78; -1: the mission's
@@ -927,6 +953,42 @@ void tests(Ctx& c) {
                         tell(m);
                     }
             }
+            if (!strncmp(act, "dead", 4)) {
+                Out m(MsgDead);
+                m << s_tag << u16(atoi(act + 4)) << u8(0) << u8(0);
+                tell(m);
+            }
+            if (float x, y, z; sscanf(act, "go%f/%f/%f", &x, &y, &z) == 3) {
+                const u32 me = playerCraftNow();
+                float pos[3] = {x, y, z}, rot[9];
+                for (u32 i = 0; i < 9; i++) rot[i] = rdf(me + 0x84 + i * 4);
+                placeCraft(c, me, pos, rot);
+            }
+            if (!strncmp(act, "kill", 4) || !strncmp(act, "look", 4) || !strncmp(act, "trip", 4) || !strncmp(act, "quiet", 5)) {
+                const bool quiet = act[0] == 'q', trip = quiet || act[0] == 't', look = act[0] == 'l';
+                // (the nearest walker is known by the USA disc's table: a walker's record, trip88, works on every disc)
+                const bool byRecord = !trip || (!quiet && isdigit(u8(act[4])));
+                u32 best = 0;
+                for (const auto& [name, o] : s_things) {
+                    const u32 object = objectOf(c, o);
+                    if (!object || (byRecord ? name.record != atoi(act + 4) : rd32(object + 0x80) != NATIVE(0x7FDD5824u)) || (trip && rd8(object + kFalling))) continue;
+                    if (!best || distance(rdVec(object + 0xA8), at) < distance(rdVec(best + 0xA8), at)) best = object;
+                }
+                const Name* name = best ? nameOf(rd32(best + 0x14)) : nullptr;
+                logf("test", "%s object %u/%u (table %08X, %d left)", trip ? "trips" : look ? "looks at" : "kills", name ? name->record : 0, name ? name->nth : 0,
+                     best ? rd32(best + 0x80) : 0, best ? int(rd32(best + 0xE4)) : 0);
+                if (best && trip) {
+                    s_replay = quiet;
+                    callGame(c, GA(0x7FD118DCu), best);
+                    s_replay = false;
+                } else if (best && !look) {
+                    for (u32 i = 0; i < 0x90; i += 4) wr32(kHit + i, 0);
+                    wr32(kHit, 0xFFFFFFFFu), wr32(kHit + 4, 0xFFFFFFFFu), wr32(kHit + 16, 0x00FFFFFF), wr32(kHit + 20, kHitWay), wr32(kHit + 24, kHitPlace);
+                    for (u32 i = 0; i < 12; i += 4) wr32(kHitPlace + i, rd32(best + 0xA8 + i));
+                    wr32(kHitPlace + 88, rd32(best + 0x14));
+                    callGame(c, GA(0x7FC6D64Cu), kHit, best);
+                }
+            }
             const char* next = strchr(todo, ',');
             todo = next ? next + 1 : "";
         }
@@ -937,7 +999,7 @@ void tests(Ctx& c) {
     if (!t || !*t || frames < 0) return;
     const bool hangar = strstr(t, ":h") != nullptr;  // (from SELECT MISSION, as :s without the hangar)
     const bool straight = strstr(t, ":s") != nullptr;
-    if ((hangar || straight ? rd32(GA(0x7FDE8254u)) == 2 && rd32(GA(0x7FDE8668u)) == 0 : rd32(GA(0x7FDE8254u)) == 6 && rd8(GA(0x800962EFu)) == 4) && (!what || coopnet::linked()) && ++frames == 60) {
+    if ((hangar || straight ? rd32(GA(0x7FDE8254u)) == 2 && rd32(GA(0x7FDE8668u)) == 0 : rd32(GA(0x7FDE8254u)) == 6 && rd8(GA(0x800962EFu)) == 4) && (!what || coopnet::linked()) && ++frames >= 60 && menusOver(c)) {
         frames = -1;
         const char* colon = strchr(t, ':');
         if (hangar) enterMission(c, u32(atoi(t)));
@@ -947,6 +1009,12 @@ void tests(Ctx& c) {
 }  // namespace
 
 // --- The game's side of it -------------------------------------------------------------------------
+constexpr float kApart = 30;  // between the two craft where the game has one start
+// a place (three axes, then the position) moved back along one of its axes (row 0 its side, 6 the way it faces)
+static void moveApart(u32 place, u32 row) {
+    for (u32 i = 0; i < 3; i++) wrf(place + 0x24 + i * 4, rdf(place + 0x24 + i * 4) - kApart * rdf(place + (row + i) * 4));
+}
+
 void hle_LevelObjectSpawn(Ctx& c) {
     const u32 record = c.r[3];
     ORIG(LevelObjectSpawn)(c);
@@ -1013,6 +1081,35 @@ void hle_StatsObjectDestroyed(Ctx& c) {
     }
 }
 
+// A walker with a tow cable round its legs, three times (TowCableEnd, MiniTowCableEnd: a wingman's). It is no hit, and
+// the other game was told nothing: its walkers stood and went on to the generator (#119). Once it is down in this game,
+// a cable of the player's that is still round it does not bring it down again.
+void hle_AtatTrip(Ctx& c) {
+    const u32 walker = c.r[3];
+    const Name* known = s_attempt && walker ? nameOf(rd32(walker + 0x14)) : nullptr;
+    if (!known) return ORIG(AtatTrip)(c);
+    if (rd8(walker + kFalling)) return;
+    const Name name = *known;
+    ORIG(AtatTrip)(c);
+    if (s_replay || !together()) return;
+    Out m(MsgTrip);
+    m << s_tag << name.record << name.nth;
+    tell(m);
+    logf("coop", "walker %u/%u is brought down", name.record, name.nth);
+}
+
+// A mission script's new start for the craft (manager, level object), for after a scene and for its next lives: the same
+// place in both games. In Strike at the Core, after the turn at the core, the two craft were put inside each other (#119):
+// the joining game's goes behind the other's.
+void hle_CraftSetStart(Ctx& c) {
+    const u32 mgr = c.r[3], start = c.r[4];
+    ORIG(CraftSetStart)(c);
+    if (!start || mgr != GA(0x7FDEFE14u) || !s_attempt || !coopnet::linked()) return;
+    if (!host()) moveApart(mgr + 0x70, 6);
+    const Vec at = rdVec(mgr + 0x94);
+    logf("coop", "the mission's script gives a new start: %.0f %.0f %.0f", at.v[0], at.v[1], at.v[2]);
+}
+
 // (owner's id, hardpoint, kind; size, ?, seconds)
 void hle_MuzzleFlash(Ctx& c) {
     if (!s_replay && together() && c.r[3] == playerId()) sendShot(c, MsgFlash, c.r[4], c.r[5], 0);
@@ -1072,11 +1169,10 @@ void playerCreated(Ctx& c) {
         // one behind the other. Beside it, the wall is there: the craft never came out of it, #116)
         const u32 mission = rd32(GA(0x7FDE822Cu)), part = rd32(GA(0x7FDE8230u));
         const u32 row = (mission == 1 && part == 2) || (mission == 10 && part > 0) ? 6 : 0;
-        constexpr float apart = 30;
         float pos[3], rot[9];
         for (u32 i = 0; i < 9; i++) rot[i] = rdf(me + 0x84 + i * 4);
-        for (u32 i = 0; i < 3; i++) pos[i] = rdf(me + 0xA8 + i * 4) - apart * rot[row + i];
-        for (u32 i = 0; i < 3; i++) wrf(mgr + 0x94 + i * 4, rdf(mgr + 0x94 + i * 4) - apart * rot[row + i]);
+        for (u32 i = 0; i < 3; i++) pos[i] = rdf(me + 0xA8 + i * 4) - kApart * rot[row + i];
+        for (u32 i = 0; i < 3; i++) wrf(mgr + 0x94 + i * 4, rdf(mgr + 0x94 + i * 4) - kApart * rot[row + i]);
         placeCraft(c, me, pos, rot);
     }
     tellCraft();
@@ -1335,7 +1431,10 @@ void frame(Ctx& c, bool cinematic) {
             s_next.have = false;
         }
     } else if (s_next.have) {
-        if (settled > 30) {
+        const bool leaves = s_next.started || (!s_next.sent && s_pilot);
+        if (settled > 30 && leaves && !menusOver(c)) {
+            // (the movie behind the menu ends first)
+        } else if (settled > 30) {
             if (s_next.started && mode == 6 && s_pilot) {  // (from the title some missions do not fit in memory)
                 settled = 0;
                 wr32(GA(0x7FDE8254u), 2);

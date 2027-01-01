@@ -693,7 +693,7 @@ class Fn:
         elif base == 'bitreverse':
             self.set(dst, t, f'__builtin_bitreverse{width(t)}({v[0]})')
         elif n.startswith('uadd.sat'):
-            self.set(dst, t, f'{ctype(t)}(__builtin_elementwise_add_sat({ctype(t)}({v[0]}), {ctype(t)}({v[1]})))')
+            self.set(dst, t, f'addSat<{ctype(t)}>({v[0]}, {v[1]})')
         elif n.startswith('usub.sat'):
             self.set(dst, t, f'({v[0]} > {v[1]} ? {wrap(f"{v[0]} - {v[1]}", t)} : 0)')
         elif base == 'is' and n.startswith('is.fpclass'):
