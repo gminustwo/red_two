@@ -58,6 +58,7 @@
 #include "../discord.h"
 #include "../update.h"
 #include "../gyro.h"
+#include "../modstore.h"
 #include "../runtime.h"
 #include "../save_sync.h"
 #include "../savestate.h"
@@ -690,6 +691,8 @@ struct RowInput {
 int s_row = 0;               // rows drawn so far on this page
 bool s_scrollToSel = false;  // the selection moved: bring it into view
 const char* s_help = nullptr;  // the selected row's description
+void* s_helpPicture = nullptr;  // and a picture of it, if it has one (an ImGui texture)
+float s_helpPictureAspect = 1.f;
 std::string s_helpTitle;       // and its label, whole
 ImVec2 s_plateA, s_plateB;     // the last row's plate, and where its label ends
 float s_labelEnd = 0.f;
@@ -2105,6 +2108,10 @@ void dolphinScanPoll() {
     }
 }
 std::string s_modsStatus;          // the last import's outcome
+std::string s_modsSaid;            // what the last thing done to a mod led to
+std::string s_removeMod;           // the mod that a second press removes
+bool s_onMod = false;              // a mod's row is selected (the footer says how to remove it)
+std::string s_touchedMod;          // touch: the mod whose row was selected last (a row of its own removes it)
 
 std::string gigabytes(uint64_t b) {
     char t[32];
@@ -2633,8 +2640,126 @@ void pageBrowse(settings::Settings& s) {
     if (!go.empty()) browseOpen(go);
 }
 
+// --- the player's mods and the site's list (modstore.cpp) -----------------------------------------
+std::string modKind(const std::string& kind) {
+    static const std::pair<const char*, const char*> kKinds[] = {
+        {"textures", "Texture pack"}, {"look", "Look"}, {"gameplay", "Gameplay"}, {"controls", "Controls"}};
+    for (const auto& [id, name] : kKinds)
+        if (kind == id) return name;
+    return kind.empty() ? "Mod" : std::string(1, char(std::toupper(u8(kind[0])))) + kind.substr(1);
+}
+std::string modSize(u64 bytes) {
+    char t[32];
+    if (bytes < 1000 * 1000) snprintf(t, sizeof t, "%llu KB", (unsigned long long)std::max<u64>(1, (bytes + 512) / 1024));
+    else snprintf(t, sizeof t, "%.1f MB", double(bytes) / 1048576.0);
+    return t;
+}
+void modPicture(int row, const std::string& id, bool offer) {  // (of the row just drawn, if it is the selected one)
+    if (s_rowSel[s_section] == row) s_helpPicture = modstore::picture(id, offer, &s_helpPictureAspect);
+}
+
+void modRows() {
+    if (modstore::listState() == modstore::List::Not) modstore::look();
+    if (const std::string said = modstore::takeMessage(); !said.empty()) s_modsSaid = said;
+    const std::string disc = currentGameId();
+    std::string remove;  // (after the rows: they read the list)
+    bool onMod = false;
+
+    heading("YOUR MODS");
+    if (modstore::mods().empty()) ImGui::TextDisabled("None yet: get one below.");
+    for (size_t i = 0; i < modstore::mods().size(); i++) {
+        const modstore::Mod m = modstore::mods()[i];  // (a copy: switching one reads the list again)
+        ImGui::PushID(m.id.c_str());
+        const int row = s_row;
+        const bool sel = s_rowSel[s_section] == row, here = m.forDisc(disc), asked = s_removeMod == m.id;
+        std::string help = modKind(m.kind) + (m.author.empty() ? "" : " by " + m.author) + (m.version.empty() ? "" : ", version " + m.version) + ".";
+        if (!here) help += "\n\nIt has no codes for the disc you are using (" + disc + "), so it does nothing here.";
+        if (!m.text.empty()) help += "\n\n" + m.text;
+        else if (!m.about.empty()) help += "\n\n" + m.about + (m.about.back() == '.' ? "" : ".");
+        if (sel) onMod = true, s_touchedMod = m.id;
+        else if (asked && !s_usingTouch) s_removeMod.clear();
+        if (asked && (!s_usingTouch || s_usingPad)) {
+            // (any second press; moving to another row calls it off)
+            if (buttonRow(m.name.c_str(), "PRESS AGAIN: REMOVE", help.c_str(), kAmber, true)) remove = m.id;
+        } else if (bool on = m.on; toggleRow(m.name.c_str(), on, help.c_str())) {
+            s_modsSaid = modstore::setOn(m.id, on);
+        }
+        const bool right = ImGui::IsItemClicked(ImGuiMouseButton_Right);
+        if (right) s_rowSel[s_section] = row;
+        if ((sel && s_in.clear) || right) {
+            if (asked) remove = m.id;
+            else s_removeMod = m.id;
+        }
+        modPicture(row, m.id, false);
+        if (s_usingTouch && !s_usingPad && s_touchedMod == m.id) {
+            const std::string text = "Remove " + m.name;
+            if (buttonRow(text.c_str(), asked ? "TAP AGAIN" : "REMOVE", "Its folder is deleted. You can download it again.", asked ? kAmber : kText, asked)) {
+                if (asked) remove = m.id;
+                else s_removeMod = m.id;
+            }
+        }
+        ImGui::PopID();
+    }
+    s_onMod = onMod;
+    if (!remove.empty()) {
+        s_modsSaid = modstore::remove(remove);
+        s_removeMod.clear();
+        s_touchedMod.clear();
+    }
+
+    heading("GET MODS");
+    size_t shown = 0;
+    for (const modstore::Offer& o : modstore::offers()) {
+        const modstore::Mod* const have = modstore::find(o.id);
+        if (have && !modstore::newer(*have)) continue;
+        shown++;
+        ImGui::PushID(o.id.c_str());
+        const int row = s_row;
+        float part = 0.f;
+        const modstore::Get state = modstore::getting(o.id, &part);
+        std::string caption = have ? "UPDATE" : "DOWNLOAD";
+        if (state == modstore::Get::Loading) caption = "DOWNLOADING " + std::to_string(int(part * 100.f)) + "%";
+        if (state == modstore::Get::Installing) caption = "INSTALLING";
+        const std::string help = modKind(o.kind) + " by " + o.author + ", version " + o.version + (have ? " (you have " + have->version + ")" : "") + ", " +
+                                 modSize(o.size) + ".\n\n" + o.about + (o.about.empty() || o.about.back() == '.' ? "" : ".");
+        if (buttonRow(o.name.c_str(), caption.c_str(), help.c_str(), state == modstore::Get::No ? kText : kAmber) && state == modstore::Get::No) {
+            s_modsSaid.clear();
+            modstore::get(o.id);
+        }
+        modPicture(row, o.id, true);
+        ImGui::PopID();
+    }
+    switch (modstore::listState()) {
+    case modstore::List::Looking: ImGui::TextDisabled("Looking for mods..."); break;
+    case modstore::List::Failed:
+        if (buttonRow("The list of mods can't be reached", "TRY AGAIN", "Red Two reads it from the mods website. Your own mods work without it.", kAmber))
+            modstore::look();
+        break;
+    case modstore::List::Here:
+        if (!shown) ImGui::TextDisabled("You have them all.");
+        break;
+    default: break;
+    }
+    if (!s_modsSaid.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
+        ImGui::TextWrapped("%s", s_modsSaid.c_str());
+        ImGui::PopStyleColor();
+    }
+    if (buttonRow("Mods website", "OPEN", "gminustwo.github.io/mods/red_two: all mods with their pictures, and how to send in one of your own."))
+        openUrl(modstore::kSite);
+#ifndef __ANDROID__
+    if (const std::string dir = modstore::dir(); !dir.empty() &&
+        buttonRow("Mods folder", "OPEN", "Each mod has a folder of its own here. One that you unpack or make yourself shows up at the next start.")) {
+        std::error_code ec;
+        std::filesystem::create_directories(u8path(dir), ec);
+        openFolder(dir);
+    }
+#endif
+}
+
 // a texture pack copy finished (the menu may be closed by then): load what it brought
 void modsPoll() {
+    modstore::poll();
     mods::CopyProgress& copy = mods::packCopy();
     if (!copy.done.exchange(false)) return;
     s_modsStatus = copy.message;
@@ -2658,6 +2783,8 @@ void pageMods(settings::Settings& s) {
         ImGui::TextWrapped("%s", s_modsStatus.c_str());
         ImGui::PopStyleColor();
     };
+
+    modRows();
 
     heading("TEXTURE PACKS");
     {
@@ -3305,6 +3432,7 @@ void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
         if (s_usingPad) hints = {{"D-PAD", "MOVE, CHANGE"}, {accept, "SELECT"}};
         else hints = {{"ARROWS", "MOVE, CHANGE"}, {"ENTER", "SELECT"}};
         if (s_section == Controls) hints.push_back({s_usingPad ? clear : "DEL", "CLEAR"});
+        if (s_section == Mods && s_onMod) hints.push_back({s_usingPad ? clear : "DEL", "REMOVE"});
         if (!s_launcher) hints.push_back({s_usingPad ? back : "ESC", "CLOSE", Close});
         else if (s_usingPad) hints.push_back({padStartName(), "LAUNCH", Launch});
     }
@@ -3463,6 +3591,16 @@ void sidePanel(ImDrawList* dl, ImVec2 a, ImVec2 b, float t) {
     }
     dl->AddLine(ImVec2(x0, low), ImVec2(x1, low), alpha(kGold, 50), 1.f);
     if (s_help || !s_helpTitle.empty()) y = description(dl, ImVec2(x0, y), ImVec2(x1, low - 16.f * s_ui), 31.f * s_ui, 25.f * s_ui);
+    if (s_helpPicture) {  // (a mod's: in the hologram's place, as wide as there is room for)
+        const float room = low - y - 44.f * s_ui, w = std::min(x1 - x0, room * s_helpPictureAspect), h = w / s_helpPictureAspect;
+        if (h >= 80.f * s_ui) {
+            const ImVec2 p((x0 + x1 - w) * 0.5f, low - 22.f * s_ui - h), q(p.x + w, p.y + h);
+            dl->AddImage(reinterpret_cast<ImTextureID>(s_helpPicture), p, q);
+            dl->AddRect(p, q, alpha(kHolo, 150), 0.f, 0, 1.5f * s_ui);
+            brackets(dl, ImVec2(p.x - 7.f * s_ui, p.y - 7.f * s_ui), ImVec2(q.x + 7.f * s_ui, q.y + 7.f * s_ui), 26.f * s_ui, kAmber, 2.f * s_ui);
+        }
+        return;
+    }
     // the rest of it: the hologram (where there is room for one worth looking at)
     const float r = std::min((x1 - x0) * 0.34f, (low - y - 40.f * s_ui) / 2.4f);
     if (r >= 90.f * s_ui) hologram(dl, ImVec2((x0 + x1) * 0.5f, low - 24.f * s_ui - r * 1.24f), r, t);
@@ -3567,6 +3705,7 @@ bool drawMenu(settings::Settings& s, float t) {
                                        ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoMove |
                                        ImGuiWindowFlags_NoScrollWithMouse;
     s_help = nullptr;
+    s_helpPicture = nullptr;
     s_helpTitle.clear();
     bool close = false, launch = false;
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
@@ -3919,6 +4058,7 @@ void setOpen(bool open) {
     s_confirmRefund = false;
     s_confirmLauncher = false;
     s_confirmLogout = false;
+    s_removeMod.clear();
     s_textEditing = false;
     if (open) s_raDolphin = -1;  // (Dolphin may have logged in meanwhile)
     if (open) s_padPsPressed = false;  // (the hints name port 1's controller's buttons until a press)

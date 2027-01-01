@@ -78,6 +78,22 @@ std::vector<PackInfo> s_packs;
 std::vector<aurora::texture::ReplacementGroup> s_groups;
 bool s_aurora = false;  // Aurora is up (textures can be registered)
 bool s_packsHidden = false;  // hidden by the hotkey (toggleTexturesShown)
+// the mods' textures (setModTextures): over the packs' 0, under the button prompts' 1000
+constexpr int kModPriority = 10;
+struct ModTextures {
+    std::string mod, folder;
+    aurora::texture::ReplacementGroup group;
+    bool loaded = false;
+};
+std::vector<ModTextures> s_modTextures;
+void loadModTextures() {
+    for (ModTextures& m : s_modTextures) {
+        if (m.loaded) continue;
+        m.loaded = true;
+        m.group = aurora::texture::load_replacement_directory(u8(m.folder), {.priority = kModPriority});
+        logf("mods", "%s: %zu textures", m.mod.c_str(), m.group.registrations.size());
+    }
+}
 
 void showPacks(bool show) {
     if (s_packsHidden == !show) return;
@@ -163,9 +179,10 @@ void load() {
     unload();
     // Red Two's own textures folder (Dolphin's rules), then the folder chosen in the menu
     std::vector<std::pair<std::string, bool>> dirs;  // pack folder, chosen
-    if (const std::string root = texturesRoot(); !root.empty())
+    const bool packs = settings::get().customTextures;
+    if (const std::string root = packs ? texturesRoot() : std::string(); !root.empty())
         for (const std::string& dir : packFolders(root)) dirs.emplace_back(dir, false);
-    if (const std::string& chosen = settings::get().texturesFolder; !chosen.empty()) {
+    if (const std::string chosen = packs ? settings::get().texturesFolder : std::string(); !chosen.empty()) {
         std::string pack;
         if (textureFolderKind(chosen, &pack) == FolderKind::Missing) logf("mods", "texture folder %s: not found", chosen.c_str());
         else dirs.emplace_back(pack, true);
@@ -191,7 +208,8 @@ void load() {
     // textures read into memory by Aurora's texture workers, up to half the RAM as Dolphin does;
     // a texture then appears sharp the first time it is used (no preview while it loads from disk).
     // The game waits for it at startup (gx_bridge.cpp precompileShaders).
-    if (settings::get().prefetchTextures && !s_packs.empty()) {
+    loadModTextures();
+    if (settings::get().prefetchTextures && (!s_packs.empty() || !s_modTextures.empty())) {
 #ifdef _WIN32
         MEMORYSTATUSEX ms{};
         ms.dwLength = sizeof ms;
@@ -444,14 +462,27 @@ FolderKind textureFolderKind(const std::string& dir, std::string* packDir) {
 
 void texturesInit() {
     s_aurora = true;
-    if (settings::get().customTextures) load();
+    load();
+}
+
+void setModTextures(const std::vector<std::pair<std::string, std::string>>& folders) {
+    std::vector<ModTextures> next;
+    for (const auto& [mod, folder] : folders) {
+        const auto it = std::find_if(s_modTextures.begin(), s_modTextures.end(), [&](const ModTextures& m) { return m.folder == folder; });
+        if (it != s_modTextures.end()) next.push_back(std::move(*it)), it->folder.clear();
+        else next.push_back({mod, folder, {}, false});
+    }
+    for (const ModTextures& m : s_modTextures)
+        if (!m.folder.empty() && m.loaded) aurora::texture::unregister_replacements(m.group);
+    s_modTextures = std::move(next);
+    if (s_aurora) loadModTextures();
 }
 
 void setTexturesEnabled(bool on) {
     if (!s_aurora) return;
     showPacks(true);
-    if (on) load();
-    else unload();
+    (void)on;  // (the setting, changed by now)
+    load();
 }
 
 // The hotkey (hotkey_toggle_textures, Dolphin's "Toggle Custom Textures"): the packs hidden or
@@ -477,7 +508,7 @@ std::string toggleTexturesShown() {
 bool texturesHidden() { return s_packsHidden; }
 
 void reloadTextures() {
-    if (s_aurora && settings::get().customTextures) load();
+    if (s_aurora) load();
 }
 
 const std::vector<PackInfo>& loadedPacks() { return s_packs; }
@@ -504,7 +535,7 @@ u64 s_hits = 0, s_published = 0, s_publishedBytes = 0, s_pending = 0;
 }
 
 void textureFrame(bool ended) {
-    if (s_packs.empty()) return;
+    if (s_packs.empty() && s_modTextures.empty()) return;
     const auto& st = aurora::gx::texture_stats();  // (the GX thread is drained by now)
     if (!ended) {
         s_hits += st.replacementHits;

@@ -12,6 +12,7 @@
 namespace rt::update {
 
 const char* version();  // this build's ("1.2"; the repository's VERSION file)
+bool newerVersion(const std::string& a, const std::string& b);  // a is later than b ("1.10" than "1.9")
 // Started from RecompLauncher (RECOMPLAUNCHER set): it installs new releases itself (and runs the
 // setup step again), so Red Two neither asks GitHub nor replaces its files under it.
 bool launcherManaged();

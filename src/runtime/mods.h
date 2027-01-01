@@ -6,12 +6,14 @@
 //   textures\GSWE64\...   texture packs, laid out as in Dolphin's Load\Textures
 //   (and wherever the setting textures_folder points: a pack left where it was unpacked)
 //   codes.ini             Gecko / Action Replay codes and patches ([Gecko], [Gecko_Enabled], ...)
+//   mods\<id>\...         mods, each with textures or codes of its own (modstore.cpp)
 // Automated runs (R2_BACKGROUND, R2_HEADLESS, R2_INPUT) load neither unless asked:
 // R2_TEXTURES=1 (or R2_TEXTURES_DIR=<textures root>) and R2_CODES=<codes.ini>.
 #pragma once
 #include <atomic>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace rt::mods {
@@ -58,6 +60,9 @@ const std::vector<PackInfo>& loadedPacks();
 // a replacement file of that name in the loaded packs (case-insensitive), "" if none
 std::string findPackFile(const std::string& name);
 size_t loadedTextureCount();
+// The textures of the mods that are on (modstore.cpp): id and folder. Over the packs', whatever
+// Custom textures and its hotkey say; also before Aurora is up (loaded by texturesInit then).
+void setModTextures(const std::vector<std::pair<std::string, std::string>>& folders);
 std::string textureStats();  // replacement hits / pending loads (R2_GX_LOG)
 void textureFrame(bool ended);  // around aurora_end_frame: accumulates Aurora's counters
 
@@ -78,6 +83,13 @@ void codesInit();                      // load codes.ini
 std::vector<Code> codesSnapshot();     // the list, for the menu
 void setCodeEnabled(size_t index, bool on);  // toggles one and saves codes.ini
 void mergeCodes(const std::vector<Code>& add);  // imported codes (replacing same kind + name); saves
+// The codes of the mods that are on (modstore.cpp); all of them run. What a mod's codes changed in
+// memory goes back to what it was once the mod is off (the player's own codes leave it, as in Dolphin).
+struct ModCodes {
+    std::string mod;
+    std::vector<Code> codes;
+};
+void setModCodes(std::vector<ModCodes> on);
 void codesFrame();                     // once per retrace: apply the enabled codes
 // Dolphin's GameSettings sections ([Gecko], [Gecko_Enabled], [Gecko_Disabled], [ActionReplay],
 // [OnFrame], ...) merged into `out`: definitions replace those of the same kind and name; the
