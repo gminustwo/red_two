@@ -20,6 +20,15 @@ R2_AI u32 fshr32(u32 a, u32 b, u32 n) { return n & 31 ? a << (32 - (n & 31)) | b
 R2_AI u64 fshl64(u64 a, u64 b, u64 n) { return n & 63 ? a << (n & 63) | b >> (64 - (n & 63)) : a; }
 R2_AI u64 fshr64(u64 a, u64 b, u64 n) { return n & 63 ? a << (64 - (n & 63)) | b >> (n & 63) : b; }
 
+// unsigned addition that stops at the type's largest value (colors). Not __builtin_elementwise_add_sat: before clang 20
+// that widens u8 and u16 to int, so 200 + 100 came out as 44 (issue #122: Bespin's clouds turned green and purple in
+// the Linux and Android builds)
+template <class T> constexpr T addSat(T a, T b) {
+    const T sum = T(a + b);
+    return sum < a ? T(~T(0)) : sum;
+}
+static_assert(addSat<u8>(200, 100) == 255 && addSat<u8>(200, 55) == 255 && addSat<u8>(200, 54) == 254 && addSat<u32>(~0u, 1) == ~0u);
+
 // a structure copied (everything is read before anything is written)
 template <u32 N> R2_AI void copyTo(u8* m, u32 to, u32 from) {
     u32 w[N / 4 + 1];
