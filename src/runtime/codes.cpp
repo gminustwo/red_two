@@ -15,6 +15,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <mutex>
 #include <set>
 
@@ -26,6 +27,23 @@ namespace {
 
 std::mutex s_mutex;
 std::vector<Code> s_codes;
+
+// The codes of the mods that are on (setModCodes), and the bytes of the game's memory that they hold
+// at another value: what was there, what they made it. When a mod goes off, the bytes it still held in
+// its last frame go back (s_back); one that it has let go of may be something else by now.
+struct Running {
+    std::string mod;
+    std::vector<Code> codes;
+    u32 number = 0;
+};
+struct Held {
+    u8 was = 0, is = 0;
+    u32 by = 0, frame = 0;  // the mod that wrote it last, and when
+};
+std::vector<Running> s_running;
+std::map<u32, Held> s_held;
+std::vector<std::pair<u32, Held>> s_back;
+u32 s_writer = 0, s_frame = 0;  // whose code is writing now (0: one of the player's own)
 
 // ---------------------------------------------------------------------------------------
 // guest memory: MEM1 and VM pages the game has mapped; never faults, ignores anything else
@@ -45,7 +63,13 @@ u32 read8(u32 a) {
 u32 read16(u32 a) { return read8(a) << 8 | read8(a + 1); }
 u32 read32(u32 a) { return read16(a) << 16 | read16(a + 2); }
 void write8(u32 a, u32 v) {
-    if (u8* p = memPtr(a, true)) *p = u8(v);
+    u8* const p = memPtr(a, true);
+    if (s_writer) {
+        const auto it = s_held.find(a);
+        if (it != s_held.end() && (!p || *p == it->second.is)) it->second = {it->second.was, u8(v), s_writer, s_frame};
+        else if (p && *p != u8(v)) s_held[a] = {*p, u8(v), s_writer, s_frame};
+    }
+    if (p) *p = u8(v);
 }
 void write16(u32 a, u32 v) {
     write8(a, v >> 8);
@@ -299,10 +323,12 @@ u32 geckoExtraLines(u32 op, u32 w0, u32 w1) {
     }
 }
 
-u32 geckoOp(u32 w0) {
-    const u32 t = w0 >> 24;
-    return t < 0x40 ? (t & 0xEE) : (t & 0xFE);
-}
+// Writes, ifs, the base address / pointer codes (4x, 5x) and the register codes (8x, 9x) have a bit that
+// picks the pointer offset (po) instead of the base address (ba): 14 writes to po + ..., 58010000
+// 00000YYY makes po what is at po + YYY (a pointer found through another).
+bool geckoPicks(u32 w0) { return w0 < 0x60000000u || (w0 >> 29) == 4; }
+u32 geckoOp(u32 w0) { return (w0 >> 24) & (geckoPicks(w0) ? 0xEE : 0xFE); }
+bool geckoPo(u32 w0) { return geckoPicks(w0) && (w0 & 0x10000000u); }
 
 void runGecko(const Code& c) {
     bool ok;
@@ -315,7 +341,7 @@ void runGecko(const Code& c) {
     for (u32 i = 0; i < L.size() && budget; budget--) {
         const u32 w0 = L[i].first, w1 = L[i].second;
         const u32 op = geckoOp(w0);
-        const bool usePo = (w0 >> 24) < 0x40 && (w0 & 0x10000000u);
+        const bool usePo = geckoPo(w0);
         const u32 base = usePo ? po : ba;
         const u32 addr = base + (w0 & 0x01FFFFFFu);
         const bool exec = (skip & 1) == 0;
@@ -325,7 +351,7 @@ void runGecko(const Code& c) {
         auto regAddr = [&](u32 x) {
             u32 a = x;
             const u32 y = (w0 >> 16) & 0xF, z = (w0 >> 12) & 0xF;
-            if (y == 1) a += ba;
+            if (y == 1) a += base;
             else if (y == 2) a += po;
             if (z == 1) a += s_gr[w0 & 0xF];
             return a;
@@ -434,7 +460,7 @@ void runGecko(const Code& c) {
             if (exec) {
                 u32 v = w1;
                 const u32 y = (w0 >> 16) & 0xF;
-                if (y == 1) v += ba;
+                if (y == 1) v += base;
                 else if (y == 2) v += po;
                 u32& r = s_gr[w0 & 0xF];
                 r = ((w0 >> 20) & 0xF) == 1 ? r + v : v;
@@ -443,7 +469,7 @@ void runGecko(const Code& c) {
         case 0x82: {  // load grN
             if (exec) {
                 const u32 y = (w0 >> 16) & 0xF;
-                const u32 a = w1 + (y == 1 ? ba : y == 2 ? po : 0);
+                const u32 a = w1 + (y == 1 ? base : y == 2 ? po : 0);
                 const u32 u = (w0 >> 20) & 0xF;
                 s_gr[w0 & 0xF] = u == 0 ? read8(a) : u == 1 ? read16(a) : read32(a);
             }
@@ -452,7 +478,7 @@ void runGecko(const Code& c) {
         case 0x84: {  // store grN (repeated)
             if (exec) {
                 const u32 y = (w0 >> 16) & 0xF;
-                const u32 a = w1 + (y == 1 ? ba : y == 2 ? po : 0);
+                const u32 a = w1 + (y == 1 ? base : y == 2 ? po : 0);
                 const u32 u = (w0 >> 20) & 0xF, n = (w0 >> 4) & 0xFFF;
                 const u32 v = s_gr[w0 & 0xF];
                 for (u32 k = 0; k <= n; k++) {
@@ -525,7 +551,7 @@ std::string geckoProblem(const std::vector<std::pair<u32, u32>>& L) {
     for (size_t i = 0; i < L.size();) {
         const u32 w0 = L[i].first, w1 = L[i].second;
         const u32 op = geckoOp(w0);
-        const bool usePo = (w0 >> 24) < 0x40 && (w0 & 0x10000000u);
+        const bool usePo = geckoPo(w0);
         switch (op) {
         case 0x00: case 0x02: case 0x04: case 0x06: case 0x08:
             if (!usePo && baKnown) {
@@ -795,10 +821,32 @@ void mergeCodes(const std::vector<Code>& add) {
     saveLocked();
 }
 
-void codesFrame() {
-    std::unique_lock lk(s_mutex, std::try_to_lock);  // (never wait on the menu)
-    if (!lk.owns_lock()) return;
-    for (const auto& c : s_codes) {
+void setModCodes(std::vector<ModCodes> on) {
+    std::lock_guard lk(s_mutex);
+    static u32 number = 0;
+    std::vector<Running> next;
+    for (ModCodes& m : on) {
+        const auto it = std::find_if(s_running.begin(), s_running.end(), [&](const Running& r) { return r.mod == m.mod; });
+        next.push_back({std::move(m.mod), std::move(m.codes), it != s_running.end() ? it->number : ++number});
+    }
+    for (const Running& r : s_running) {
+        if (std::any_of(next.begin(), next.end(), [&](const Running& n) { return n.number == r.number; })) continue;
+        size_t n = 0;
+        for (auto it = s_held.begin(); it != s_held.end();) {
+            if (it->second.by != r.number) {
+                ++it;
+                continue;
+            }
+            if (it->second.frame == s_frame) s_back.emplace_back(*it), n++;
+            it = s_held.erase(it);
+        }
+        logf("mods", "%s: its codes stop, %zu bytes go back to what they were", r.mod.c_str(), n);
+    }
+    s_running = std::move(next);
+}
+
+static void run(const std::vector<Code>& codes) {
+    for (const auto& c : codes) {
         if (!c.enabled || !c.supported) continue;
         switch (c.kind) {
         case CodeKind::Patch: runPatch(c); break;
@@ -806,6 +854,27 @@ void codesFrame() {
         case CodeKind::Gecko: runGecko(c); break;
         }
     }
+}
+
+void codesFrame() {
+    std::unique_lock lk(s_mutex, std::try_to_lock);  // (never wait on the menu)
+    if (!lk.owns_lock()) return;
+    // (a byte on a page that the game has out for now: once it is back)
+    std::erase_if(s_back, [](const std::pair<u32, Held>& b) {
+        u8* const p = memPtr(b.first, true);
+        if (p && *p == b.second.is) *p = b.second.was;
+        return p != nullptr;
+    });
+    if (!s_running.empty()) {
+        s_frame++;
+        for (const Running& r : s_running) {
+            s_writer = r.number;
+            run(r.codes);
+        }
+        s_writer = 0;
+        if (s_held.size() > 4096) std::erase_if(s_held, [](const auto& h) { return h.second.frame != s_frame; });
+    }
+    run(s_codes);
 }
 
 }  // namespace rt::mods

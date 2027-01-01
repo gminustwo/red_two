@@ -14,6 +14,7 @@
 // there (libpng) and become ImGui textures on the game's thread.
 #include "achievements.h"
 #include "http.h"
+#include "png_read.h"
 
 #include "mods.h"
 #include "runtime.h"
@@ -22,7 +23,6 @@
 #include "../common/disc_image.h"
 
 #include <aurora/imgui.h>
-#include <png.h>
 #include <rc_client.h>
 #include <rc_consoles.h>
 #include <rc_hash.h>
@@ -146,20 +146,7 @@ struct Image {
 std::mutex s_imagesMutex;
 std::map<std::string, std::shared_ptr<Image>> s_imageCache;
 
-bool decodePng(const std::string& data, Image& img) {
-    png_image p{};
-    p.version = PNG_IMAGE_VERSION;
-    if (!png_image_begin_read_from_memory(&p, data.data(), data.size())) return false;
-    p.format = PNG_FORMAT_RGBA;
-    img.rgba.resize(PNG_IMAGE_SIZE(p));
-    if (!png_image_finish_read(&p, nullptr, img.rgba.data(), 0, nullptr)) {
-        png_image_free(&p);
-        return false;
-    }
-    img.w = p.width;
-    img.h = p.height;
-    return img.w && img.h;
-}
+bool decodePng(const std::string& data, Image& img) { return readPng(data, img.w, img.h, img.rgba); }
 
 // --- disc hash: rcheevos' GameCube hash, read through the disc image reader (RVZ too) ------------
 struct DiscFile {

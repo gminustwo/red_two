@@ -321,7 +321,18 @@ version is out and opens its page; install the new APK over the old one.
   makes its save at the first start without asking). A
   `.raw` card from Dolphin or Nintendont can be copied there as it is, whatever its size (59 to
   2043 blocks). `R2_CARD_A=<path>` uses another card image.
-- **Mods** (F1, MODS tab): texture packs in Dolphin's format go in the user folder's
+- **Mods** (F1, MODS tab): small downloads from the [mods site](https://gminustwo.github.io/mods/red_two/), picked,
+  installed, switched on and off and removed in the menu, before the game starts or while you play. Each is a folder in the
+  user folder's `mods\`. None contains anything of the game:
+  - Fine Crosshair: a thin, sharp crosshair in place of the two rings
+  - Clean Screen: no displays over the picture, for screenshots and video
+  - One Life: every mission with a single craft
+  - Heavy Lasers: your lasers do twice the damage
+
+  A mod of your own is a `.zip` with a `mod.ini` like [these](tools/mods) and textures, codes or both in the formats
+  below; all of its codes run while it is on, and the values they changed go back when it goes off.
+  [Send it in](https://github.com/gminustwo/mods#adding-a-mod) to have it on the site.
+- **Texture packs and codes** (F1, MODS tab): texture packs in Dolphin's format go in the user folder's
   `textures\` (a `GSWE64` folder inside, exactly as in Dolphin's `Load\Textures`; folders named
   after the other releases' IDs and `GSW` load too, whichever disc runs, since packs match the game's
   textures by their contents; `.dds` and `.png`, mip files and wildcards work), or stay wherever you unpacked

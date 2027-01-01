@@ -148,6 +148,7 @@ struct Settings {
     // A folder anywhere (picked in the MODS page's folder browser) whose texture packs load too,
     // besides Red Two's own textures folder: e.g. a pack unpacked in ~/Downloads. Empty: none.
     std::string texturesFolder;
+    std::string modsOn;  // the mods that are on (modstore.cpp): their ids, commas between
     // controls
     ButtonPrompts buttonPrompts = ButtonPrompts::Auto;  // the game's on-screen button prompts (gfx/button_icons.cpp)
     // Controller sticks (input.cpp shapeStick): a round deadzone in % of the stick's travel that

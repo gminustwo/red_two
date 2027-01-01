@@ -63,6 +63,7 @@ static long gettid() {  // (macOS has no gettid: the thread's system-wide id)
 #include "gfx/gx_bridge.h"
 #include "hw/gx_fifo.h"
 #include "mods.h"
+#include "modstore.h"
 #include "achievements.h"
 #include "cpu_speed.h"
 #include "discord.h"
@@ -1298,6 +1299,7 @@ int main(int argc, char** argv) {
             quit(mods::importCommandLine(argv[i][16] ? argv[i] + 17 : ""));
     }
     mods::codesInit();  // cheat codes (codes.ini), applied every retrace
+    modstore::init();   // the mods that are on: their textures, and their codes once the disc is known
     rt::update::init();  // a newer release on GitHub? (setting check_updates; a worker thread)
     rt::savesync::init();  // save sync with a recomp-saves server (only with save_server.json; a worker thread)
     rt::discord::init();  // Discord Rich Presence (setting discord_presence; a worker thread)
@@ -1355,6 +1357,7 @@ int main(int argc, char** argv) {
         if (!r) fatal("%.6s is not a release of Rogue Leader this program was built with (%s)", id, regionList().c_str());
         selectRegion(r);
         if (!regionUsa()) mods::codesInit();  // that release's codes (codes_<game ID>.ini)
+        modstore::discKnown();
     }
     loadFst();
     loadLevelDirs();
